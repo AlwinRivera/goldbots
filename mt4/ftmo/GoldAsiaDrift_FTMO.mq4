@@ -227,6 +227,16 @@ void NHeartbeat()
    NPost("setMyShortDescription", "language_code=" + lang + "&short_description=" + NUrl("hb " + IntegerToString((int)TimeGMT()) + " " + gAcct));
 }
 
+// Money put in (deposits minus withdrawals) = sum of balance entries in account history.
+// Needs the Account History tab set to "All History".
+double NStartBal()
+{
+   double s = 0;
+   for(int i = OrdersHistoryTotal() - 1; i >= 0; i--)
+      if(OrderSelect(i, SELECT_BY_POS, MODE_HISTORY) && OrderType() == 6) s += OrderProfit();
+   return(s);
+}
+
 string NMoney(double v) { return((v < 0 ? "-$" : "+$") + DoubleToString(MathAbs(v), 2)); }
 
 void NTrades()
@@ -303,7 +313,11 @@ void NSummary()
                 "Today: " + IntegerToString(nd) + " trade(s), " + NMoney(pd) + "\n" +
                 "Balance: $" + DoubleToString(AccountBalance(), 2) + " - Equity: $" + DoubleToString(AccountEquity(), 2);
    if(GoalBalance > 0)
-      msg += "\nGoal $" + DoubleToString(GoalBalance, 0) + ": " + DoubleToString(100.0 * AccountBalance() / GoalBalance, 1) + "% there";
+      { double st = NStartBal(); double need = GoalBalance - st; double made = AccountBalance() - st;
+        if(st > 0 && need > 0)
+           msg += "\nGoal $" + DoubleToString(GoalBalance, 0) + ": " + NMoney(made) + " of +$" + DoubleToString(need, 0) + " (" + DoubleToString(100.0 * made / need, 1) + "%)";
+        else
+           msg += "\nGoal $" + DoubleToString(GoalBalance, 0) + ": " + DoubleToString(100.0 * AccountBalance() / GoalBalance, 1) + "% there"; }
    if(dow == 5)
       msg += "\n\n" + E2(0xD83D,0xDDD3) + " This week: " + IntegerToString(nw) + " trade(s), " + NMoney(pw);
    TgSend(msg);
