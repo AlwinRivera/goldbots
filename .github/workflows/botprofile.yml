@@ -1,0 +1,48 @@
+name: Set Telegram bot name and profile
+
+# Run by hand (Actions tab > this workflow > Run workflow) to rename the bot
+# or change its descriptions. Uses the TG_TOKEN secret, so the token never
+# has to be pasted anywhere. Leaves the heartbeat slots (aa = XM, ab = FTMO)
+# alone, because the offline alarm reads those.
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: 'Bot display name'
+        default: 'GoldBots HQ'
+
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update bot profile
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          BOT_NAME: ${{ inputs.name }}
+        shell: python
+        run: |
+          import os, requests
+          api = "https://api.telegram.org/bot" + os.environ["TG_TOKEN"] + "/"
+          name = os.environ["BOT_NAME"]
+
+          def call(method, **data):
+              r = requests.post(api + method, json=data, timeout=15)
+              print(method, r.status_code, r.json().get("description", "ok"))
+              r.raise_for_status()
+
+          call("setMyName", name=name)
+          call("setMyShortDescription", short_description=
+               "Live alerts from the gold bots: trades, daily results, offline alarms.")
+          call("setMyDescription", description=
+               "GoldBots HQ watches four MT4 gold bots (XM + FTMO) and reports here:\n"
+               "- every trade opened and closed\n"
+               "- end-of-day and weekly results, and progress to the goal\n"
+               "- FTMO safety-stop alerts\n"
+               "- an alarm if a laptop or MT4 goes offline during bot hours\n"
+               "- a morning briefing with the day's big USD news")
+          call("sendMessage", chat_id=os.environ["TG_CHAT_ID"], text=
+               "\U0001F6E5️ I'm now called " + name + ".\n"
+               "You'll get: trade opens/closes, the daily summary at 1:05 AM, "
+               "the morning news briefing, and an alarm if a laptop goes offline.")
