@@ -1,4 +1,4 @@
-# gold-signal-bot → GoldBots monitor 🥇
+# GoldBots 🥇
 
 Trading is now done automatically by MT4 Expert Advisors running on the laptop.
 This repo keeps their source code and runs the **monitoring** side on GitHub Actions,
