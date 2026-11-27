@@ -1,0 +1,29 @@
+name: GoldBots offline alarm
+
+on:
+  schedule:
+    # every 15 min during bot hours (UTC): 22:55-08:10 and 13:20-17:10 UTC = 6:55 AM-4:10 PM and 9:20 PM-1:10 AM PHT
+    - cron: '*/15 0-8,13-17,22,23 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Check now even outside bot hours'
+        type: boolean
+        default: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Check that MT4 is alive
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && '1' || '0' }}
+        run: python watchdog.py

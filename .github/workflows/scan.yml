@@ -1,8 +1,8 @@
-name: XAU/USD Signal Scan
+name: Old manual signal scan (retired, manual run only)
 
 on:
-  schedule:
-    - cron: '1 * * * *'
+  # Retired 2026-11-28: the EMA pullback strategy did not pass RESEARCH.md, and trading is now
+  # done by the MT4 bots in mt4/. Kept for reference; it no longer runs on a schedule.
   workflow_dispatch:
 
 jobs:
