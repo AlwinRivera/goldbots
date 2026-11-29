@@ -1,7 +1,7 @@
 //+------------------------------------------------------------------+
 //|                                                GoldORB_FTMO.mq4  |
 //|  FTMO version: account guard (4%/day, 8.5% total), news buffer,  |
-//|  default risk 0.5%. US-session opening-range breakout, gold M5.  |
+//|  default risk 1.5%. US-session opening-range breakout, gold M5.  |
 //|                                                                  |
 //|  Range  : M5 bars from 15:30 to 16:00 server time                |
 //|           (= 8:30-9:00 New York, 9:30-10:00 PM Philippines)      |
@@ -21,7 +21,7 @@
 #property strict
 #property version "1.10"
 
-input double   RiskPercent         = 0.5;    // Risk % of equity per trade
+input double   RiskPercent         = 1.5;    // Risk % of equity per trade
 input double   MaxRiskPercent      = 3.0;    // Skip trade if the minimum lot would risk more than this
 input double   RewardR             = 2.0;    // Take profit = this x stop distance
 input int      RangeStartHour      = 15;     // Range start, server time (15:30 = 9:30 PM PHT)
@@ -128,7 +128,7 @@ datetime decidedDay   = 0;    // day on which the breakout was already acted on 
 input string   _notify_           = "---- Telegram alerts ----";
 input bool     UseNotify          = true;   // Telegram trade alerts
 input bool     SendHeartbeat      = true;   // MT4-alive signal for the offline alarm
-input bool     SendDailySummary   = false;  // nightly + weekly summary (one EA per account)
+input bool     SendDailySummary   = true;   // nightly + weekly summary (one EA per account)
 input double   GoalBalance        = 11000;  // shown in the summary as progress
 
 string   gTgToken = "", gTgChat = "", gAcct = "";

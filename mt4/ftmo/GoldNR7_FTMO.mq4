@@ -23,7 +23,7 @@
 #property strict
 #property version "1.00"
 
-input double   RiskPercent         = 0.5;    // Risk % of equity per trade
+input double   RiskPercent         = 1.5;    // Risk % of equity per trade
 input double   MaxRiskPercent      = 3.0;    // Skip trade if the minimum lot would risk more than this
 input double   RewardR             = 2.0;    // Take profit = this x stop distance
 input int      StartHour           = 2;      // No entries before this server hour (2 = 8 AM PHT)
