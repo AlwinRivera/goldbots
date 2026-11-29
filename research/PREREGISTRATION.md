@@ -156,3 +156,15 @@ Round 7 RESULTS (run once, 2026-11-30 ~00:50 PHT; round7_results.txt) on FRESH g
 FTMO MIX (ftmo_mix.py): NR7 ONLY at 3% beats ORB 1.5% + NR7 1.5% under both assumptions:
   no edge: EV +$123 vs +$29, funded 27.6% vs 20.4%; NR7 +0.10R: EV +$615 vs +$70, funded 53.8% vs 22.6%;
   cost: median ~125-137 trading days to funded instead of ~40. Decision: FTMO = NR7 only at 3%.
+
+# Round 8 (written 2026-11-30 00:53 PHT, BEFORE any test below was coded or run) - more trades for the NR7 idea
+Idea: if NR7 works because quiet days are followed by expansion, related "quiet day" setups should work too,
+which would give the FTMO bot more trades. Only the EXTRA days (not already NR7 days) are tested.
+Trade rules = the NR7 EA exactly (entries from 02:00, skip if broken before 02:00, buy above / sell below
+yesterday's range, stop at the other side, 2R target, exit 23:00, conservative fills, $0.30 spread).
+Data: gold 2004-06 -> 2026-11 (fresh 2004-09 file + our 2009-26 data), silver 2009-26 gross.
+K-1 NR4-not-NR7: yesterday's range narrower than each of the 3 days before it, but not an NR7 day.
+K-2 Inside-day-not-NR7: yesterday's high < the day before's high AND low > the day before's low, not NR7.
+K-0 (diagnostic only, cannot pass): every day (no quiet-day filter) - shows whether the filter matters.
+Pass (K-1, K-2): gold net t >= 2.4; mean positive in 2004-2014 and 2015-2026; >= 60% of years positive;
+positive at 2x spread; PF >= 1.10; AND silver gross t >= 2.0 with the same sign.
