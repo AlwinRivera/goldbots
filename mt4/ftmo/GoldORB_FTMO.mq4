@@ -128,7 +128,7 @@ datetime decidedDay   = 0;    // day on which the breakout was already acted on 
 input string   _notify_           = "---- Telegram alerts ----";
 input bool     UseNotify          = true;   // Telegram trade alerts
 input bool     SendHeartbeat      = true;   // MT4-alive signal for the offline alarm
-input bool     SendDailySummary   = true;   // nightly + weekly summary (one EA per account)
+input bool     SendDailySummary   = false;  // nightly + weekly summary (one EA per account)
 input double   GoalBalance        = 11000;  // shown in the summary as progress
 
 string   gTgToken = "", gTgChat = "", gAcct = "";

@@ -23,7 +23,7 @@
 #property strict
 #property version "1.00"
 
-input double   RiskPercent         = 1.5;    // Risk % of equity per trade
+input double   RiskPercent         = 3.0;    // Risk % of equity per trade
 input double   MaxRiskPercent      = 3.0;    // Skip trade if the minimum lot would risk more than this
 input double   RewardR             = 2.0;    // Take profit = this x stop distance
 input int      StartHour           = 2;      // No entries before this server hour (2 = 8 AM PHT)
@@ -127,7 +127,7 @@ datetime decidedDay = 0;      // day on which this EA already traded (or gave up
 input string   _notify_           = "---- Telegram alerts ----";
 input bool     UseNotify          = true;   // Telegram trade alerts
 input bool     SendHeartbeat      = true;   // MT4-alive signal for the offline alarm
-input bool     SendDailySummary   = false;  // nightly + weekly summary (one EA per account)
+input bool     SendDailySummary   = true;   // nightly + weekly summary (one EA per account)
 input double   GoalBalance        = 11000;  // shown in the summary as progress
 
 string   gTgToken = "", gTgChat = "", gAcct = "";
