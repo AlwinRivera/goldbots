@@ -1,0 +1,10 @@
+
+K-1 NR4-not-NR7: GOLD net n=456 (1.7/month) mean +0.016R t 0.43 PF 1.05 halves +0.097/-0.053 yrs+ 12/23 2x -0.026R | SILVER gross n=361 mean +0.066R t 1.70  => FAIL
+
+K-2 Inside-day-not-NR7: GOLD net n=372 (1.4/month) mean +0.087R t 2.09 PF 1.32 halves +0.105/+0.071 yrs+ 16/23 2x +0.043R | SILVER gross n=320 mean +0.027R t 0.68  => FAIL
+
+K-0 every day (diagnostic): GOLD net n=3700 (13.7/month) mean +0.047R t 4.16 PF 1.20 halves +0.071/+0.027 yrs+ 19/23 2x +0.022R | SILVER gross n=2955 mean +0.053R t 4.19  => (info)
+
+(ref) NR7: GOLD net n=634 (2.4/month) mean +0.114R t 3.02 PF 1.34 halves +0.206/+0.036 yrs+ 20/23 2x +0.078R | SILVER gross n=516 mean +0.146R t 3.43  => (info)
+
+SUMMARY: {'K-1 NR4-not-NR7': 'FAIL', 'K-2 Inside-day-not-NR7': 'FAIL', 'K-0 every day (diagnostic)': '(info)', '(ref) NR7': '(info)'}

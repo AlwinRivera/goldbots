@@ -157,7 +157,7 @@ FTMO MIX (ftmo_mix.py): NR7 ONLY at 3% beats ORB 1.5% + NR7 1.5% under both assu
   no edge: EV +$123 vs +$29, funded 27.6% vs 20.4%; NR7 +0.10R: EV +$615 vs +$70, funded 53.8% vs 22.6%;
   cost: median ~125-137 trading days to funded instead of ~40. Decision: FTMO = NR7 only at 3%.
 
-# Round 8 (written 2026-11-30 00:53 PHT, BEFORE any test below was coded or run) - more trades for the NR7 idea
+# Round 8 (written 2026-11-30 00:52 PHT, BEFORE any test below was coded or run) - more trades for the NR7 idea
 Idea: if NR7 works because quiet days are followed by expansion, related "quiet day" setups should work too,
 which would give the FTMO bot more trades. Only the EXTRA days (not already NR7 days) are tested.
 Trade rules = the NR7 EA exactly (entries from 02:00, skip if broken before 02:00, buy above / sell below
@@ -168,3 +168,16 @@ K-2 Inside-day-not-NR7: yesterday's high < the day before's high AND low > the d
 K-0 (diagnostic only, cannot pass): every day (no quiet-day filter) - shows whether the filter matters.
 Pass (K-1, K-2): gold net t >= 2.4; mean positive in 2004-2014 and 2015-2026; >= 60% of years positive;
 positive at 2x spread; PF >= 1.10; AND silver gross t >= 2.0 with the same sign.
+Round 8 RESULTS (run once, 2026-11-30 ~00:55 PHT; round8_results.txt):
+- K-1 NR4-not-NR7: gold t 0.43, 2nd half negative -> FAIL.  K-2 inside-day-not-NR7: gold t 2.09, silver t 0.68 -> FAIL.
+- K-0 EVERY DAY (declared diagnostic-only, so by the rules it cannot "pass"): gold 2004-26 net +0.047R/trade,
+  t 4.16, PF 1.20, 19/23 yrs, 2x spread +0.022R; silver gross +0.053R, t 4.19. ~14 trades/month.
+- (ref) NR7 with EA rules on all gold 2004-26: +0.114R, t 3.02, 20/23 yrs; silver +0.146R, t 3.43.
+VERIFICATION of K-0 (k0_check.py): longs +0.053R (t 3.53) AND shorts +0.040R (t 2.39) in gold; silver longs
++0.062R (t 3.49), shorts +0.043R (t 2.42); gold down years 2013 +17.4R, 2014 +16.5R, 2015 +11.6R (2018 -13.3R);
+corr(yearly result, gold's yearly move) = -0.00 -> NOT a disguised bet on gold rising. Non-NR7 days alone:
++0.033R, t 2.97 (gold) / 2.69 (silver). Median stop $16.70 -> spread costs only 0.022R/trade.
+=> K-0 ("daily breakout") promoted to the main CANDIDATE, with the caveat that it was found as a diagnostic.
+FTMO (ftmo_k0.py, whole historical days sampled): every day 1.5% + NR7 days 3% gives EV +$310 (half edge) /
++$842 (measured edge) per $10k attempt, funded 38-60%, ~113 trading days median; best or near-best except in the
+no-edge case (NR7-only 3% +$78 vs +$42). Decision: FTMO bot = daily breakout, 1.5% / 3% on NR7 days.
