@@ -60,3 +60,26 @@ Round 4 VERIFICATION (2026-11-30 ~00:20 PHT, verify_hm.py / verify_hm2.py):
   (Sharpe 0.28), and nearly gone at double spread (t 0.89). It stays the bot's basis; it is not a strong edge.
 - Leads for future forward tests (NOT passes): big-day continuation (H-J lost in 16/18 years -> the opposite
   direction may work; post-hoc, must be pre-registered), turn of month (t 2.43), NR7 breakout (t 1.80, 15/18 yrs).
+
+# Round 5 (written 2026-11-30 00:10 PHT, BEFORE any of the tests below were coded or run)
+Purpose: the gold data is now "used". Round 4's leads were picked AFTER seeing gold results, so they can only be
+confirmed on data never used for them: SILVER H1 2009-05 -> 2026-11 (same server time zone, checked: US-data
+spike at 15-17h in all periods). A real gold effect with an economic reason should also show up in silver.
+Silver is tested on GROSS returns (before costs) because we would trade these on gold, where costs are tiny;
+silver net results (spread $0.03) are printed for information only.
+
+Hypotheses (rules identical to Round 4, applied to silver):
+S-A Asia drift: long 01:00 -> 10:00 server every weekday, 3% stop.                (gold: positive)
+S-B Big-day CONTINUATION: after a daily move beyond +-2 sigma (sigma = st.dev. of previous 20 daily returns),
+    trade in the SAME direction from the next day's 01:00 open to the 01:00 open 3 trading days later;
+    signals during an open trade are ignored.                                      (gold: reversal lost 16/18 yrs)
+S-C Turn of month: long 01:00 of the last trading day -> 01:00 of the 4th trading day of the next month. (gold: t 2.43)
+S-D NR7 breakout: exactly H-K's rules.                                             (gold: t 1.80)
+
+Pass rules on silver (ALL required):
+C1. t-statistic >= 2.3 (about a 5% false-alarm chance across these 4 tests; direction fixed in advance by gold).
+C2. Mean positive in both halves: 2009-05 -> 2017-12 and 2018-01 -> 2026-11.
+C3. Positive in at least 60% of calendar years (years with >= 5 trades).
+C4. Profit factor >= 1.10 (S-A: annualised Sharpe >= 0.4).
+Also required for a candidate: the GOLD version stays positive with the gold spread doubled ($0.60).
+A candidate does NOT go to real money: next step is a no-money forward test on the FTMO demo.
