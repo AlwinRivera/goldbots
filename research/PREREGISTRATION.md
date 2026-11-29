@@ -101,3 +101,22 @@ VERIFICATION (artifact.py / artifact2.py) - IMPORTANT, affects all earlier Asia-
   NR7 net = +0.097R/trade (t 2.37), silver gross +0.147R (t 3.47). NR7 stays the only candidate.
 XM odds re-check (odds_fix.py): P($7.92 -> $100) with both bots = 10.4% on the old (artifact) Asia returns,
 12.1% using real 01:05 entries from 2023-26 only (bull years), 7.5% if the Asia drift is ~0 (skip-reopen 2009-26).
+
+# Round 6 (written 2026-11-30 00:45 PHT, BEFORE any of the tests below were coded or run)
+Never tested before. No entries or signals in the 00:00-01:59 server window (reopen spread artifact).
+Gold costs as before ($0.30 spread; swap if held over midnight). Silver checks use gross returns.
+G-1 Intraday momentum (late-session traders follow the morning's information; Gao, Han, Li & Zhou 2018):
+    signal = sign of gold's move from the open of the 15:00 bar to the open of the 17:00 bar (08:00-10:00 NY,
+    US data + NY open). Trade that direction from the open of the 21:00 bar to the open of the 23:00 bar
+    (14:00-16:00 NY). Every weekday.
+G-2 Friday weekend hedge (safe-haven buying before weekend event risk that can't be traded):
+    long every Friday from the open of the 10:00 bar to the open of the 23:00 bar.
+G-3 Silver leads gold (information spreads with a lag between related markets): if silver's hourly return
+    (close/open - 1) is beyond +-0.5% and gold's return in the same hour, in the same direction, is less than
+    half of silver's, trade gold in silver's direction from the next hour's open for 2 hours (exit at the open
+    two bars later). Signals ignored while a trade is open.
+Pass rules (ALL required):
+P1. Gold net: t >= 2.4 for G-1 and G-2 (3 tests at once); t >= 3.0 for G-3 (it cannot be checked on silver).
+P2. Gold mean positive in both halves (2009-2017, 2018-2026).  P3. >= 60% of years positive (years with >= 5 trades).
+P4. Gold still positive with the spread doubled.  P5. Profit factor >= 1.10.
+P6. G-1 and G-2 only: the same rule on SILVER (gross) has t >= 2.0 with the same sign and is positive in both halves.
