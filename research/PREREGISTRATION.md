@@ -83,3 +83,21 @@ C3. Positive in at least 60% of calendar years (years with >= 5 trades).
 C4. Profit factor >= 1.10 (S-A: annualised Sharpe >= 0.4).
 Also required for a candidate: the GOLD version stays positive with the gold spread doubled ($0.60).
 A candidate does NOT go to real money: next step is a no-money forward test on the FTMO demo.
+Round 5 RESULTS (run once, 2026-11-30 ~00:15 PHT; round5_results.txt):
+- S-A Asia drift (silver gross): t 5.76, 16/18 yrs -> PASS on paper
+- S-B big-day continuation:      t 0.69, 8/18 yrs  -> FAIL
+- S-C turn of month:             t 1.72            -> FAIL
+- S-D NR7 breakout (silver gross): t 3.27, PF 1.39, 11/18 yrs -> PASS; gold NR7 positive at 2x spread -> CANDIDATE
+VERIFICATION (artifact.py / artifact2.py) - IMPORTANT, affects all earlier Asia-drift results:
+- The daily reopen (01:00 server) has wide spreads, so the BID price dips and jumps back in the first minutes
+  (gold M1 2023-26: bid 01:00 -> 01:05 = +3.41 bp, t 8.0). Backtests that enter at the 01:00 open "buy the dip"
+  that a real order can't get. Gold hour 1 averages +2.29 bp vs 0.2-0.6 for later hours; silver +6.67 bp.
+- Skipping the reopen hour (entry 02:00): GOLD Asia drift net = +0.18 bp/day, t 0.26, 9/18 yrs (vs +2.60, t 3.54
+  as backtested). 2015-22: -1.12 bp/day; 2023-26: +2.35 bp/day (t 1.14). SILVER from 02:00 gross: t 1.20.
+  => S-A's pass and most of the Asia drift's 17-year evidence were the reopen artifact. FAIL on verification.
+- Gold M1 2023-26 by entry minute (gross to 10:00): 01:00 +9.0bp, 01:05 +5.6 (t 2.5), 01:15 +5.1, 01:30 +4.1,
+  02:00 +3.3 (t 1.5). The EA enters at 01:05/01:07, which avoids the worst of it; what's left is mostly 2023-26.
+- NR7 is NOT driven by the artifact: trades triggered in the 01:00 hour lose (gold -0.10R); without them gold
+  NR7 net = +0.097R/trade (t 2.37), silver gross +0.147R (t 3.47). NR7 stays the only candidate.
+XM odds re-check (odds_fix.py): P($7.92 -> $100) with both bots = 10.4% on the old (artifact) Asia returns,
+12.1% using real 01:05 entries from 2023-26 only (bull years), 7.5% if the Asia drift is ~0 (skip-reopen 2009-26).
