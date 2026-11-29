@@ -1,0 +1,18 @@
+FTMO 2-Step $10k, EUR 89 (~$97) fee refunded with first reward, 80% reward, P1 +10% / P2 +5%, max loss 10%,
+daily 5%, min 4 days, no time limit; 1 trade/day drawn from 917 real ORB trades; funded run 1 year,
+payout every 10 trading days. 6,000 simulated attempts per row (ftmo_ev.py, 2026-11-30 ~00:30 PHT).
+
+ZERO edge (ORB trades, mean shifted to 0)
+  risk/trade  P(pass P1)  P(funded)  P(any payout)  EV per attempt  median days to funded
+    0.25%       43.6%      28.8%       25.1%             +5 USD        1129.5
+    0.50%       50.7%      32.8%       28.5%           +113 USD        311.0
+    0.75%       48.3%      31.4%       25.7%           +144 USD        147.0
+    1.00%       47.5%      31.0%       23.6%           +168 USD        85.0
+    1.50%       48.6%      30.5%       21.2%           +196 USD        40.0
+    2.00%       47.8%      29.6%       19.5%           +190 USD        26.0
+    2.50%       47.6%      27.7%       15.5%           +159 USD        19.0
+    3.00%       47.6%      27.9%       15.0%           +178 USD        14.0
+Our ORB as backtested (+0.03R/trade)
+    0.50%: P(funded) 53.0%, EV +324 | 1.00%: 43.0%, EV +393 | 1.50%: 37.6%, EV +326 | 2.00%: 35.6%, EV +313
+Slightly losing (-0.05R/trade, costs)
+    0.25%: EV -93 | 0.50%: EV -58 | 0.75%: EV -18 | 1.00%: EV +8 | 1.50%: EV +42 | 2.00%: EV +55 | 3.00%: EV +63
