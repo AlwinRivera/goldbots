@@ -1,0 +1,535 @@
+//+------------------------------------------------------------------+
+//|                                                GoldNR7_FTMO.mq4  |
+//|  FORWARD TEST ONLY (FTMO trial / demo). NR7 breakout, gold.      |
+//|                                                                  |
+//|  Setup : yesterday's range (server day) is narrower than each of |
+//|          the 6 days before it ("NR7").                           |
+//|  Entry : today, from 02:00 server, buy if Bid breaks above       |
+//|          yesterday's high, sell if Bid breaks below its low.     |
+//|          First break only, one trade per day.                    |
+//|  Stop  : the other side of yesterday's range.  Target: 2R.       |
+//|  Exit  : any open trade is closed at 23:00 server.               |
+//|  Skip  : the day if price already broke out before 02:00 (the    |
+//|          01:00 reopen hour has wide spreads and unreliable       |
+//|          quotes; in the backtest those trades lost).             |
+//|                                                                  |
+//|  Research (Round 4/5, goldbots repo research/):                  |
+//|   gold 2009-2026 net: 598 trades, +0.07R/trade, t 1.80 (FAILED   |
+//|   the strict gold test); silver 2009-2026 gross: t 3.27, PASSED  |
+//|   the confirmation test. Without 01:00-hour triggers: gold       |
+//|   +0.10R (t 2.37) - that rule was added AFTER seeing this.       |
+//|  Small edge at best. Do NOT trade real money with this EA.       |
+//+------------------------------------------------------------------+
+#property strict
+#property version "1.00"
+
+input double   RiskPercent         = 0.5;    // Risk % of equity per trade
+input double   MaxRiskPercent      = 3.0;    // Skip trade if the minimum lot would risk more than this
+input double   RewardR             = 2.0;    // Take profit = this x stop distance
+input int      StartHour           = 2;      // No entries before this server hour (2 = 8 AM PHT)
+input int      EndHour             = 23;     // No entries from here, and close open trade (23 = 5 AM PHT)
+input int      MinStopPoints       = 100;    // Skip if stop < $1.00
+input int      MaxStopPoints       = 6000;   // Skip if stop > $60.00
+input int      MaxSpreadPoints     = 60;     // Wait while spread is wider than this
+input int      SlippagePoints      = 30;
+input int      MagicNumber         = 990057;
+
+//+------------------------------------------------------------------+
+//| FTMO guard (shared logic, identical in both FTMO EAs)            |
+//|  - Records the account balance at the first tick of each server  |
+//|    day in a terminal global variable shared by all EAs.          |
+//|  - Blocks new trades and closes this EA's trades if equity falls |
+//|    DailyStopPct below that day-start balance, or MaxStopPct      |
+//|    below the challenge's initial balance.                        |
+//|  - Blocks opening/closing within NewsBufferMin of listed times.  |
+//+------------------------------------------------------------------+
+input string   _ftmo_             = "---- FTMO guard ----";
+input bool     UseFtmoGuard       = true;
+input double   InitialBalance     = 10000;  // Challenge starting balance (FTMO limits are measured from this)
+input double   DailyStopPct       = 4.0;    // Stop for the day at -4% (FTMO limit is -5%)
+input double   MaxStopPct         = 8.5;    // Stop completely at -8.5% (FTMO limit is -10%)
+input int      NewsBufferMin      = 3;      // No opening/closing within this many minutes of a news time
+input string   NewsTimes          = "15:30,17:00"; // Server times of daily high-impact US releases (8:30 & 10:00 NY)
+
+double FtmoDayStartBalance()
+{
+   datetime now = TimeCurrent();
+   string key = "FTMO_DAYSTART_" + IntegerToString((int)(now - (now % 86400)));
+   if(!GlobalVariableCheck(key)) GlobalVariableSet(key, AccountBalance());
+   return(GlobalVariableGet(key));
+}
+
+bool FtmoInNews()
+{
+   if(NewsBufferMin <= 0 || StringLen(NewsTimes) == 0) return(false);
+   string parts[];
+   int n = StringSplit(NewsTimes, ',', parts);
+   datetime now = TimeCurrent();
+   datetime day = now - (now % 86400);
+   for(int i = 0; i < n; i++)
+   {
+      string p = parts[i];
+      StringTrimLeft(p); StringTrimRight(p);
+      int c = StringFind(p, ":");
+      if(c < 0) continue;
+      int hh = (int)StringToInteger(StringSubstr(p, 0, c));
+      int mm = (int)StringToInteger(StringSubstr(p, c + 1));
+      datetime t = day + hh * 3600 + mm * 60;
+      if(MathAbs((double)(now - t)) <= NewsBufferMin * 60) return(true);
+   }
+   return(false);
+}
+
+// true = account is at a stop level: no new trades, and this EA flattens
+bool FtmoStopped()
+{
+   if(!UseFtmoGuard) return(false);
+   double eq = AccountEquity();
+   double dayStart = FtmoDayStartBalance();
+   if(eq <= dayStart * (1.0 - DailyStopPct / 100.0)) return(true);
+   if(InitialBalance > 0 && eq <= InitialBalance * (1.0 - MaxStopPct / 100.0)) return(true);
+   return(false);
+}
+
+void FtmoCloseOwn(int magic)
+{
+   for(int i = OrdersTotal() - 1; i >= 0; i--)
+   {
+      if(!OrderSelect(i, SELECT_BY_POS, MODE_TRADES)) continue;
+      if(OrderSymbol() != Symbol() || OrderMagicNumber() != magic) continue;
+      RefreshRates();
+      double px = (OrderType() == OP_BUY) ? Bid : Ask;
+      if(!OrderClose(OrderTicket(), OrderLots(), px, 30, clrOrange))
+         PrintFormat("FTMO guard close failed #%d: error %d", OrderTicket(), GetLastError());
+      else
+         PrintFormat("FTMO guard: closed #%d (equity %.2f)", OrderTicket(), AccountEquity());
+   }
+}
+
+
+datetime nr7Day     = 0;      // day for which the NR7 check was done
+bool     nr7Active  = false;  // today is a trade day (yesterday was NR7, no early breakout)
+double   nr7High    = 0, nr7Low = 0;
+datetime decidedDay = 0;      // day on which this EA already traded (or gave up)
+
+//+------------------------------------------------------------------+
+//+------------------------------------------------------------------+
+//| GoldNotify (shared by all GoldBots EAs)                          |
+//|  - Telegram message when this EA opens or closes a trade         |
+//|  - Nightly summary at 1:05 AM PHT (19:05 server), weekly Friday  |
+//|  - Heartbeat every 5 min so GitHub Actions can raise an alarm if |
+//|    MT4 / laptop / internet / AutoTrading goes down               |
+//| Setup (once per PC): run C:\dev\GoldBots\setup_telegram.ps1      |
+//|  -> writes Common\Files\goldbots_notify.ini (TG_TOKEN, CHAT_ID)  |
+//| MT4: Tools > Options > Expert Advisors > tick "Allow WebRequest  |
+//|  for listed URL" and add https://api.telegram.org                |
+//+------------------------------------------------------------------+
+input string   _notify_           = "---- Telegram alerts ----";
+input bool     UseNotify          = true;   // Telegram trade alerts
+input bool     SendHeartbeat      = true;   // MT4-alive signal for the offline alarm
+input bool     SendDailySummary   = false;  // nightly + weekly summary (one EA per account)
+input double   GoalBalance        = 11000;  // shown in the summary as progress
+
+string   gTgToken = "", gTgChat = "", gAcct = "";
+int      gKnown[];
+datetime gLastHb = 0, gSummaryDay = 0, gGuardDay = 0;
+
+string E2(int hi, int lo) { return(ShortToString((ushort)hi) + ShortToString((ushort)lo)); }
+
+string NTrim(string s)
+{
+   int a = 0, b = StringLen(s) - 1;
+   while(a <= b && (StringGetCharacter(s, a) <= 32)) a++;
+   while(b >= a && (StringGetCharacter(s, b) <= 32)) b--;
+   if(b < a) return("");
+   return(StringSubstr(s, a, b - a + 1));
+}
+
+string NAcct()
+{
+   string c = AccountCompany();
+   if(StringFind(c, "FTMO") >= 0) return("FTMO");
+   if(StringFind(c, "XM") >= 0 || StringFind(c, "Trading Point") >= 0) return("XM");
+   return("ACCT" + IntegerToString(AccountNumber()));
+}
+
+void NotifyInit()
+{
+   gAcct = NAcct();
+   int h = FileOpen("goldbots_notify.ini", FILE_READ | FILE_TXT | FILE_COMMON | FILE_ANSI);
+   if(h == INVALID_HANDLE)
+      Print("GoldNotify: goldbots_notify.ini not found (run C:\\dev\\GoldBots\\setup_telegram.ps1). Alerts off.");
+   else
+   {
+      while(!FileIsEnding(h))
+      {
+         string line = NTrim(FileReadString(h));
+         int eq = StringFind(line, "=");
+         if(eq <= 0) continue;
+         string k = NTrim(StringSubstr(line, 0, eq));
+         string v = NTrim(StringSubstr(line, eq + 1));
+         if(k == "TG_TOKEN")   gTgToken = v;
+         if(k == "TG_CHAT_ID") gTgChat  = v;
+      }
+      FileClose(h);
+   }
+   // remember trades already open, so a restart doesn't re-announce them
+   ArrayResize(gKnown, 0);
+   for(int i = OrdersTotal() - 1; i >= 0; i--)
+      if(OrderSelect(i, SELECT_BY_POS, MODE_TRADES) && OrderSymbol() == Symbol() && OrderMagicNumber() == MagicNumber)
+      {
+         int n = ArraySize(gKnown); ArrayResize(gKnown, n + 1); gKnown[n] = OrderTicket();
+      }
+   datetime d0 = TimeCurrent() - (TimeCurrent() % 86400);
+   gSummaryDay = (TimeCurrent() >= d0 + 19 * 3600 + 5 * 60) ? d0 : d0 - 86400;   // skip only if tonight's is already past
+   EventSetTimer(60);
+}
+
+string NHex(int c) { string d = "0123456789ABCDEF"; return(StringSubstr(d, c / 16, 1) + StringSubstr(d, c % 16, 1)); }
+
+string NUrl(string s)
+{
+   uchar u[];
+   int n = StringToCharArray(s, u, 0, WHOLE_ARRAY, CP_UTF8);
+   string out = "";
+   for(int i = 0; i < n; i++)
+   {
+      int c = u[i];
+      if(c == 0) break;
+      if((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '-' || c == '_' || c == '.' || c == '~')
+         out += CharToString((uchar)c);
+      else
+         out += "%" + NHex(c);
+   }
+   return(out);
+}
+
+int NPost(string method, string params)
+{
+   if(IsTesting() || StringLen(gTgToken) == 0) return(-2);
+   string url = "https://api.telegram.org/bot" + gTgToken + "/" + method;
+   char data[], res[]; string rh;
+   StringToCharArray(params, data, 0, StringLen(params));
+   ResetLastError();
+   int code = WebRequest("POST", url, "Content-Type: application/x-www-form-urlencoded\r\n", 5000, data, res, rh);
+   if(code == -1)
+      PrintFormat("GoldNotify: web request failed, error %d. Add https://api.telegram.org in Tools > Options > Expert Advisors.", GetLastError());
+   else if(code != 200)
+      PrintFormat("GoldNotify: Telegram HTTP %d", code);
+   return(code);
+}
+
+void TgSend(string text)
+{
+   if(!UseNotify || StringLen(gTgChat) == 0) return;
+   NPost("sendMessage", "chat_id=" + NUrl(gTgChat) + "&disable_web_page_preview=true&text=" + NUrl(text));
+}
+
+// Heartbeat: stored in the bot's short description for a per-account language code,
+// read by the GitHub Actions watchdog. Only sent while MT4 is connected and AutoTrading is on.
+void NHeartbeat()
+{
+   if(!SendHeartbeat || IsTesting()) return;
+   if(gLastHb > 0 && TimeLocal() - gLastHb < 300) return;
+   if(!IsConnected() || !IsExpertEnabled()) return;
+   gLastHb = TimeLocal();
+   string lang = (gAcct == "FTMO") ? "ab" : "aa";
+   NPost("setMyShortDescription", "language_code=" + lang + "&short_description=" + NUrl("hb " + IntegerToString((int)TimeGMT()) + " " + gAcct));
+}
+
+// Money put in (deposits minus withdrawals) = sum of balance entries in account history.
+// Needs the Account History tab set to "All History".
+double NStartBal()
+{
+   double s = 0;
+   for(int i = OrdersHistoryTotal() - 1; i >= 0; i--)
+      if(OrderSelect(i, SELECT_BY_POS, MODE_HISTORY) && OrderType() == 6) s += OrderProfit();
+   return(s);
+}
+
+string NMoney(double v) { return((v < 0 ? "-$" : "+$") + DoubleToString(MathAbs(v), 2)); }
+
+void NTrades()
+{
+   int cur[]; ArrayResize(cur, 0);
+   double tv = MarketInfo(Symbol(), MODE_TICKVALUE), ts = MarketInfo(Symbol(), MODE_TICKSIZE);
+   for(int i = OrdersTotal() - 1; i >= 0; i--)
+   {
+      if(!OrderSelect(i, SELECT_BY_POS, MODE_TRADES) || OrderSymbol() != Symbol() || OrderMagicNumber() != MagicNumber) continue;
+      if(OrderType() > OP_SELL) continue;
+      int t = OrderTicket();
+      int n = ArraySize(cur); ArrayResize(cur, n + 1); cur[n] = t;
+      bool known = false;
+      for(int k = 0; k < ArraySize(gKnown); k++) if(gKnown[k] == t) { known = true; break; }
+      if(known) continue;
+      string dir = (OrderType() == OP_BUY) ? "BUY" : "SELL";
+      string risk = "";
+      if(OrderStopLoss() > 0 && ts > 0)
+      {
+         double r = OrderLots() * MathAbs(OrderOpenPrice() - OrderStopLoss()) * tv / ts;
+         risk = "\nRisk if stop is hit: $" + DoubleToString(r, 2) + " (" + DoubleToString(100.0 * r / MathMax(AccountBalance(), 0.01), 1) + "%)";
+      }
+      TgSend((OrderType() == OP_BUY ? E2(0xD83D,0xDFE2) + " " : E2(0xD83D,0xDD34) + " ") + gAcct + " - " + WindowExpertName() + " opened " + dir + " " +
+             DoubleToString(OrderLots(), 2) + " " + OrderSymbol() + " @ " + DoubleToString(OrderOpenPrice(), Digits) +
+             "\nSL " + (OrderStopLoss() > 0 ? DoubleToString(OrderStopLoss(), Digits) : "none") +
+             " - TP " + (OrderTakeProfit() > 0 ? DoubleToString(OrderTakeProfit(), Digits) : "none (time exit)") + risk);
+   }
+   for(int j = 0; j < ArraySize(gKnown); j++)
+   {
+      bool still = false;
+      for(int m = 0; m < ArraySize(cur); m++) if(cur[m] == gKnown[j]) { still = true; break; }
+      if(still) continue;
+      if(!OrderSelect(gKnown[j], SELECT_BY_TICKET, MODE_HISTORY) || OrderCloseTime() == 0) continue;
+      double pl = OrderProfit() + OrderSwap() + OrderCommission();
+      string why = "closed";
+      if(OrderTakeProfit() > 0 && MathAbs(OrderClosePrice() - OrderTakeProfit()) < 10 * Point) why = "hit TAKE PROFIT";
+      else if(OrderStopLoss() > 0 && MathAbs(OrderClosePrice() - OrderStopLoss()) < 10 * Point) why = "hit STOP LOSS";
+      else why = "closed on time";
+      TgSend((pl >= 0 ? ShortToString(0x2705) + " " : ShortToString(0x274C) + " ") + gAcct + " - " + WindowExpertName() + " " + why + " " +
+             (OrderType() == OP_BUY ? "BUY" : "SELL") + " " + DoubleToString(OrderLots(), 2) + " @ " +
+             DoubleToString(OrderClosePrice(), Digits) + ": " + NMoney(pl) +
+             "\nBalance: $" + DoubleToString(AccountBalance(), 2));
+   }
+   ArrayResize(gKnown, ArraySize(cur));
+   for(int q = 0; q < ArraySize(cur); q++) gKnown[q] = cur[q];
+}
+
+double NClosedSince(datetime from, int &count)
+{
+   double s = 0; count = 0;
+   for(int i = OrdersHistoryTotal() - 1; i >= 0; i--)
+   {
+      if(!OrderSelect(i, SELECT_BY_POS, MODE_HISTORY) || OrderType() > OP_SELL) continue;
+      if(OrderCloseTime() < from) continue;
+      s += OrderProfit() + OrderSwap() + OrderCommission(); count++;
+   }
+   return(s);
+}
+
+// Nightly at 19:05 server (1:05 AM PHT) Mon-Fri; Friday also reports the week.
+void NSummary()
+{
+   if(!SendDailySummary || IsTesting()) return;
+   datetime now = TimeCurrent();
+   datetime day = now - (now % 86400);
+   int dow = TimeDayOfWeek(now);
+   if(dow < 1 || dow > 5 || day == gSummaryDay) return;
+   if(now < day + 19 * 3600 + 5 * 60) return;
+   gSummaryDay = day;
+   int nd, nw;
+   double pd = NClosedSince(day, nd);
+   double pw = NClosedSince(day - (dow - 1) * 86400, nw);
+   string msg = "" + E2(0xD83D,0xDCCA) + " " + gAcct + " nightly summary (" + TimeToString(now, TIME_DATE) + ")\n" +
+                "Today: " + IntegerToString(nd) + " trade(s), " + NMoney(pd) + "\n" +
+                "Balance: $" + DoubleToString(AccountBalance(), 2) + " - Equity: $" + DoubleToString(AccountEquity(), 2);
+   if(GoalBalance > 0)
+      { double st = NStartBal(); double need = GoalBalance - st; double made = AccountBalance() - st;
+        if(st > 0 && need > 0)
+           msg += "\nGoal $" + DoubleToString(GoalBalance, 0) + ": " + NMoney(made) + " of +$" + DoubleToString(need, 0) + " (" + DoubleToString(100.0 * made / need, 1) + "%)";
+        else
+           msg += "\nGoal $" + DoubleToString(GoalBalance, 0) + ": " + DoubleToString(100.0 * AccountBalance() / GoalBalance, 1) + "% there"; }
+   if(dow == 5)
+      msg += "\n\n" + E2(0xD83D,0xDDD3) + " This week: " + IntegerToString(nw) + " trade(s), " + NMoney(pw);
+   TgSend(msg);
+}
+
+void NGuardAlert()
+{
+   datetime day = TimeCurrent() - (TimeCurrent() % 86400);
+   if(gGuardDay == day) return;
+   gGuardDay = day;
+   TgSend(E2(0xD83D,0xDED1) + " " + gAcct + " safety guard triggered: equity $" + DoubleToString(AccountEquity(), 2) +
+          ". Bots stopped for the day (or for good at -8.5%). Check the account.");
+}
+
+void OnTimer()
+{
+   NHeartbeat();
+   NTrades();
+   NSummary();
+}
+
+void OnDeinit(const int reason)
+{
+   EventKillTimer();
+}
+//+---------------------- end GoldNotify ----------------------------+
+
+//+------------------------------------------------------------------+
+int OnInit()
+{
+   PrintFormat("%s specs: ContractSize=%.2f MinLot=%.2f LotStep=%.2f TickValue=%.5f TickSize=%.5f",
+               Symbol(), MarketInfo(Symbol(), MODE_LOTSIZE), MarketInfo(Symbol(), MODE_MINLOT),
+               MarketInfo(Symbol(), MODE_LOTSTEP), MarketInfo(Symbol(), MODE_TICKVALUE), MarketInfo(Symbol(), MODE_TICKSIZE));
+   PrintFormat("GoldNR7 inputs: RiskPercent=%.2f RewardR=%.1f StartHour=%d EndHour=%d Magic=%d", RiskPercent, RewardR, StartHour, EndHour, MagicNumber);
+   NotifyInit();
+   return(INIT_SUCCEEDED);
+}
+
+datetime DayStart(datetime t) { return(t - (t % 86400)); }
+
+// Decide once per day (first tick at/after StartHour): was yesterday an NR7 day, and has price stayed inside?
+void CheckNR7(datetime day)
+{
+   nr7Day = day; nr7Active = false;
+   if(iTime(NULL, PERIOD_D1, 0) < day) { Print("NR7: today's D1 bar not available yet"); nr7Day = 0; return; }
+   double r[8];
+   for(int k = 1; k <= 7; k++)
+   {
+      double h = iHigh(NULL, PERIOD_D1, k), l = iLow(NULL, PERIOD_D1, k);
+      if(h <= 0 || l <= 0) { Print("NR7: D1 history missing"); nr7Day = 0; return; }
+      r[k] = h - l;
+   }
+   bool nr7 = true;
+   for(int k = 2; k <= 7; k++) if(!(r[1] < r[k])) { nr7 = false; break; }
+   nr7High = iHigh(NULL, PERIOD_D1, 1); nr7Low = iLow(NULL, PERIOD_D1, 1);
+   if(!nr7) { PrintFormat("NR7: no setup today (yesterday range %.2f)", r[1]); return; }
+   double hiToday = iHigh(NULL, PERIOD_D1, 0), loToday = iLow(NULL, PERIOD_D1, 0);
+   if(hiToday >= nr7High || loToday <= nr7Low)
+   {
+      PrintFormat("NR7: setup (range %.2f) but price already broke out before %02d:00 -> skip day", r[1], StartHour);
+      return;
+   }
+   nr7Active = true;
+   PrintFormat("NR7: SETUP today. Yesterday range %.2f (high %.2f / low %.2f). Waiting for a break.", r[1], nr7High, nr7Low);
+}
+
+//+------------------------------------------------------------------+
+void OnTick()
+{
+   NTrades();
+   NSummary();
+   NHeartbeat();
+
+   if(FtmoStopped()) { NGuardAlert(); FtmoCloseOwn(MagicNumber); return; }
+
+   if(CountOpenTrades() > 0) { CloseAtSessionEnd(); return; }
+
+   datetime now = TimeCurrent();
+   int dow = TimeDayOfWeek(now);
+   if(dow < 1 || dow > 5) return;
+   datetime day = DayStart(now);
+   if(TimeHour(now) < StartHour || TimeHour(now) >= EndHour) return;
+   if(decidedDay == day) return;
+   if(nr7Day != day) CheckNR7(day);
+   if(!nr7Active) return;
+
+   RefreshRates();
+   int dir = 0;
+   if(Bid >= nr7High)      dir = 1;
+   else if(Bid <= nr7Low)  dir = -1;
+   if(dir == 0) return;
+
+   if(FtmoInNews()) return;                                         // wait out the news buffer
+   if(MarketInfo(Symbol(), MODE_SPREAD) > MaxSpreadPoints) return;  // wait for a normal spread
+
+   decidedDay = day;                                                // first break of the day: act once
+   double eb   = Bid;                                               // trigger price (bid), as in the backtest
+   double stop = (dir > 0) ? nr7Low : nr7High;
+   double R    = (dir > 0) ? eb - nr7Low : nr7High - eb;
+   double fill = (dir > 0) ? Ask : Bid;
+   int stopPts = (int)MathRound(MathAbs(fill - stop) / Point);
+   if(R <= 0 || stopPts < MinStopPoints || stopPts > MaxStopPoints)
+   {
+      PrintFormat("NR7 skip: stop %d pts outside %d..%d", stopPts, MinStopPoints, MaxStopPoints);
+      return;
+   }
+   double tp = (dir > 0) ? eb + RewardR * R : eb - RewardR * R;
+   double lots = CalculateLots(stopPts);
+   if(lots <= 0) return;
+   SendWithLevels(dir > 0 ? OP_BUY : OP_SELL, lots, stop, tp, dir > 0 ? "NR7 Buy" : "NR7 Sell", dir > 0 ? clrDodgerBlue : clrCrimson);
+}
+
+//+------------------------------------------------------------------+
+void CloseAtSessionEnd()
+{
+   if(FtmoInNews()) return;
+   for(int i = OrdersTotal() - 1; i >= 0; i--)
+   {
+      if(!OrderSelect(i, SELECT_BY_POS, MODE_TRADES)) continue;
+      if(OrderSymbol() != Symbol() || OrderMagicNumber() != MagicNumber) continue;
+      datetime tradeEnd = DayStart(OrderOpenTime()) + EndHour * 3600;
+      if(TimeCurrent() < tradeEnd) continue;
+      RefreshRates();
+      double px = (OrderType() == OP_BUY) ? Bid : Ask;
+      if(!OrderClose(OrderTicket(), OrderLots(), px, SlippagePoints, clrYellow))
+         PrintFormat("Time-exit close failed #%d: error %d", OrderTicket(), GetLastError());
+   }
+}
+
+//+------------------------------------------------------------------+
+double CalculateLots(int slPoints)
+{
+   double equity       = AccountEquity();
+   double tickValue    = MarketInfo(Symbol(), MODE_TICKVALUE);
+   double tickSize     = MarketInfo(Symbol(), MODE_TICKSIZE);
+   double lotStep      = MarketInfo(Symbol(), MODE_LOTSTEP);
+   double minLot       = MarketInfo(Symbol(), MODE_MINLOT);
+   double marginPerLot = MarketInfo(Symbol(), MODE_MARGINREQUIRED);
+   if(equity <= 0 || tickValue <= 0 || tickSize <= 0 || lotStep <= 0 || marginPerLot <= 0) return(0);
+
+   double lossPerLot = slPoints * tickValue * (Point / tickSize);
+   double lots       = MathFloor((equity * RiskPercent / 100.0) / lossPerLot / lotStep + 1e-8) * lotStep;
+   double maxByMargin = (AccountFreeMargin() * 0.85) / marginPerLot;
+   if(lots > maxByMargin) lots = MathFloor(maxByMargin / lotStep) * lotStep;
+
+   if(lots < minLot)
+   {
+      double pct = 100.0 * minLot * lossPerLot / equity;
+      if(pct > MaxRiskPercent || minLot > maxByMargin)
+      {
+         PrintFormat("Skip: min lot %.2f would risk %.2f (%.1f%% of equity), cap %.1f%%", minLot, minLot * lossPerLot, pct, MaxRiskPercent);
+         return(0);
+      }
+      lots = minLot;
+   }
+   lots = NormalizeDouble(lots, 2);
+   PrintFormat("Sizing: equity=%.2f stop=%d pts lots=%.2f riskAtSL=%.2f (%.2f%%)",
+               equity, slPoints, lots, lots * lossPerLot, 100.0 * lots * lossPerLot / equity);
+   return(lots);
+}
+
+
+//+------------------------------------------------------------------+
+// Market order with absolute stop / target prices, split if above the max lot
+void SendWithLevels(int cmd, double totalLots, double sl, double tp, string comment, color clr)
+{
+   double maxLot  = MarketInfo(Symbol(), MODE_MAXLOT);
+   double minLot  = MarketInfo(Symbol(), MODE_MINLOT);
+   double lotStep = MarketInfo(Symbol(), MODE_LOTSTEP);
+   double remaining = totalLots;
+   while(remaining >= minLot - 1e-8)
+   {
+      double chunk = NormalizeDouble(MathFloor(MathMin(remaining, maxLot) / lotStep + 1e-8) * lotStep, 2);
+      if(chunk < minLot) break;
+      int ticket = -1;
+      for(int attempt = 0; attempt < 3 && ticket < 0; attempt++)
+      {
+         RefreshRates();
+         double price = (cmd == OP_BUY) ? Ask : Bid;
+         ticket = OrderSend(Symbol(), cmd, chunk, NormalizeDouble(price, Digits), SlippagePoints,
+                            NormalizeDouble(sl, Digits), NormalizeDouble(tp, Digits), comment, MagicNumber, 0, clr);
+         if(ticket < 0)
+         {
+            int err = GetLastError();
+            PrintFormat("OrderSend %.2f lots failed (attempt %d): error %d", chunk, attempt + 1, err);
+            if(err != ERR_REQUOTE && err != ERR_PRICE_CHANGED && err != ERR_OFF_QUOTES &&
+               err != ERR_SERVER_BUSY && err != ERR_TRADE_CONTEXT_BUSY) break;
+            Sleep(500);
+         }
+      }
+      if(ticket < 0) { PrintFormat("Split order stopped: %.2f lots not opened", remaining); break; }
+      remaining = NormalizeDouble(remaining - chunk, 2);
+   }
+}
+
+//+------------------------------------------------------------------+
+int CountOpenTrades()
+{
+   int count = 0;
+   for(int i = OrdersTotal() - 1; i >= 0; i--)
+      if(OrderSelect(i, SELECT_BY_POS, MODE_TRADES) && OrderSymbol() == Symbol() && OrderMagicNumber() == MagicNumber)
+         count++;
+   return(count);
+}
+//+------------------------------------------------------------------+
