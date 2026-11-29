@@ -37,3 +37,26 @@ H-K NR7 breakout (volatility compression is followed by expansion).
 H-M Asia drift with trend filter (Asian physical buying shows up mostly in bull markets).
     Each weekday, only if yesterday's close > 200-day average of daily closes: long at the open of the 01:00
     bar, exit at the open of the 10:00 bar, 3% safety stop (same as the GoldAsiaDrift EA). Otherwise flat.
+Implementation notes (fixed 2026-11-30 00:0x PHT, still before the first run):
+- H-H: if the gap has already been filled by the time of entry (price at entry is already past the previous
+  week's close), there is no trade.
+- H-K: breakouts are judged on bid prices; long entries pay the spread on entry, short exits pay it on exit.
+Round 4 RESULTS (run once, 2026-11-30 ~00:10 PHT; full output in round4_results.txt):
+- H-E turn of month:        t 2.43, PF 1.53, 11/18 yrs  -> FAIL (R1)
+- H-G US-data drift:        t 1.02, PF 1.15             -> FAIL
+- H-H weekend gap fade:     t -0.83                     -> FAIL
+- H-J overreaction reversal: t -2.75 (big days CONTINUE, they don't reverse) -> FAIL
+- H-K NR7 breakout:         t 1.80, PF 1.20, 15/18 yrs  -> FAIL (R1)
+- H-M Asia drift + 200d trend filter: t 3.13, Sharpe 0.76, 11/18 yrs, 2009-14 Sharpe 0.66 5/6 yrs -> PASS (all R1-R6)
+Round 4 VERIFICATION (2026-11-30 ~00:20 PHT, verify_hm.py / verify_hm2.py):
+- Code: an independent re-implementation of H-M matches exactly (max diff 0.0). Data time zones line up
+  in all three files (US-data hour spike at 15-17 server in every period).
+- BUT the trend filter is not what works: gold rises in Asian hours in BOTH trends (+0.51 bp/hour in uptrends,
+  +0.48 bp/hour in downtrends; rest of day ~0 / -0.26). Unfiltered Asia drift 2009-2026: Sharpe 0.84, t 3.54,
+  12/18 years. Filter made 2015-2022 worse (-3.3% vs +15.1%). SMA length doesn't matter (100-250 all ~0.76).
+- Conclusion: H-M's pass is the existing Asia drift (H-B1) with an unhelpful filter. Do NOT add the filter
+  (it would also switch the bot off now: close 3679.59 < 200d avg 4372.66 on 2026-11-27).
+- The Asia drift itself: real-looking over 17 years but thin (about +2.6 bp/day net at 1x), flat in 2015-2022
+  (Sharpe 0.28), and nearly gone at double spread (t 0.89). It stays the bot's basis; it is not a strong edge.
+- Leads for future forward tests (NOT passes): big-day continuation (H-J lost in 16/18 years -> the opposite
+  direction may work; post-hoc, must be pre-registered), turn of month (t 2.43), NR7 breakout (t 1.80, 15/18 yrs).
