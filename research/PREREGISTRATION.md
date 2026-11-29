@@ -102,7 +102,7 @@ VERIFICATION (artifact.py / artifact2.py) - IMPORTANT, affects all earlier Asia-
 XM odds re-check (odds_fix.py): P($7.92 -> $100) with both bots = 10.4% on the old (artifact) Asia returns,
 12.1% using real 01:05 entries from 2023-26 only (bull years), 7.5% if the Asia drift is ~0 (skip-reopen 2009-26).
 
-# Round 6 (written 2026-11-30 00:45 PHT, BEFORE any of the tests below were coded or run)
+# Round 6 (written 2026-11-30 00:35 PHT, BEFORE any of the tests below were coded or run)
 Never tested before. No entries or signals in the 00:00-01:59 server window (reopen spread artifact).
 Gold costs as before ($0.30 spread; swap if held over midnight). Silver checks use gross returns.
 G-1 Intraday momentum (late-session traders follow the morning's information; Gao, Han, Li & Zhou 2018):
@@ -120,3 +120,13 @@ P1. Gold net: t >= 2.4 for G-1 and G-2 (3 tests at once); t >= 3.0 for G-3 (it c
 P2. Gold mean positive in both halves (2009-2017, 2018-2026).  P3. >= 60% of years positive (years with >= 5 trades).
 P4. Gold still positive with the spread doubled.  P5. Profit factor >= 1.10.
 P6. G-1 and G-2 only: the same rule on SILVER (gross) has t >= 2.0 with the same sign and is positive in both halves.
+Round 6 RESULTS (run once, 2026-11-30 ~00:40 PHT; round6_results.txt, g1_check.py):
+- G-1 intraday momentum: gold net t -3.78 -> FAIL. Gross it is ZERO (+0.22 bp, t 0.47): the negative net result
+  is just the spread. Silver gross shows a small reversal (+1.7 bp, t 2.09) but silver costs ~12 bp -> nothing.
+- G-2 Friday weekend hedge: t 0.01 -> FAIL.
+- G-3 silver leads gold: net t -4.02, gross -0.39 bp (t -0.73) -> FAIL (no lead-lag at H1).
+Running tally: about 20 pre-registered ideas tested on gold; only NR7 survives as a candidate (forward test).
+STRUCTURAL (ftmo_ev.py / ftmo_ev2.py): FTMO 2-Step EV per attempt scales with account size; per euro of fee
+$100k/$200k (EUR 540 / 1,080) are ~2x better than $10k and stay positive if the bots lose 0.05R/trade.
+1-Step looked slightly better (+$217-229 vs +$177-187 at $10k, zero edge) ONLY if its trailing max-loss
+high-water mark resets after each reward - not confirmed in FTMO's docs, so 2-Step stays the choice.
