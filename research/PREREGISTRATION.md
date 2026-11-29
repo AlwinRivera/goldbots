@@ -130,3 +130,9 @@ STRUCTURAL (ftmo_ev.py / ftmo_ev2.py): FTMO 2-Step EV per attempt scales with ac
 $100k/$200k (EUR 540 / 1,080) are ~2x better than $10k and stay positive if the bots lose 0.05R/trade.
 1-Step looked slightly better (+$217-229 vs +$177-187 at $10k, zero edge) ONLY if its trailing max-loss
 high-water mark resets after each reward - not confirmed in FTMO's docs, so 2-Step stays the choice.
+COST CHECK (2026-11-30 ~00:50 PHT; cost_per_r.py, orb_wide.py, ftmo_cost.py). Assumes ZERO true edge + real spread:
+- Spread cost per trade: ORB (stop at range middle, median $6.32) 0.057R; wide-stop ORB (other side of range,
+  median $10.85) 0.033R; NR7 (median $25.49) 0.014R. Wide-stop ORB backtest 2023-26: net -0.002R (t -0.05).
+- FTMO 2-Step $10k EV/attempt at 1.5%: ORB+NR7 (current) +$32, ~38 trading days to funded; wide ORB+NR7 +$42
+  (54 days); NR7 only +$46 but ~448 trading days. Wider stops barely help (trade outcomes shrink too).
+  Decision: keep the current FTMO setup. Same setup at $100k ~ +$650/attempt (fee is a smaller share).
