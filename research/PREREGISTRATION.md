@@ -137,7 +137,7 @@ COST CHECK (2026-11-30 ~00:50 PHT; cost_per_r.py, orb_wide.py, ftmo_cost.py). As
   (54 days); NR7 only +$46 but ~448 trading days. Wider stops barely help (trade outcomes shrink too).
   Decision: keep the current FTMO setup. Same setup at $100k ~ +$650/attempt (fee is a smaller share).
 
-# Round 7 (written 2026-11-30 00:50 PHT, BEFORE any test below was coded or run) - FRESH GOLD DATA
+# Round 7 (written 2026-11-30 00:45 PHT, BEFORE any test below was coded or run) - FRESH GOLD DATA
 Data: XAU/USD H1 2004-06-11 -> 2009-03-13 from the public dataset github.com/FeziweMelvin/xauusd-gold-price,
 never used before. Same server time zone as our data (hourly returns correlate 0.99 at zero shift, winter and
 summer, 2015-2020 overlap). Costs: $0.30 spread (gold was $380-1,000 then, so this is relatively costly).
@@ -148,3 +148,11 @@ F-2 Asia drift without the reopen hour: long at the open of the 02:00 bar, exit 
 F-3 Turn of month: exactly H-E.
 Confirmation rule (each, net of costs): mean > 0 with t >= 2.0, AND positive in at least 3 of the 4 full years
 2005-2008. Only ~4.75 years: a FAIL does not prove there is no edge, a PASS is real evidence.
+Round 7 RESULTS (run once, 2026-11-30 ~00:50 PHT; round7_results.txt) on FRESH gold 2004-06 -> 2009-03:
+- F-1 NR7 (EA rules): 116 trades, net +0.17R/trade, t 1.84, positive in 6/6 years (4/4 full) -> NOT CONFIRMED
+  by the t >= 2.0 rule (narrow miss), but positive again: gold 2009-26, silver 2009-26 and fresh gold 2004-09.
+- F-2 Asia drift from 02:00: net -0.027%/day, 0/4 full years -> NOT CONFIRMED (gross +2.4 bp < costs).
+- F-3 Turn of month: net -0.38% (2008 -29.7%) -> NOT CONFIRMED.
+FTMO MIX (ftmo_mix.py): NR7 ONLY at 3% beats ORB 1.5% + NR7 1.5% under both assumptions:
+  no edge: EV +$123 vs +$29, funded 27.6% vs 20.4%; NR7 +0.10R: EV +$615 vs +$70, funded 53.8% vs 22.6%;
+  cost: median ~125-137 trading days to funded instead of ~40. Decision: FTMO = NR7 only at 3%.
