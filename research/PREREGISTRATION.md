@@ -199,3 +199,11 @@ Round 9 RESULTS (run once, 2026-12-05 ~10:30 PHT; round9_results.txt). X-0 repro
 Paired difference vs X-0 in gold: X-1 16:00 t -0.87; X-2 20:00 t -0.65; X-3 no target t +1.15; X-4 3R t +0.27;
 X-5 next-day hold t +0.71 (and negative in silver). NONE reaches t 2.5 -> no change. The EA keeps the 2R target and
 23:00 exit. (Later exits/no target are not worse, and earlier exits are not better; the edge is in the entry.)
+
+# Checks 2026-12-05 afternoon (not pre-registered; decision support only)
+SPEED (speed.py, FTMO $10k 2-Step sim, whole gold days): median trading days to funded / pass rate (half edge, measured):
+1.5%/3% 118d 39%/60%; 2%/4% 67d 35%/53%; 3%/3% 58d 37%/52%; 3%/5% 31d 19%/25%.
+-> Challenge phase uses 2% (NR7 days 4%); funded account goes back to 1.5%/3%.
+SILVER NET (silver_net.py): the silver breakout result was GROSS. Median silver stop is only $0.47, so a 2c spread costs
+0.042R: net +0.003R (t 0.22) at 2c, -0.022R at 3c, and negative since 2015. Same-day correlation with gold 0.49
+(85% same direction). -> Silver NOT added: the edge does not survive realistic costs.
