@@ -181,3 +181,17 @@ corr(yearly result, gold's yearly move) = -0.00 -> NOT a disguised bet on gold r
 FTMO (ftmo_k0.py, whole historical days sampled): every day 1.5% + NR7 days 3% gives EV +$310 (half edge) /
 +$842 (measured edge) per $10k attempt, funded 38-60%, ~113 trading days median; best or near-best except in the
 no-edge case (NR7-only 3% +$78 vs +$42). Decision: FTMO bot = daily breakout, 1.5% / 3% on NR7 days.
+
+# Round 9 (written 2026-12-05 ~10:20 PHT, BEFORE any test below was coded or run) - exit rules for the daily breakout
+Background: Dec 3 MAE study of K-0 trades: 11% stopped, 3% hit 2R, 86% exit at 23:00; price returned to entry after
+a stop only 12% of the time (no stop hunting). So the exit TIME (and the rarely-hit 2R target) decide most results.
+Baseline X-0 = current EA: entry from 02:00 server on a break of yesterday's high/low (skip if broken before 02:00),
+stop at the other side, 2R target, exit 23:00. Same data, fills and $0.30 spread as Round 8.
+Variants (each changes ONE thing):
+X-1 exit 16:00 server.  X-2 exit 20:00 server.
+X-3 no target (stop or 23:00 only).  X-4 3R target.
+X-5 hold one more day: exit at 22:00 server the NEXT day (stop unchanged), minus $0.25/oz overnight swap.
+Switch rule (a variant replaces X-0 only if ALL hold): paired per-trade difference vs X-0 in gold 2004-26
+has t >= 2.5 (stricter than 2.0 because 5 variants are tried); the mean difference is positive in BOTH 2004-2014
+and 2015-2026; and silver 2009-26 gross shows the same sign. If several pass, pick the largest gold t.
+Otherwise the EA stays as it is. Run ONCE; results appended below unchanged.
