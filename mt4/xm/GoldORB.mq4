@@ -134,12 +134,25 @@ int NPost(string method, string params)
    string url = "https://api.telegram.org/bot" + gTgToken + "/" + method;
    char data[], res[]; string rh;
    StringToCharArray(params, data, 0, StringLen(params));
-   ResetLastError();
-   int code = WebRequest("POST", url, "Content-Type: application/x-www-form-urlencoded\r\n", 5000, data, res, rh);
-   if(code == -1)
-      PrintFormat("GoldNotify: web request failed, error %d. Add https://api.telegram.org in Tools > Options > Expert Advisors.", GetLastError());
-   else if(code != 200)
-      PrintFormat("GoldNotify: Telegram HTTP %d", code);
+   int code = -1;
+   // Up to 3 tries: retry on network errors, HTTP 429 (rate limit) and 5xx. Not on 4060 (URL not allowed) or other 4xx.
+   for(int attempt = 1; attempt <= 3; attempt++)
+   {
+      ResetLastError();
+      code = WebRequest("POST", url, "Content-Type: application/x-www-form-urlencoded\r\n", 5000, data, res, rh);
+      int err = GetLastError();
+      if(code == 200) return(code);
+      if(code == -1 && err == 4060)
+      {
+         Print("GoldNotify: web request not allowed. Add https://api.telegram.org in Tools > Options > Expert Advisors.");
+         return(code);
+      }
+      bool retry = (code == -1 || code == 429 || code >= 500);
+      if(code == -1) PrintFormat("GoldNotify: %s try %d failed, error %d", method, attempt, err);
+      else           PrintFormat("GoldNotify: %s try %d Telegram HTTP %d", method, attempt, code);
+      if(!retry || attempt == 3) break;
+      Sleep(2000 * attempt);   // 2 s, then 4 s
+   }
    return(code);
 }
 
@@ -158,7 +171,12 @@ void NHeartbeat()
    if(!IsConnected() || !IsExpertEnabled()) return;
    gLastHb = TimeLocal();
    string lang = (gAcct == "FTMO") ? "ab" : "aa";
-   NPost("setMyShortDescription", "language_code=" + lang + "&short_description=" + NUrl("hb " + IntegerToString((int)TimeGMT()) + " " + gAcct));
+   int open = 0;
+   for(int i = OrdersTotal() - 1; i >= 0; i--)
+      if(OrderSelect(i, SELECT_BY_POS, MODE_TRADES) && OrderType() <= OP_SELL) open++;
+   // format read by watchdog: hb <unix> <ACCT> bal=<balance> eq=<equity> open=<market orders on account>
+   NPost("setMyShortDescription", "language_code=" + lang + "&short_description=" + NUrl("hb " + IntegerToString((int)TimeGMT()) + " " + gAcct +
+         " bal=" + DoubleToString(AccountBalance(), 2) + " eq=" + DoubleToString(AccountEquity(), 2) + " open=" + IntegerToString(open)));
 }
 
 // Money put in (deposits minus withdrawals) = sum of balance entries in account history.
@@ -172,6 +190,20 @@ double NStartBal()
 }
 
 string NMoney(double v) { return((v < 0 ? "-$" : "+$") + DoubleToString(MathAbs(v), 2)); }
+
+// Why a (selected, closed) order closed. The broker tags server-side SL/TP closes with
+// "[sl]" / "[tp]" in the comment; otherwise judge by price, allowing for slippage PAST the level.
+string NCloseWhy()
+{
+   string cm = OrderComment(); StringToLower(cm);
+   if(StringFind(cm, "[tp]") >= 0) return("hit TAKE PROFIT");
+   if(StringFind(cm, "[sl]") >= 0) return("hit STOP LOSS");
+   double tol = 10 * Point, cp = OrderClosePrice(), sl = OrderStopLoss(), tp = OrderTakeProfit();
+   bool buy = (OrderType() == OP_BUY);
+   if(tp > 0 && (buy ? cp >= tp - tol : cp <= tp + tol)) return("hit TAKE PROFIT");
+   if(sl > 0 && (buy ? cp <= sl + tol : cp >= sl - tol)) return("hit STOP LOSS");
+   return("closed (time exit or manual)");
+}
 
 void NTrades()
 {
@@ -205,10 +237,7 @@ void NTrades()
       if(still) continue;
       if(!OrderSelect(gKnown[j], SELECT_BY_TICKET, MODE_HISTORY) || OrderCloseTime() == 0) continue;
       double pl = OrderProfit() + OrderSwap() + OrderCommission();
-      string why = "closed";
-      if(OrderTakeProfit() > 0 && MathAbs(OrderClosePrice() - OrderTakeProfit()) < 10 * Point) why = "hit TAKE PROFIT";
-      else if(OrderStopLoss() > 0 && MathAbs(OrderClosePrice() - OrderStopLoss()) < 10 * Point) why = "hit STOP LOSS";
-      else why = "closed on time";
+      string why = NCloseWhy();
       TgSend((pl >= 0 ? ShortToString(0x2705) + " " : ShortToString(0x274C) + " ") + gAcct + " - " + WindowExpertName() + " " + why + " " +
              (OrderType() == OP_BUY ? "BUY" : "SELL") + " " + DoubleToString(OrderLots(), 2) + " @ " +
              DoubleToString(OrderClosePrice(), Digits) + ": " + NMoney(pl) +

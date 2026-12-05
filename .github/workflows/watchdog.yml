@@ -2,8 +2,8 @@ name: GoldBots offline alarm
 
 on:
   schedule:
-    # every 15 min during bot hours (UTC): 22:55-08:10 and 13:20-17:10 UTC = 6:55 AM-4:10 PM and 9:20 PM-1:10 AM PHT
-    - cron: '*/15 0-8,13-17,22,23 * * *'
+    # every 15 min; watchdog.py skips accounts outside their bot hours. Backup only: GitHub often runs this just 1-2x a day.
+    - cron: '*/15 * * * *'
   workflow_dispatch:
     inputs:
       force:
