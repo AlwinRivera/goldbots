@@ -1,0 +1,12 @@
+GOLD X-0 baseline: n 3700 mean +0.047R t 4.16
+  X-1 exit 16:00               n 3019 mean +0.049R t 5.23 | diff vs X-0 -0.0072R/day t -0.87 | 2004-14 -0.0100  2015-26 -0.0049
+  X-2 exit 20:00               n 3549 mean +0.046R t 4.20 | diff vs X-0 -0.0027R/day t -0.65 | 2004-14 -0.0041  2015-26 -0.0015
+  X-3 no target                n 3700 mean +0.051R t 4.26 | diff vs X-0 +0.0037R/day t +1.15 | 2004-14 +0.0071  2015-26 +0.0009
+  X-4 3R target                n 3700 mean +0.048R t 4.11 | diff vs X-0 +0.0006R/day t +0.27 | 2004-14 +0.0008  2015-26 +0.0005
+  X-5 hold to next day 22:00   n 3547 mean +0.057R t 3.62 | diff vs X-0 +0.0074R/day t +0.71 | 2004-14 +0.0152  2015-26 +0.0009
+SILVER X-0 baseline: n 2954 mean +0.053R t 4.18
+  X-1 exit 16:00               n 2377 mean +0.059R t 5.56 | diff vs X-0 -0.0049R/day t -0.52 | 2004-14 +0.0019  2015-26 -0.0081
+  X-2 exit 20:00               n 2854 mean +0.058R t 4.73 | diff vs X-0 +0.0033R/day t +0.76 | 2004-14 -0.0027  2015-26 +0.0062
+  X-3 no target                n 2954 mean +0.051R t 3.91 | diff vs X-0 -0.0016R/day t -0.43 | 2004-14 +0.0003  2015-26 -0.0025
+  X-4 3R target                n 2954 mean +0.052R t 4.00 | diff vs X-0 -0.0003R/day t -0.10 | 2004-14 +0.0064  2015-26 -0.0036
+  X-5 hold to next day 22:00   n 2848 mean +0.047R t 2.74 | diff vs X-0 -0.0070R/day t -0.62 | 2004-14 +0.0145  2015-26 -0.0174

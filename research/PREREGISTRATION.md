@@ -195,3 +195,7 @@ Switch rule (a variant replaces X-0 only if ALL hold): paired per-trade differen
 has t >= 2.5 (stricter than 2.0 because 5 variants are tried); the mean difference is positive in BOTH 2004-2014
 and 2015-2026; and silver 2009-26 gross shows the same sign. If several pass, pick the largest gold t.
 Otherwise the EA stays as it is. Run ONCE; results appended below unchanged.
+Round 9 RESULTS (run once, 2026-12-05 ~10:30 PHT; round9_results.txt). X-0 reproduces Round 8 (+0.047R, t 4.16).
+Paired difference vs X-0 in gold: X-1 16:00 t -0.87; X-2 20:00 t -0.65; X-3 no target t +1.15; X-4 3R t +0.27;
+X-5 next-day hold t +0.71 (and negative in silver). NONE reaches t 2.5 -> no change. The EA keeps the 2R target and
+23:00 exit. (Later exits/no target are not worse, and earlier exits are not better; the edge is in the entry.)

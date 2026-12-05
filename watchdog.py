@@ -22,9 +22,15 @@ ACCOUNTS = {"XM": "aa", "FTMO": "ab"}
 PHT = timezone(timedelta(hours=8))
 
 
-def in_trading_hours(now_pht):
-    """Bot hours in PHT: weekdays 06:55-16:10 (Asia bots) and 21:20-01:10 (breakout bots)."""
+def in_trading_hours(name, now_pht):
+    """Bot hours in PHT.
+    XM: weekdays 06:55-16:10 (Asia drift) and 21:20-01:10 (ORB).
+    FTMO: daily breakout, weekdays 07:55 until 05:10 the next morning."""
     wd, hm = now_pht.weekday(), now_pht.hour * 60 + now_pht.minute
+    if name == "FTMO":
+        if wd <= 4 and hm >= 7 * 60 + 55:
+            return True
+        return 1 <= wd <= 5 and hm <= 5 * 60 + 10  # early morning belongs to the previous weekday
     if wd <= 4 and (6 * 60 + 55 <= hm <= 16 * 60 + 10 or hm >= 21 * 60 + 20):
         return True
     if 1 <= wd <= 5 and hm <= 70:  # 00:00-01:10 belongs to the previous weekday's night session
@@ -39,8 +45,8 @@ def last_checkin(lang):
     text = r.json().get("result", {}).get("short_description", "")
     parts = text.split()
     if len(parts) >= 2 and parts[0] == "hb" and parts[1].isdigit():
-        return int(parts[1])
-    return None
+        return int(parts[1]), " ".join(parts[3:])  # extra: "b=<balance> e=<equity> o=<open trades>"
+    return None, ""
 
 
 def send(text):
@@ -51,16 +57,17 @@ def send(text):
 def main():
     now = time.time()
     now_pht = datetime.now(PHT)
-    if not in_trading_hours(now_pht) and os.environ.get("FORCE") != "1":
-        print("Outside bot hours (" + now_pht.strftime("%a %H:%M PHT") + "), nothing to check.")
-        return
+    force = os.environ.get("FORCE") == "1"
     for name, lang in ACCOUNTS.items():
-        t = last_checkin(lang)
+        if not force and not in_trading_hours(name, now_pht):
+            print(name + ": outside bot hours (" + now_pht.strftime("%a %H:%M PHT") + "), skipping.")
+            continue
+        t, extra = last_checkin(lang)
         if t is None:
             print(name + ": no check-in recorded yet (bots not set up for alerts?), skipping.")
             continue
         mins = int((now - t) / 60)
-        print(name + ": last check-in " + str(mins) + " min ago")
+        print(name + ": last check-in " + str(mins) + " min ago" + ("  " + extra if extra else ""))
         if mins < STALE_MIN:
             continue
         # Alert on first detection, then about once an hour while it stays down

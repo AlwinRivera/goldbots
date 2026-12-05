@@ -134,8 +134,14 @@ int NPost(string method, string params)
    string url = "https://api.telegram.org/bot" + gTgToken + "/" + method;
    char data[], res[]; string rh;
    StringToCharArray(params, data, 0, StringLen(params));
-   ResetLastError();
-   int code = WebRequest("POST", url, "Content-Type: application/x-www-form-urlencoded\r\n", 5000, data, res, rh);
+   int code = -1;
+   for(int attempt = 0; attempt < 3; attempt++)   // Telegram drops ~1 request in a few hundred (error 5203): retry
+   {
+      if(attempt > 0) Sleep(1500);
+      ResetLastError();
+      code = WebRequest("POST", url, "Content-Type: application/x-www-form-urlencoded\r\n", 5000, data, res, rh);
+      if(code != -1) break;
+   }
    if(code == -1)
       PrintFormat("GoldNotify: web request failed, error %d. Add https://api.telegram.org in Tools > Options > Expert Advisors.", GetLastError());
    else if(code != 200)
@@ -151,6 +157,15 @@ void TgSend(string text)
 
 // Heartbeat: stored in the bot's short description for a per-account language code,
 // read by the GitHub Actions watchdog. Only sent while MT4 is connected and AutoTrading is on.
+// Open market trades on this account (all bots), for the heartbeat
+int NOpenCount()
+{
+   int n = 0;
+   for(int i = OrdersTotal() - 1; i >= 0; i--)
+      if(OrderSelect(i, SELECT_BY_POS, MODE_TRADES) && OrderType() <= OP_SELL) n++;
+   return(n);
+}
+
 void NHeartbeat()
 {
    if(!SendHeartbeat || IsTesting()) return;
@@ -158,7 +173,8 @@ void NHeartbeat()
    if(!IsConnected() || !IsExpertEnabled()) return;
    gLastHb = TimeLocal();
    string lang = (gAcct == "FTMO") ? "ab" : "aa";
-   NPost("setMyShortDescription", "language_code=" + lang + "&short_description=" + NUrl("hb " + IntegerToString((int)TimeGMT()) + " " + gAcct));
+   NPost("setMyShortDescription", "language_code=" + lang + "&short_description=" + NUrl("hb " + IntegerToString((int)TimeGMT()) + " " + gAcct +
+         " b=" + DoubleToString(AccountBalance(), 2) + " e=" + DoubleToString(AccountEquity(), 2) + " o=" + IntegerToString(NOpenCount())));
 }
 
 // Money put in (deposits minus withdrawals) = sum of balance entries in account history.
@@ -206,8 +222,15 @@ void NTrades()
       if(!OrderSelect(gKnown[j], SELECT_BY_TICKET, MODE_HISTORY) || OrderCloseTime() == 0) continue;
       double pl = OrderProfit() + OrderSwap() + OrderCommission();
       string why = "closed";
-      if(OrderTakeProfit() > 0 && MathAbs(OrderClosePrice() - OrderTakeProfit()) < 10 * Point) why = "hit TAKE PROFIT";
-      else if(OrderStopLoss() > 0 && MathAbs(OrderClosePrice() - OrderStopLoss()) < 10 * Point) why = "hit STOP LOSS";
+      // Server marks SL/TP closes in the comment; otherwise allow for slippage past the level
+      bool isBuy = (OrderType() == OP_BUY);
+      double slip = 300 * Point;   // $3 on gold
+      if(StringFind(OrderComment(), "[tp]") >= 0 ||
+         (OrderTakeProfit() > 0 && (isBuy ? OrderClosePrice() >= OrderTakeProfit() - slip : OrderClosePrice() <= OrderTakeProfit() + slip)))
+         why = "hit TAKE PROFIT";
+      else if(StringFind(OrderComment(), "[sl]") >= 0 ||
+         (OrderStopLoss() > 0 && (isBuy ? OrderClosePrice() <= OrderStopLoss() + slip : OrderClosePrice() >= OrderStopLoss() - slip)))
+         why = "hit STOP LOSS";
       else why = "closed on time";
       TgSend((pl >= 0 ? ShortToString(0x2705) + " " : ShortToString(0x274C) + " ") + gAcct + " - " + WindowExpertName() + " " + why + " " +
              (OrderType() == OP_BUY ? "BUY" : "SELL") + " " + DoubleToString(OrderLots(), 2) + " @ " +
