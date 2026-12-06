@@ -220,3 +220,17 @@ L1-B Donchian 20: daily close above the prior 20-day high -> buy next day's 02:0
 L1-C K-0 trend filter: take K-0 trades only in the direction of the 50-day moving average (close vs MA at yesterday).
 L1-D Failed-breakout reversal: on a K-0 day whose trade is STOPPED before 20:00, open the opposite trade at the stop
      price, stop = the stop distance, target 2R, exit 23:00 (an extra trade, judged on its own).
+Loop 1 RESULTS (run once, 2026-12-07 ~00:40 PHT; loop1_results.txt). K-0 reproduces (+0.048R, t 4.23).
+- L1-A weekly breakout: +0.060R, t 2.52, both halves +, 70% yrs, 2x cost +0.051 -> FAIL (t < 3.0). NEAR MISS: same
+  "break of the prior range" idea one timeframe up; watch it, do not trade it.
+- L1-B Donchian 20: +0.077R, t 0.85, 228 trades -> FAIL.   L1-D failed-breakout reversal: t 2.36, 2015-26 +0.006 -> FAIL.
+- L1-C 50d trend filter on K-0: kept +0.063R vs dropped +0.030R, Welch t 1.48 -> FAIL (no change to the EA).
+
+# LOOP 2 (written 2026-12-07 00:42 PHT, BEFORE coding/running). Same raised bar as Loop 1.
+L2-A London breakout of the Asian range: range = 02:00-06:59 server; from 07:00 buy a break above / sell below
+     (first break only, skip if broken before 07:00... n/a), stop other side of the range, 2R target, exit 20:00.
+L2-B K-0 with close confirmation: enter only at the OPEN of the hour after an H1 bar CLOSES beyond yesterday's
+     high/low (instead of the touch); rest as K-0. Judged as a replacement: paired per-day t >= 2.5 vs K-0.
+L2-C Monthly breakout: from the 2nd trading day 02:00, break of LAST MONTH's high/low, stop other side, no target,
+     exit last trading day 22:00; swap charged.
+L2-D K-0 + L1-A together (portfolio diagnostic, cannot pass): monthly sum correlation and combined t.
