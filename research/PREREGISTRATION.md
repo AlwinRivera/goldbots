@@ -207,3 +207,16 @@ SPEED (speed.py, FTMO $10k 2-Step sim, whole gold days): median trading days to 
 SILVER NET (silver_net.py): the silver breakout result was GROSS. Median silver stop is only $0.47, so a 2c spread costs
 0.042R: net +0.003R (t 0.22) at 2c, -0.022R at 3c, and negative since 2015. Same-day correlation with gold 0.49
 (85% same direction). -> Silver NOT added: the edge does not survive realistic costs.
+
+# Round 10 / LOOP 1 (written 2026-12-07 00:25 PHT, BEFORE any test below was coded or run)
+Context: ~30 gold ideas tested so far; only the daily breakout (K-0) holds up. More ideas = more chances of a fluke,
+so the bar is RAISED for every loop round from here: gold 2004-26 net t >= 3.0, mean positive in BOTH 2004-14 and
+2015-26, still positive at 2x costs, and >= 60% of years positive. Filters of K-0 must also beat K-0 per trade with a
+paired t >= 2.5. Data, fills, $0.30 spread, conservative same-bar (stop first) as Round 8.
+L1-A Weekly breakout: from Monday 02:00 server, buy a break of LAST WEEK's high / sell a break of last week's low
+     (first break only), stop at the other side of last week's range, no target, exit Friday 22:00; swap charged.
+L1-B Donchian 20: daily close above the prior 20-day high -> buy next day's 02:00 open (below 20-day low -> sell);
+     stop 2x ATR(20); exit at the 02:00 open after a close through the 10-day opposite channel or after 20 days.
+L1-C K-0 trend filter: take K-0 trades only in the direction of the 50-day moving average (close vs MA at yesterday).
+L1-D Failed-breakout reversal: on a K-0 day whose trade is STOPPED before 20:00, open the opposite trade at the stop
+     price, stop = the stop distance, target 2R, exit 23:00 (an extra trade, judged on its own).
