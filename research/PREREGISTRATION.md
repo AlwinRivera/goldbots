@@ -243,3 +243,11 @@ Loop 2 RESULTS (run once, 2026-12-07 ~00:50 PHT; loop2_results.txt):
 L3-A K-0 with a tighter stop at the MIDDLE of yesterday's range (2R target, 23:00 exit). Replacement: paired t >= 2.5.
 L3-B Two-day breakout: levels = high/low of the last TWO days; otherwise K-0 rules. Judged on its own.
 L3-C K-0 only when ATR(20) is above its 250-day median (high-volatility regime). Filter: kept vs dropped Welch t >= 2.5.
+Loop 3 RESULTS (run once, 2026-12-07 ~01:00 PHT; loop3_results.txt):
+- L3-A mid-range stop: +0.069R (t 3.89) but paired vs K-0 only +0.022R/day, t 2.02 -> not a replacement (FAIL).
+- L3-B two-day breakout: +0.032R, t 3.77, both halves + -> passes the bar on its own, BUT it is mostly the same trades
+  as K-0 and weaker per trade, so it adds nothing to the bot. Not adopted.
+- L3-C high-vol regime filter: kept +0.040R vs dropped +0.054R (t -0.64) -> FAIL.
+SUMMARY after 3 loops (10 more ideas): nothing new beats or adds to the daily breakout. Every variant that works is the
+same thing ("price breaks a recent range, enter on the touch"); confirmations, filters, other sessions, reversals and
+longer channels all fail. Decision: keep the EA unchanged; collect live trades. Weekly breakout = only watch-list item.

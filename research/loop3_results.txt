@@ -1,0 +1,5 @@
+L3-A K-0 mid-range stop            n  3677 mean +0.069R t  3.89 | 04-14 +0.101 15-26 +0.043 | yrs+ 74% | 2x cost +0.021 -> PASS
+   L3-A vs K-0 paired: +0.0218R t 2.02 (needs >= 2.5)
+L3-B two-day breakout              n  3114 mean +0.032R t  3.77 | 04-14 +0.051 15-26 +0.017 | yrs+ 78% | 2x cost +0.018 -> PASS
+L3-C K-0 in high-vol regime        n  1856 mean +0.040R t  2.63 | 04-14 +0.080 15-26 +0.009 | yrs+ 82% -> FAIL
+   L3-C filter: kept +0.040R vs dropped +0.054R, Welch t -0.64 (needs >= 2.5)
