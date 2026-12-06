@@ -234,3 +234,12 @@ L2-B K-0 with close confirmation: enter only at the OPEN of the hour after an H1
 L2-C Monthly breakout: from the 2nd trading day 02:00, break of LAST MONTH's high/low, stop other side, no target,
      exit last trading day 22:00; swap charged.
 L2-D K-0 + L1-A together (portfolio diagnostic, cannot pass): monthly sum correlation and combined t.
+Loop 2 RESULTS (run once, 2026-12-07 ~00:50 PHT; loop2_results.txt):
+- L2-A London break of Asian range: +0.005R, t 0.29 -> FAIL.   L2-C monthly breakout: t 0.15 -> FAIL.
+- L2-B close confirmation: WORSE than K-0 by -0.035R/day (t -5.87) -> FAIL. Useful: entering on the touch matters.
+- L2-D (diagnostic) K-0 + weekly breakout: monthly corr 0.10, combined t 5.02 vs K-0 alone 4.51.
+
+# LOOP 3 (written 2026-12-07 00:52 PHT, BEFORE coding/running). Same raised bar.
+L3-A K-0 with a tighter stop at the MIDDLE of yesterday's range (2R target, 23:00 exit). Replacement: paired t >= 2.5.
+L3-B Two-day breakout: levels = high/low of the last TWO days; otherwise K-0 rules. Judged on its own.
+L3-C K-0 only when ATR(20) is above its 250-day median (high-volatility regime). Filter: kept vs dropped Welch t >= 2.5.
