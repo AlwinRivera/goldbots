@@ -302,3 +302,9 @@ Loop 7 RESULTS (run once, 2026-12-07 ~22:13 PHT; loop7_results.txt):
 - T-1 stop 10% of range: stopped 96%, -1.02R/trade -> FAIL.  T-2 stop 20%: stopped 83%, -0.53R/trade -> FAIL.
 Caveat: H1 bars make a stop hit inside the entry bar look certain (pessimistic for tight stops), but the gap is far
 too large to be that alone. The breakout needs room (the full range) to work, so it cannot be shrunk to fit XM's $9.
+
+# LOOP 8 - fair value gap retest (written 2026-12-07 22:14 PHT, BEFORE coding/running). Same raised bar.
+F-1 Any hour. Bullish FVG on H1 = high of bar t-2 < low of bar t (gap between them). Wait up to 6 bars for price to
+    come back into the gap; buy (limit) at the gap top (= low of bar t); stop at the gap bottom (= high of bar t-2);
+    2R target; exit at the open 12 bars after entry. Mirror for bearish gaps. Only gaps >= $1 wide; one trade at a time.
+    Same-bar fill and stop -> counted as a loss (conservative). Results in R.
