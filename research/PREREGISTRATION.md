@@ -298,3 +298,7 @@ Problem: XM min lot 0.10 oz; a full-range stop (~$110-140) costs $11-14, more th
 T-1 Daily breakout entry (K-0 rules) with a TIGHT stop = 10% of yesterday's range from entry, no target, exit 23:00.
 T-2 Same with stop = 20% of yesterday's range.
 Results in units of the tight stop. Also report the median stop in $ over 2025-26 (XM loss at 0.10 lot = stop/10).
+Loop 7 RESULTS (run once, 2026-12-07 ~22:13 PHT; loop7_results.txt):
+- T-1 stop 10% of range: stopped 96%, -1.02R/trade -> FAIL.  T-2 stop 20%: stopped 83%, -0.53R/trade -> FAIL.
+Caveat: H1 bars make a stop hit inside the entry bar look certain (pessimistic for tight stops), but the gap is far
+too large to be that alone. The breakout needs room (the full range) to work, so it cannot be shrunk to fit XM's $9.

@@ -1,0 +1,4 @@
+T-1 stop 10% of range              n  3677 mean -1.021R t -46.23 | 04-14 -1.058 15-26 -0.990 | yrs+ 0% | 2x cost -1.259 -> FAIL
+   stopped out 96% of trades; median stop 2025-26 $6.67 -> XM loss at 0.10 lot $0.67
+T-2 stop 20% of range              n  3677 mean -0.529R t -19.29 | 04-14 -0.523 15-26 -0.534 | yrs+ 0% | 2x cost -0.673 -> FAIL
+   stopped out 83% of trades; median stop 2025-26 $13.35 -> XM loss at 0.10 lot $1.33
