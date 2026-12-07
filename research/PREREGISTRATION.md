@@ -265,3 +265,13 @@ Loop 4 RESULTS (run once, 2026-12-07 ~21:50 PHT; loop4_results.txt):
   longs +0.063R (n 108) is a post-hoc split and partly just gold's long-run rise -> not a finding.
 - B-2 BNF-style 5% below MA25, long only: +0.071R, t 0.62, only 37 trades -> FAIL.
 Mean reversion does not work on gold the way it did for BNF in Japanese stocks; gold rewards breakouts, not fades.
+
+# LOOP 5 - fast-growth variants of the daily breakout (written 2026-12-07 21:52 PHT, BEFORE coding/running).
+Goal asked for: faster account growth. Only variants of the one proven edge (K-0); same raised bar for the total.
+G-1 Pyramid: K-0 trade; when it reaches +1R, add a second equal unit at that price and move BOTH stops to the
+    original entry; 3R target for both from the original entry; 23:00 exit. Result per day in original-R units.
+G-2 Big target: K-0 with a 5R target (instead of 2R).
+G-3 Multi-day hold with breakeven: K-0; if at 23:00 the trade is above +1R, keep it with stop at entry until 22:00
+    the next day (swap $0.25/oz); otherwise exit at 23:00 as usual.
+A variant counts as FASTER only if its paired per-day difference vs K-0 has t >= 2.5 AND its worst 20-trade
+drawdown (in R) is no more than 1.5x K-0's.
