@@ -310,3 +310,10 @@ F-1 Any hour. Bullish FVG on H1 = high of bar t-2 < low of bar t (gap between th
     Same-bar fill and stop -> counted as a loss (conservative). Results in R.
 Loop 8 RESULTS (run once, 2026-12-07 ~22:17 PHT): F-1 FVG retest: 4,749 trades, -0.153R, t -7.99, 35% wins,
 positive in only 4% of years -> clear FAIL (H1 same-bar rule is pessimistic, but not by this much).
+
+# LOOP 9 - US jobs report (NFP) days and the daily breakout (written 2026-12-07 22:32 PHT, BEFORE running).
+NFP day = the first Friday of each month (approximation: a few months used the 2nd Friday; accepted noise).
+N-1 K-0 trades on NFP Fridays vs all other K-0 trades: Welch t on the difference. If NFP days are WORSE with t <= -2.5
+    -> skip NFP days in the EA. If BETTER with t >= 2.5 -> keep (and note it). Otherwise no change.
+N-2 (diagnostic) the day AFTER... n/a (Monday). Instead: other Fridays vs non-Fridays, to separate an NFP effect
+    from a plain Friday effect.
