@@ -308,3 +308,5 @@ F-1 Any hour. Bullish FVG on H1 = high of bar t-2 < low of bar t (gap between th
     come back into the gap; buy (limit) at the gap top (= low of bar t); stop at the gap bottom (= high of bar t-2);
     2R target; exit at the open 12 bars after entry. Mirror for bearish gaps. Only gaps >= $1 wide; one trade at a time.
     Same-bar fill and stop -> counted as a loss (conservative). Results in R.
+Loop 8 RESULTS (run once, 2026-12-07 ~22:17 PHT): F-1 FVG retest: 4,749 trades, -0.153R, t -7.99, 35% wins,
+positive in only 4% of years -> clear FAIL (H1 same-bar rule is pessimistic, but not by this much).

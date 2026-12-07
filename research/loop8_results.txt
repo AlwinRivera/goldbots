@@ -1,0 +1,2 @@
+F-1 FVG retest (H1)                n  4749 mean -0.153R t -7.99 | 04-14 -0.193 15-26 -0.121 | yrs+ 4% | 2x cost -0.293 -> FAIL
+   win rate 35%
