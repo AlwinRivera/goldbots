@@ -275,3 +275,7 @@ G-3 Multi-day hold with breakeven: K-0; if at 23:00 the trade is above +1R, keep
     the next day (swap $0.25/oz); otherwise exit at 23:00 as usual.
 A variant counts as FASTER only if its paired per-day difference vs K-0 has t >= 2.5 AND its worst 20-trade
 drawdown (in R) is no more than 1.5x K-0's.
+Loop 5 RESULTS (run once, 2026-12-07 ~22:00 PHT; loop5_results.txt). K-0 in this code: +0.045R, t 4.00.
+- G-1 pyramid at +1R: +0.057R/trade; paired vs K-0 +0.011R/day, t 1.82 -> not proven faster (closest; watch list).
+- G-2 5R target: paired t 1.26 -> no.   G-3 hold winners overnight: paired t 0.67 -> no.
+All three are as profitable as K-0 but none is provably faster. EA unchanged.

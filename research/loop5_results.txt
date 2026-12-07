@@ -1,0 +1,8 @@
+K-0 baseline (this code)           n  3677 mean +0.045R t  4.00 | 04-14 +0.070 15-26 +0.025 | yrs+ 83% | 2x cost +0.018 -> PASS
+   K-0 worst 20-trade run -9.55R
+G-1 pyramid at +1R                 n  3677 mean +0.057R t  3.95 | 04-14 +0.086 15-26 +0.033 | yrs+ 83% | 2x cost +0.024 -> PASS
+   vs K-0 paired +0.0114R/day t 1.82; worst 20-trade run -10.24R
+G-2 5R target                      n  3677 mean +0.049R t  4.13 | 04-14 +0.077 15-26 +0.026 | yrs+ 83% | 2x cost +0.022 -> PASS
+   vs K-0 paired +0.0037R/day t 1.26; worst 20-trade run -9.55R
+G-3 hold winners overnight         n  3677 mean +0.048R t  3.99 | 04-14 +0.068 15-26 +0.032 | yrs+ 87% | 2x cost +0.020 -> PASS
+   vs K-0 paired +0.0025R/day t 0.67; worst 20-trade run -9.55R
