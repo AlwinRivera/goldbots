@@ -292,3 +292,9 @@ Loop 6 RESULTS (run once, 2026-12-07 ~22:08 PHT; loop6_results.txt):
 - I-1 Silver Bullet (H1 FVG at 10:00 NY): -0.013R, t -0.61, negative in both halves -> FAIL.
 - I-2 Judas swing (NY sweep of the London range, then reverse): -0.020R, t -0.69, negative in both halves -> FAIL.
 Caveat: ICT setups are usually traded on M1-M5 charts with discretion; this is the closest rule-based H1 version.
+
+# LOOP 7 - a breakout XM can afford (written 2026-12-07 22:10 PHT, BEFORE coding/running). Same raised bar.
+Problem: XM min lot 0.10 oz; a full-range stop (~$110-140) costs $11-14, more than the $9 account.
+T-1 Daily breakout entry (K-0 rules) with a TIGHT stop = 10% of yesterday's range from entry, no target, exit 23:00.
+T-2 Same with stop = 20% of yesterday's range.
+Results in units of the tight stop. Also report the median stop in $ over 2025-26 (XM loss at 0.10 lot = stop/10).
