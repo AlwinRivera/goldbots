@@ -1,0 +1,2 @@
+I-1 ICT Silver Bullet (H1)         n  1333 mean -0.013R t -0.61 | 04-14 -0.006 15-26 -0.018 | yrs+ 39% | 2x cost -0.052 -> FAIL
+I-2 ICT Judas swing                n  1496 mean -0.020R t -0.69 | 04-14 -0.014 15-26 -0.024 | yrs+ 65% | 2x cost -0.120 -> FAIL

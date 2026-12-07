@@ -288,3 +288,7 @@ I-1 Silver Bullet (H1 version): at the 17:00 server bar (10:00 NY), if the last 
 I-2 Judas swing: London range = 09:00-13:59 server. If between 14:00-16:59 price trades ABOVE the London high and
     the 16:00 bar closes back below it -> sell at the 17:00 open, stop at the highest high since 14:00, 2R target,
     exit 23:00. Mirror for a sweep of the London low -> buy. If both sides were swept, skip the day.
+Loop 6 RESULTS (run once, 2026-12-07 ~22:08 PHT; loop6_results.txt):
+- I-1 Silver Bullet (H1 FVG at 10:00 NY): -0.013R, t -0.61, negative in both halves -> FAIL.
+- I-2 Judas swing (NY sweep of the London range, then reverse): -0.020R, t -0.69, negative in both halves -> FAIL.
+Caveat: ICT setups are usually traded on M1-M5 charts with discretion; this is the closest rule-based H1 version.
