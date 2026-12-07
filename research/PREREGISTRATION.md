@@ -260,3 +260,8 @@ B-1 (both directions, volatility-scaled): yesterday's close < MA25 - 2*ATR20 -> 
     close back through MA25, or after 10 trading days. One position at a time. Swap charged.
 B-2 (BNF's own style, long only, percent): close <= 5% below MA25 -> buy at next 02:00 open; same stop/exits.
 Diagnostic only: monthly correlation of B-1 with the daily breakout (K-0).
+Loop 4 RESULTS (run once, 2026-12-07 ~21:50 PHT; loop4_results.txt):
+- B-1 MA25 +-2 ATR both ways: -0.076R, t -1.79, negative in both halves -> FAIL. Shorts (fading rallies) -0.149R lose;
+  longs +0.063R (n 108) is a post-hoc split and partly just gold's long-run rise -> not a finding.
+- B-2 BNF-style 5% below MA25, long only: +0.071R, t 0.62, only 37 trades -> FAIL.
+Mean reversion does not work on gold the way it did for BNF in Japanese stocks; gold rewards breakouts, not fades.

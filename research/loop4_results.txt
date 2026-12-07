@@ -1,0 +1,4 @@
+B-1 MA25 +-2 ATR, both ways        n   312 mean -0.076R t -1.79 | 04-14 -0.025 15-26 -0.123 | yrs+ 39% | 2x cost -0.079 -> FAIL
+   B-1 longs only +0.063R (n 108), shorts -0.149R
+B-2 5% below MA25, long only       n    37 mean +0.071R t  0.62 | 04-14 +0.103 15-26 +0.019 | yrs+ 67% | 2x cost +0.067 -> FAIL
+   monthly corr B-1 vs daily breakout 0.02
