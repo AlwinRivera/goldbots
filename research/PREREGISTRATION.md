@@ -279,3 +279,12 @@ Loop 5 RESULTS (run once, 2026-12-07 ~22:00 PHT; loop5_results.txt). K-0 in this
 - G-1 pyramid at +1R: +0.057R/trade; paired vs K-0 +0.011R/day, t 1.82 -> not proven faster (closest; watch list).
 - G-2 5R target: paired t 1.26 -> no.   G-3 hold winners overnight: paired t 0.67 -> no.
 All three are as profitable as K-0 but none is provably faster. EA unchanged.
+
+# LOOP 6 - ICT setups on gold (written 2026-12-07 22:03 PHT, BEFORE coding/running). Same raised bar.
+Server time ~ New York + 7h (both observe DST; a few weeks a year are off by 1h - accepted). H1 data only.
+I-1 Silver Bullet (H1 version): at the 17:00 server bar (10:00 NY), if the last three closed H1 bars (14:00-16:00)
+    form a bullish fair value gap (high of the 14:00 bar < low of the 16:00 bar) buy at the 17:00 open; bearish gap
+    (low of 14:00 > high of 16:00) -> sell. Stop beyond the 14:00 bar's low (buy) / high (sell). 2R target, exit 23:00.
+I-2 Judas swing: London range = 09:00-13:59 server. If between 14:00-16:59 price trades ABOVE the London high and
+    the 16:00 bar closes back below it -> sell at the 17:00 open, stop at the highest high since 14:00, 2R target,
+    exit 23:00. Mirror for a sweep of the London low -> buy. If both sides were swept, skip the day.
