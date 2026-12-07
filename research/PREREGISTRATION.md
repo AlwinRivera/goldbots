@@ -317,3 +317,5 @@ N-1 K-0 trades on NFP Fridays vs all other K-0 trades: Welch t on the difference
     -> skip NFP days in the EA. If BETTER with t >= 2.5 -> keep (and note it). Otherwise no change.
 N-2 (diagnostic) the day AFTER... n/a (Monday). Instead: other Fridays vs non-Fridays, to separate an NFP effect
     from a plain Friday effect.
+Loop 9 RESULTS (run once, 2026-12-07 ~22:35 PHT): NFP Fridays +0.031R (n 152) vs other days +0.049R, t -0.26
+(halves -0.029 / +0.062) -> no effect, no change. Other Fridays vs Mon-Thu t +0.45 -> no day-of-week effect.
