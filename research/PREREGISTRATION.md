@@ -251,3 +251,12 @@ Loop 3 RESULTS (run once, 2026-12-07 ~01:00 PHT; loop3_results.txt):
 SUMMARY after 3 loops (10 more ideas): nothing new beats or adds to the daily breakout. Every variant that works is the
 same thing ("price breaks a recent range, enter on the touch"); confirmations, filters, other sessions, reversals and
 longer channels all fail. Decision: keep the EA unchanged; collect live trades. Weekly breakout = only watch-list item.
+
+# LOOP 4 - BNF mean reversion on gold (written 2026-12-07 21:45 PHT, BEFORE coding/running). Same raised bar
+(gold 2004-26 net t >= 3.0, positive in 2004-14 AND 2015-26, >= 60% of years +, positive at 2x costs).
+Idea from Takashi Kotegawa (BNF): buy what is stretched far below its 25-day average, sell the bounce.
+B-1 (both directions, volatility-scaled): yesterday's close < MA25 - 2*ATR20 -> buy at today's 02:00 open
+    (close > MA25 + 2*ATR20 -> sell). Stop 3*ATR20 from entry (R = 3*ATR20). Exit at the next 02:00 open after a daily
+    close back through MA25, or after 10 trading days. One position at a time. Swap charged.
+B-2 (BNF's own style, long only, percent): close <= 5% below MA25 -> buy at next 02:00 open; same stop/exits.
+Diagnostic only: monthly correlation of B-1 with the daily breakout (K-0).
