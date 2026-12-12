@@ -33,6 +33,8 @@ input int      MaxStopPoints       = 30000;  // Skip if stop > $300.00
 input int      MaxSpreadPoints     = 60;     // Wait while spread is wider than this
 input int      SlippagePoints      = 30;
 input int      MagicNumber         = 990058;
+input bool     UsePendingOrders    = true;   // Place buy-stop/sell-stop at yesterday's high/low on FTMO's server (entries work while the laptop is off)
+input double   PendingMaxRisk      = 2.4;    // In pending mode each side risks at most this % (a double fill stays under FTMO's 5% daily limit)
 
 //+------------------------------------------------------------------+
 //| FTMO guard (shared logic, identical in both FTMO EAs)            |
@@ -97,6 +99,7 @@ void FtmoCloseOwn(int magic)
    {
       if(!OrderSelect(i, SELECT_BY_POS, MODE_TRADES)) continue;
       if(OrderSymbol() != Symbol() || OrderMagicNumber() != magic) continue;
+      if(OrderType() > OP_SELL) { if(!OrderDelete(OrderTicket())) PrintFormat("FTMO guard: delete pending #%d failed: %d", OrderTicket(), GetLastError()); continue; }
       RefreshRates();
       double px = (OrderType() == OP_BUY) ? Bid : Ask;
       if(!OrderClose(OrderTicket(), OrderLots(), px, 30, clrOrange))
@@ -428,7 +431,8 @@ void OnTick()
 
    if(FtmoStopped()) { NGuardAlert(); FtmoCloseOwn(MagicNumber); return; }
 
-   if(CountOpenTrades() > 0) { CloseAtSessionEnd(); return; }
+   if(CountOpenTrades() > 0) { DeletePendings("trade filled"); CloseAtSessionEnd(); return; }
+   if(UsePendingOrders) { ManagePendings(); return; }
 
    datetime now = TimeCurrent();
    int dow = TimeDayOfWeek(now);
@@ -549,12 +553,105 @@ void SendWithLevels(int cmd, double totalLots, double sl, double tp, string comm
 }
 
 //+------------------------------------------------------------------+
-int CountOpenTrades()
+int CountOpenTrades()      // market positions only (pending orders are not trades yet)
 {
    int count = 0;
    for(int i = OrdersTotal() - 1; i >= 0; i--)
-      if(OrderSelect(i, SELECT_BY_POS, MODE_TRADES) && OrderSymbol() == Symbol() && OrderMagicNumber() == MagicNumber)
+      if(OrderSelect(i, SELECT_BY_POS, MODE_TRADES) && OrderSymbol() == Symbol() && OrderMagicNumber() == MagicNumber && OrderType() <= OP_SELL)
          count++;
    return(count);
+}
+
+int CountPendings()
+{
+   int count = 0;
+   for(int i = OrdersTotal() - 1; i >= 0; i--)
+      if(OrderSelect(i, SELECT_BY_POS, MODE_TRADES) && OrderSymbol() == Symbol() && OrderMagicNumber() == MagicNumber && OrderType() > OP_SELL)
+         count++;
+   return(count);
+}
+
+void DeletePendings(string why)
+{
+   for(int i = OrdersTotal() - 1; i >= 0; i--)
+   {
+      if(!OrderSelect(i, SELECT_BY_POS, MODE_TRADES)) continue;
+      if(OrderSymbol() != Symbol() || OrderMagicNumber() != MagicNumber || OrderType() <= OP_SELL) continue;
+      if(OrderDelete(OrderTicket())) PrintFormat("Pending #%d deleted (%s)", OrderTicket(), why);
+      else PrintFormat("Pending #%d delete failed: %d", OrderTicket(), GetLastError());
+   }
+}
+
+//+------------------------------------------------------------------+
+// Pending-order mode: at the start of a trade day place a buy stop at yesterday's high and a sell stop at
+// yesterday's low, each with its stop at the other side and a RewardR target. They sit on the broker's server,
+// so the entry happens even if MT4 is offline. When one fills, the other is deleted on the next tick; at EndHour
+// unfilled orders are deleted. If MT4 is offline all day both could fill - each side's risk is capped at
+// PendingMaxRisk so even that stays inside FTMO's 5% daily limit.
+void ManagePendings()
+{
+   datetime now = TimeCurrent();
+   datetime day = DayStart(now);
+   int dow = TimeDayOfWeek(now);
+   int pend = CountPendings();
+   if(dow < 1 || dow > 5 || TimeHour(now) < StartHour || TimeHour(now) >= EndHour)
+   {
+      if(pend > 0) DeletePendings("outside trading hours");
+      return;
+   }
+   if(pend > 0)
+   {
+      // orders from an earlier day are stale
+      for(int i = OrdersTotal() - 1; i >= 0; i--)
+         if(OrderSelect(i, SELECT_BY_POS, MODE_TRADES) && OrderSymbol() == Symbol() && OrderMagicNumber() == MagicNumber &&
+            OrderType() > OP_SELL && DayStart(OrderOpenTime()) < day)
+         { DeletePendings("left from an earlier day"); break; }
+      return;
+   }
+   if(decidedDay == day) return;
+   if(nr7Day != day) CheckNR7(day);
+   if(!nr7Active) { decidedDay = day; return; }
+   if(FtmoInNews()) return;
+   if(MarketInfo(Symbol(), MODE_SPREAD) > MaxSpreadPoints) return;
+   RefreshRates();
+   if(Bid >= nr7High || Bid <= nr7Low) return;          // already broken this tick: the market-order path is not used in pending mode
+
+   decidedDay = day;
+   double spread = Ask - Bid;
+   double risk = MathMin(nr7Today ? RiskPercentNR7 : RiskPercent, PendingMaxRisk);
+   double stopLvl = MarketInfo(Symbol(), MODE_STOPLEVEL) * Point;
+   datetime expiry = day + EndHour * 3600;
+
+   // BUY STOP: fills when Ask reaches the high + spread (i.e. Bid touches the high, as in the backtest)
+   double bEntry = NormalizeDouble(nr7High + spread, Digits);
+   double bSL = NormalizeDouble(nr7Low, Digits);
+   double bR = nr7High - nr7Low;
+   double bTP = NormalizeDouble(nr7High + RewardR * bR, Digits);
+   // SELL STOP: fills when Bid reaches the low
+   double sEntry = NormalizeDouble(nr7Low, Digits);
+   double sSL = NormalizeDouble(nr7High + spread, Digits);
+   double sTP = NormalizeDouble(nr7Low - RewardR * bR, Digits);
+
+   int stopPts = (int)MathRound((bEntry - bSL) / Point);
+   if(stopPts < MinStopPoints || stopPts > MaxStopPoints) { PrintFormat("Pending skip: stop %d pts outside %d..%d", stopPts, MinStopPoints, MaxStopPoints); return; }
+   if(bEntry - Ask < stopLvl || Bid - sEntry < stopLvl) { decidedDay = 0; return; }   // too close to price for the broker; try next tick
+   double lots = CalculateLots(stopPts, risk);
+   if(lots <= 0) return;
+   string tag = nr7Today ? "NR7" : "Breakout";
+   PlacePending(OP_BUYSTOP, lots, bEntry, bSL, bTP, expiry, tag + " BuyStop", clrDodgerBlue);
+   PlacePending(OP_SELLSTOP, lots, sEntry, sSL, sTP, expiry, tag + " SellStop", clrCrimson);
+   PrintFormat("Pending orders placed: buy stop %.2f / sell stop %.2f, %.2f lots each, risk %.1f%% per side", bEntry, sEntry, lots, risk);
+}
+
+void PlacePending(int cmd, double lots, double price, double sl, double tp, datetime expiry, string comment, color clr)
+{
+   int ticket = OrderSend(Symbol(), cmd, lots, price, SlippagePoints, sl, tp, comment, MagicNumber, expiry, clr);
+   if(ticket < 0)
+   {
+      int err = GetLastError();
+      PrintFormat("%s failed with expiry (error %d), retrying without it", comment, err);
+      ticket = OrderSend(Symbol(), cmd, lots, price, SlippagePoints, sl, tp, comment, MagicNumber, 0, clr);   // deleted at EndHour by ManagePendings
+      if(ticket < 0) PrintFormat("%s failed: error %d", comment, GetLastError());
+   }
 }
 //+------------------------------------------------------------------+
