@@ -19,7 +19,9 @@
 
 input double   Leverage          = 1.0;    // Position value as a multiple of equity (1.0 = no leverage)
 input double   MaxLeverage       = 3.0;    // Skip if even the minimum lot is more than this x equity
-input double   StopPercent       = 3.0;    // Safety stop, % below entry price
+input double   StopPercent       = 3.0;    // Safety stop, % below entry price (widest allowed)
+input double   MaxRiskPercent    = 30.0;   // Stop is tightened so a stop-out loses at most this % of equity (0 = off)
+input double   MinStopDollars    = 4.0;    // Skip the day if that cap would need a stop closer than this ($ of gold price)
 input int      EntryHour         = 1;      // Server hour to buy  (1 = 7 AM PHT)
 input int      EntryMinute       = 5;      // Minute to buy (XM gold trading opens at 01:02 server)
 input int      ExitHour          = 10;     // Server hour to sell (10 = 4 PM PHT)
@@ -345,7 +347,21 @@ void OnTick()
    if(lots <= 0) return;
 
    RefreshRates();
-   double sl = NormalizeDouble(Ask * (1.0 - StopPercent / 100.0), Digits);
+   double dist = Ask * StopPercent / 100.0;                  // widest stop, price units
+   if(MaxRiskPercent > 0)
+   {
+      double perPriceUnit = lots * MarketInfo(Symbol(), MODE_LOTSIZE);   // USD per $1 gold move
+      double capDist = (perPriceUnit > 0) ? AccountEquity() * MaxRiskPercent / 100.0 / perPriceUnit : dist;
+      if(capDist < dist) dist = capDist;
+      if(dist < MinStopDollars)
+      {
+         PrintFormat("Skip: a %.0f%% risk cap needs a $%.2f stop (min $%.2f) at %.2f lots", MaxRiskPercent, dist, MinStopDollars, lots);
+         return;
+      }
+   }
+   double sl = NormalizeDouble(Ask - dist, Digits);
+   PrintFormat("Stop: $%.2f below entry -> max loss about $%.2f (%.0f%% of equity)", dist,
+               dist * lots * MarketInfo(Symbol(), MODE_LOTSIZE), 100.0 * dist * lots * MarketInfo(Symbol(), MODE_LOTSIZE) / AccountEquity());
    int ticket = OrderSend(Symbol(), OP_BUY, lots, Ask, SlippagePoints, sl, 0, "AsiaDrift", MagicNumber, 0, clrDodgerBlue);
    if(ticket < 0) PrintFormat("OrderSend failed: error %d", GetLastError());
 }
