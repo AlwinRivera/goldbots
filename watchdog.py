@@ -38,10 +38,22 @@ def in_trading_hours(name, now_pht):
     return False
 
 
+def tg(method, **kw):
+    """Telegram call with 3 tries: a dropped connection should not crash the alarm."""
+    for attempt in range(3):
+        try:
+            r = (requests.get if method.startswith("get") else requests.post)(
+                "https://api.telegram.org/bot" + TG_TOKEN + "/" + method, timeout=15, **kw)
+            r.raise_for_status()
+            return r
+        except requests.RequestException:
+            if attempt == 2:
+                raise
+            time.sleep(5)
+
+
 def last_checkin(lang):
-    r = requests.get("https://api.telegram.org/bot" + TG_TOKEN + "/getMyShortDescription",
-                     params={"language_code": lang}, timeout=15)
-    r.raise_for_status()
+    r = tg("getMyShortDescription", params={"language_code": lang})
     text = r.json().get("result", {}).get("short_description", "")
     parts = text.split()
     if len(parts) >= 2 and parts[0] == "hb" and parts[1].isdigit():
@@ -50,8 +62,7 @@ def last_checkin(lang):
 
 
 def send(text):
-    requests.post("https://api.telegram.org/bot" + TG_TOKEN + "/sendMessage",
-                  json={"chat_id": TG_CHAT_ID, "text": text}, timeout=15).raise_for_status()
+    tg("sendMessage", json={"chat_id": TG_CHAT_ID, "text": text})
 
 
 def main():
