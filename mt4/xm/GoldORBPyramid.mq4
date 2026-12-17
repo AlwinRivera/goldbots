@@ -44,7 +44,8 @@ input double   StepR               = 1.0;    // add each time price moves this m
 input double   KeepPct             = 0.0;    // after an add, a stop-out still keeps this % of equity (0 = all-in)
 input int      MaxAdds             = 20;
 input double   TrailStops          = 1.5;    // stops sit this many stop-distances behind price
-input int      HoldDays            = 1;      // close at TradeUntilHour this many days after entry (1 = next day 01:00 PHT)
+input int      HoldDays            = 2;      // close at TradeUntilHour this many days after entry (weekend -> Monday)
+input double   AddFraction         = 0.5;    // each add uses this share of the size the profit allows (0.5 = half-size adds)
 
 datetime lastBarTime  = 0;
 datetime decidedDay   = 0;    // day on which the breakout was already acted on (traded or skipped)
@@ -552,6 +553,7 @@ void ManagePyramid()
    double spendable = eqAtStop - AccountEquity() * KeepPct / 100.0;
    double lots = (lossPerLot > 0 && spendable > 0) ? MathFloor(spendable / lossPerLot / lotStep + 1e-8) * lotStep : 0;
    double maxByMargin = MathFloor((AccountFreeMargin() * 0.85) / MarketInfo(Symbol(), MODE_MARGINREQUIRED) / lotStep) * lotStep;
+   lots = MathFloor(lots * AddFraction / lotStep + 1e-8) * lotStep;
    if(lots > maxByMargin) lots = maxByMargin;
    GlobalVariableSet("PYR_LAST_" + m, px);
    GlobalVariableSet("PYR_N_" + m, adds + 1);
