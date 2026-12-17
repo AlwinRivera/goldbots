@@ -319,3 +319,9 @@ N-2 (diagnostic) the day AFTER... n/a (Monday). Instead: other Fridays vs non-Fr
     from a plain Friday effect.
 Loop 9 RESULTS (run once, 2026-12-07 ~22:35 PHT): NFP Fridays +0.031R (n 152) vs other days +0.049R, t -0.26
 (halves -0.029 / +0.062) -> no effect, no change. Other Fridays vs Mon-Thu t +0.45 -> no day-of-week effect.
+
+## Scalping check (Dec 17 2026, M1 2023-01 to 2026-11, cost $0.35/trade)
+- Session-open breakouts (10:00 / 15:30 / 16:30 server; 5/15/30-min range; 1-3R; 60/180-min hold; stop at range middle): 54 variants, 53 negative, best t 0.39. Includes the XM GoldORB setup (15:30, 30m) -> negative.
+- Fades of the same breakouts: 108 variants, all negative (best t -0.46).
+- M5 EMA20/50 pullback: 36 variants, all negative (best t -4.3).
+- Verdict: no scalp passes; spread/slippage dominates on M1-M5. Nothing deployed.
