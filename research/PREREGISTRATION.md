@@ -325,3 +325,11 @@ Loop 9 RESULTS (run once, 2026-12-07 ~22:35 PHT): NFP Fridays +0.031R (n 152) vs
 - Fades of the same breakouts: 108 variants, all negative (best t -0.46).
 - M5 EMA20/50 pullback: 36 variants, all negative (best t -4.3).
 - Verdict: no scalp passes; spread/slippage dominates on M1-M5. Nothing deployed.
+
+## Moonshot / pyramid sweep (Dec 17 2026, user request "pyramid to thousands"), XM 1:1000, spread $0.30, start $6.58
+- Tonight-style NY ORB pyramid (trail 1 stop, close 01:00 PHT): bust 71%, >=$100 0.2%, never $1000 (best $113).
+- + stop-and-reverse: bust 77%, best $146, never $1000.
+- 162-variant sweep (entry NY/London/daily breakout x step x trail x add size x hold 0/1/5 days):
+  best P(>=$1000) ~0.2-0.27% per attempt (about 1 in 400), best single outcome $4,119.
+  Top: daily breakout, add every 1 stop, trail 1.5 stops, full adds, hold <=5 days: P>=$1000 0.27%, P>=$100 1.6%, avg end $7.35 (start 6.58).
+  Caveat: picked from 162 variants, each top hit rests on 1 lucky trend; theoretical cap for ~zero edge = 6.58/1000 = 0.66%.
