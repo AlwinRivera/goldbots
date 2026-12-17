@@ -4,7 +4,7 @@
 //|  entry, no fixed target; every StepR x stop-distance in profit   |
 //|  it adds the largest size the floating profit allows and moves   |
 //|  ALL stops to one stop-distance behind price. Snowballs on a     |
-//|  trend, stopped out on a reversal. Closes everything at 19:00.   |
+//|  trend, stopped out on a reversal. Holds HoldDays, trail 1.5x.   |
 //|  UNTESTED as a strategy - a lottery ticket, sized to the $5.     |
 //|                                                                  |
 //|  US-session opening-range breakout for gold (XM GOLD#, M5)       |
@@ -43,6 +43,8 @@ input bool     Pyramid             = true;   // add on every StepR move, trail a
 input double   StepR               = 1.0;    // add each time price moves this many stop-distances
 input double   KeepPct             = 0.0;    // after an add, a stop-out still keeps this % of equity (0 = all-in)
 input int      MaxAdds             = 20;
+input double   TrailStops          = 1.5;    // stops sit this many stop-distances behind price
+input int      HoldDays            = 1;      // close at TradeUntilHour this many days after entry (1 = next day 01:00 PHT)
 
 datetime lastBarTime  = 0;
 datetime decidedDay   = 0;    // day on which the breakout was already acted on (traded or skipped)
@@ -400,9 +402,11 @@ void OnTick()
       return;
    }
 
+   int baseStopPts = stopPts;
+   if(Pyramid) stopPts = (int)MathRound(baseStopPts * TrailStops);
    double lots = CalculateLots(stopPts);
    if(lots <= 0) return;
-   GlobalVariableSet("PYR_D_" + IntegerToString(MagicNumber), stopDist);
+   GlobalVariableSet("PYR_D_" + IntegerToString(MagicNumber), baseStopPts * Point);
    GlobalVariableSet("PYR_LAST_" + IntegerToString(MagicNumber), dir > 0 ? Ask : Bid);
    GlobalVariableSet("PYR_N_" + IntegerToString(MagicNumber), 0);
 
@@ -417,7 +421,9 @@ void CloseAtSessionEnd()
    {
       if(!OrderSelect(i, SELECT_BY_POS, MODE_TRADES)) continue;
       if(OrderSymbol() != Symbol() || OrderMagicNumber() != MagicNumber) continue;
-      datetime tradeEnd = DayStart(OrderOpenTime()) + TradeUntilHour * 3600;
+      datetime tradeEnd = DayStart(OrderOpenTime()) + TradeUntilHour * 3600 + (Pyramid ? HoldDays * 86400 : 0);
+      if(TimeDayOfWeek(tradeEnd) == 6) tradeEnd += 2 * 86400;      // Saturday -> Monday
+      if(TimeDayOfWeek(tradeEnd) == 0) tradeEnd += 86400;
       if(TimeCurrent() < tradeEnd) continue;
       RefreshRates();
       double px = (OrderType() == OP_BUY) ? Bid : Ask;
@@ -525,7 +531,7 @@ void ManagePyramid()
    if((px - last) * dir < StepR * d) return;
    if(MarketInfo(Symbol(), MODE_SPREAD) > MaxSpreadPoints) return;
 
-   double newStop = NormalizeDouble(px - dir * d, Digits);
+   double newStop = NormalizeDouble(px - dir * TrailStops * d, Digits);
    double v = MarketInfo(Symbol(), MODE_TICKVALUE) / MarketInfo(Symbol(), MODE_TICKSIZE);   // $ per 1.0 price per lot
    // move all stops and compute equity if that stop is hit
    double eqAtStop = AccountBalance();

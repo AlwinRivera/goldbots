@@ -459,6 +459,7 @@ void OnTick()
    if(FtmoStopped()) { NGuardAlert(); FtmoCloseOwn(MagicNumber); return; }
 
    if(CountOpenTrades() > 0) { DeletePendings("trade filled"); CloseAtSessionEnd(); return; }
+   if(OtherBotTradeOpen()) { if(CountPendings() > 0) DeletePendings("another bot has a trade open"); return; }
    if(UsePendingOrders) { ManagePendings(); return; }
 
    datetime now = TimeCurrent();
@@ -589,6 +590,14 @@ int CountOpenTrades()      // market positions only (pending orders are not trad
       if(OrderSelect(i, SELECT_BY_POS, MODE_TRADES) && OrderSymbol() == Symbol() && OrderMagicNumber() == MagicNumber && OrderType() <= OP_SELL)
          count++;
    return(count);
+}
+
+bool OtherBotTradeOpen()   // e.g. the pyramid moonshot: don't stack two all-in bets
+{
+   for(int i = OrdersTotal() - 1; i >= 0; i--)
+      if(OrderSelect(i, SELECT_BY_POS, MODE_TRADES) && OrderMagicNumber() != MagicNumber && OrderType() <= OP_SELL)
+         return(true);
+   return(false);
 }
 
 int CountPendings()
