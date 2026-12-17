@@ -342,3 +342,9 @@ Loop 9 RESULTS (run once, 2026-12-07 ~22:35 PHT): NFP Fridays +0.031R (n 152) vs
 - D1 Kumo breakout: +0.21..0.24R t 0.8, first half negative.
 - D1 TK cross + cloud + Chikou: n 61-65 (~3.5/yr), +1.13..1.16R, t 2.0-2.1, both halves positive, 50-61% years +, holds at 2x cost.
   NEAR MISS (t<3). Fits pyramiding (big trend trades) but rare. Not deployed.
+
+## Weekly "fun money" sim (Dec 17 2026): fresh $5 each Monday, result at Friday close, 191 weeks 2023-26
+- Nightly NY pyramid re-entering after each stop-out (= current GoldORBPyramid behaviour): bust 84%, avg $0.44, best $19. BAD - chaining all-in shots compounds the bust rate.
+- ONE NY pyramid shot per week, held to Friday: bust 39%, >=$20 3.1%, >=$100 0.5%, avg $4.21.
+- Weekly-breakout pyramid (no trend filter, trail 1.5, half adds): bust 13%, >=$20 3.1%, >=$50 0.5%, >=$100 0.5%, avg $6.56 (+31%), best $177. BEST.
+- Same with 50d filter: bust 5%, avg $5.82, >=$20 2.1%.
