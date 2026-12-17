@@ -336,3 +336,9 @@ Loop 9 RESULTS (run once, 2026-12-07 ~22:35 PHT): NFP Fridays +0.031R (n 152) vs
 - Sweep 2 (entries daily/London/NY/weekly x trend filter MA20/50 x trail x add size 0.5/0.25 x hold 2/5/10d), scored on min over halves of P(>=$100):
   best: WEEKLY breakout pyramid, with 50d trend filter, trail 1.5, half adds, hold 5d: P>=$100 ~2% in both halves, bust 19%, avg end $12.25 from $6.58 (n=99 - small; weekly breakout was a t 2.52 near-miss).
   NY ORB + 20d filter: P>=$100 1.38% (vs 1.08% unfiltered), bust 39%. No variant beats ~0.2% for $1000.
+
+## Ichimoku check (Dec 17 2026; gold H1 2009-2026 -> H4/D1; 9/26/52; stop = Kijun at entry; cost $0.50)
+- H4 Kumo breakout: +0.05R t 0.58 / -0.01R. H4 TK cross (above/below cloud + Chikou): +0.16..0.21R, t 1.3.
+- D1 Kumo breakout: +0.21..0.24R t 0.8, first half negative.
+- D1 TK cross + cloud + Chikou: n 61-65 (~3.5/yr), +1.13..1.16R, t 2.0-2.1, both halves positive, 50-61% years +, holds at 2x cost.
+  NEAR MISS (t<3). Fits pyramiding (big trend trades) but rare. Not deployed.
