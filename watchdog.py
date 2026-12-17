@@ -24,10 +24,10 @@ PHT = timezone(timedelta(hours=8))
 
 def in_trading_hours(name, now_pht):
     """Bot hours in PHT.
-    XM: weekdays 06:55-16:10 (Asia drift) and 21:20-01:10 (ORB).
-    FTMO: daily breakout, weekdays 07:55 until 05:10 the next morning."""
+    XM and FTMO: daily breakout (XM = GoldBoldBreakout since Dec 17 2026),
+    weekdays 07:55 until 05:10 the next morning."""
     wd, hm = now_pht.weekday(), now_pht.hour * 60 + now_pht.minute
-    if name == "FTMO":
+    if name in ("FTMO", "XM"):
         if wd <= 4 and hm >= 7 * 60 + 55:
             return True
         return 1 <= wd <= 5 and hm <= 5 * 60 + 10  # early morning belongs to the previous weekday
