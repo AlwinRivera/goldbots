@@ -386,6 +386,9 @@ void OnTick()
    if(dir == 0) return;
 
    decidedDay = day;                          // first breakout of the day: act on it once
+   for(int z = OrdersTotal() - 1; z >= 0; z--)
+      if(OrderSelect(z, SELECT_BY_POS, MODE_TRADES) && OrderMagicNumber() != MagicNumber && OrderType() <= OP_SELL)
+      { Print("Skip: another bot already has a trade open"); return; }
 
    if(MarketInfo(Symbol(), MODE_SPREAD) > MaxSpreadPoints)
    {
