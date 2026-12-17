@@ -21,7 +21,7 @@
 
 input double   BoldTarget          = 100.0;  // Account goal ($100 = FTMO fee). At/above it: no new trades, skim alert
 input double   BoldMaxRiskPct      = 100.0;  // Bold phase: max % of equity risked per trade
-input string   BoldUntil           = "2026.03.13"; // Bold sizing until this date, then steady
+input string   BoldUntil           = "2027.03.12"; // Bold sizing until this date, then steady
 input double   SteadyRiskPct       = 20.0;   // Risk % per trade after BoldUntil
 input double   RiskPercent         = 20.0;   // (unused in bold build; kept for shared code)
 input double   RiskPercentNR7      = 20.0;   // (unused in bold build)
