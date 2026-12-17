@@ -333,3 +333,6 @@ Loop 9 RESULTS (run once, 2026-12-07 ~22:35 PHT): NFP Fridays +0.031R (n 152) vs
   best P(>=$1000) ~0.2-0.27% per attempt (about 1 in 400), best single outcome $4,119.
   Top: daily breakout, add every 1 stop, trail 1.5 stops, full adds, hold <=5 days: P>=$1000 0.27%, P>=$100 1.6%, avg end $7.35 (start 6.58).
   Caveat: picked from 162 variants, each top hit rests on 1 lucky trend; theoretical cap for ~zero edge = 6.58/1000 = 0.66%.
+- Sweep 2 (entries daily/London/NY/weekly x trend filter MA20/50 x trail x add size 0.5/0.25 x hold 2/5/10d), scored on min over halves of P(>=$100):
+  best: WEEKLY breakout pyramid, with 50d trend filter, trail 1.5, half adds, hold 5d: P>=$100 ~2% in both halves, bust 19%, avg end $12.25 from $6.58 (n=99 - small; weekly breakout was a t 2.52 near-miss).
+  NY ORB + 20d filter: P>=$100 1.38% (vs 1.08% unfiltered), bust 39%. No variant beats ~0.2% for $1000.
