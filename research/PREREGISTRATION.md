@@ -348,3 +348,8 @@ Loop 9 RESULTS (run once, 2026-12-07 ~22:35 PHT): NFP Fridays +0.031R (n 152) vs
 - ONE NY pyramid shot per week, held to Friday: bust 39%, >=$20 3.1%, >=$100 0.5%, avg $4.21.
 - Weekly-breakout pyramid (no trend filter, trail 1.5, half adds): bust 13%, >=$20 3.1%, >=$50 0.5%, >=$100 0.5%, avg $6.56 (+31%), best $177. BEST.
 - Same with 50d filter: bust 5%, avg $5.82, >=$20 2.1%.
+
+## FTMO 1-Step vs 2-Step (Dec 17 2026; simplified sim on K-0 gold trades 2004-26, rolling starts; ignores double fills/best-day/spread)
+- 1-Step (10% target, 3% daily, 10% trailing EOD max loss, 90% split; $10k EUR79): 1.5%/2.5% NR7 -> pass 64%, ~38 trades (~2.7 mo); 2.0/2.8 -> 60%, ~2.0 mo; 1.0/2.0 -> 72%, ~4.7 mo.
+- 2-Step ($10k EUR89, 80% split): 2/4 -> 55%, ~3.2 mo; 1.5/3 -> 61%, ~4.8 mo.
+- Note: pending double-fill must stay under 3% daily on 1-Step -> cap each side ~1.4% or use market orders.
