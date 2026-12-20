@@ -353,3 +353,17 @@ Loop 9 RESULTS (run once, 2026-12-07 ~22:35 PHT): NFP Fridays +0.031R (n 152) vs
 - 1-Step (10% target, 3% daily, 10% trailing EOD max loss, 90% split; $10k EUR79): 1.5%/2.5% NR7 -> pass 64%, ~38 trades (~2.7 mo); 2.0/2.8 -> 60%, ~2.0 mo; 1.0/2.0 -> 72%, ~4.7 mo.
 - 2-Step ($10k EUR89, 80% split): 2/4 -> 55%, ~3.2 mo; 1.5/3 -> 61%, ~4.8 mo.
 - Note: pending double-fill must stay under 3% daily on 1-Step -> cap each side ~1.4% or use market orders.
+
+## Round 10 (pre-registered Dec 20 2026, BEFORE running): filters on the K-0 daily breakout
+Data: K-0 gold trades (research/k0_gold_trades.csv, 2004-26) joined to daily OHLC built from H1 2009-2026 (filters need history -> 2009+ only).
+Each filter keeps a subset of trades; tested on its own, no combining, no parameter search beyond the values listed:
+ F1 Ichimoku agrees: breakout direction same side as D1 cloud (close vs cloud top/bottom, 9/26/52)
+ F2 Ichimoku TK agrees: Tenkan>Kijun for longs / < for shorts
+ F3 Inside day yesterday (yesterday's high<prior high and low>prior low)
+ F4 NR4 (yesterday narrowest of last 4)
+ F5 Low volatility regime: 20d ATR below its 100d median
+ F6 High volatility regime: 20d ATR above its 100d median
+ F7 Breakout with 5-day momentum (close vs close 5 days ago agrees)
+ F8 Breakout against 5-day momentum
+ F9 Monday/Tuesday only;  F10 Thursday/Friday only
+PASS (same bar as Loops): filtered set t >= 3.0 AND avgR >= 1.5x unfiltered avgR on the same dates, both halves positive, >= 60% of years positive, positive at 2x cost (-0.03R). 10 filters tested -> expect ~0-1 false passes; a pass is forward-tested on the FTMO trial before money.
