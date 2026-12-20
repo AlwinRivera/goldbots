@@ -387,3 +387,9 @@ Round 11 RESULTS: FTMO 1-Step sim pass/median trades — 2010-17 plain 63%/40 vs
     PASS: same bar as Round 10 (t>=3, >=1.5x unfiltered avgR, both halves +, >=60% yrs +, + at 2x cost).
  B) Standalone TSMOM on gold daily 2010-26: position = sign(L-day return), rebalanced monthly, sized to constant risk (ATR20); cost $0.50 per change.
     Report Sharpe and t for L = 1m/3m/12m. PASS: t>=3 both halves positive. (Not FTMO-friendly by itself - long holds - so informational.)
+Round 12 RESULTS:
+ A) 12-month momentum filter PASSES: n=1531, avgR +0.060 (1.54x), t 3.35, halves +0.060/+0.059, 82% yrs +. Counter-trend side +0.016 (t 0.89).
+    3m: +0.053 t2.97 (miss); 1m: +0.040 (no). Caveat: ~16 filters tried across R10-12.
+ B) Standalone monthly TSMOM: 12m Sharpe 0.39 t1.61; 3m 0.24; 1m 0.14 -> fails.
+ FTMO 1-Step sim (2.0/2.8%): filter keeps pass rate (60% vs 59%) but needs ~half the trades -> SLOWER (~3.4 vs 2.3 months median).
+ Decision: real but trades speed for quality. Forward-test as a SHADOW signal (log only) on the next FTMO trial; not switched on yet.
