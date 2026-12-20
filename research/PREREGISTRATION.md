@@ -381,3 +381,9 @@ Round 10 RESULTS (2010-26, base n=2913 avgR +0.039 t 3.10): NO filter passes (ba
 Round 11 RESULTS: FTMO 1-Step sim pass/median trades — 2010-17 plain 63%/40 vs TILT 71%/36; 2018-26 plain 60%/52 vs TILT 56%/48; ALL 61%/45 vs 64%/40.
  Risk-weighted R per unit risk: plain 0.0448 (t 3.14) vs tilt 0.0503 (t 3.49).
  Verdict: FAILS the pre-registered rule (pass rate LOWER in 2018-26). Not adopted.
+
+## Round 12 (pre-registered Dec 20 2026, BEFORE running): time-series momentum (TSMOM, as used by CTAs / Moskowitz-Ooi-Pedersen, Hurst-Ooi-Pedersen)
+ A) Direction filter on K-0 breakout (2010-26): keep trades whose direction agrees with sign of gold's past return over L = 1m (21d), 3m (63d), 12m (252d). 3 tests.
+    PASS: same bar as Round 10 (t>=3, >=1.5x unfiltered avgR, both halves +, >=60% yrs +, + at 2x cost).
+ B) Standalone TSMOM on gold daily 2010-26: position = sign(L-day return), rebalanced monthly, sized to constant risk (ATR20); cost $0.50 per change.
+    Report Sharpe and t for L = 1m/3m/12m. PASS: t>=3 both halves positive. (Not FTMO-friendly by itself - long holds - so informational.)
