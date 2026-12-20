@@ -378,3 +378,6 @@ Round 10 RESULTS (2010-26, base n=2913 avgR +0.039 t 3.10): NO filter passes (ba
   (a) FTMO 1-Step pass rate & median time at 1.5%/2.5% base (daily cap 3% respected: tilted risk capped at 2.8%)
   (b) per-trade R-weighted return (sum risk*R) / sum risk, t-stat
  ADOPT only if (a) pass rate not lower AND time-to-pass shorter, in BOTH halves (2010-17, 2018-26).
+Round 11 RESULTS: FTMO 1-Step sim pass/median trades — 2010-17 plain 63%/40 vs TILT 71%/36; 2018-26 plain 60%/52 vs TILT 56%/48; ALL 61%/45 vs 64%/40.
+ Risk-weighted R per unit risk: plain 0.0448 (t 3.14) vs tilt 0.0503 (t 3.49).
+ Verdict: FAILS the pre-registered rule (pass rate LOWER in 2018-26). Not adopted.
