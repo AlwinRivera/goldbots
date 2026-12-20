@@ -553,6 +553,17 @@ void SendWithLevels(int cmd, double totalLots, double sl, double tp, string comm
 }
 
 //+------------------------------------------------------------------+
+//+------------------------------------------------------------------+
+// SHADOW (log only, Round 12): 12-month time-series momentum. Trades WITH it averaged
+// +0.060R vs +0.016R against it (2010-26). Logged so we can judge it live before using it.
+void ShadowTrendLog()
+{
+   double now = iClose(NULL, PERIOD_D1, 1), past = iClose(NULL, PERIOD_D1, 253);
+   if(now <= 0 || past <= 0) { Print("Shadow 12m trend: not enough daily history"); return; }
+   PrintFormat("Shadow 12m trend: %s (%.5g vs %.5g a year ago) -> filter would keep only the %s order",
+               now > past ? "UP" : "DOWN", now, past, now > past ? "BUY" : "SELL");
+}
+
 int CountOpenTrades()      // market positions only (pending orders are not trades yet)
 {
    int count = 0;
@@ -641,6 +652,7 @@ void ManagePendings()
    PlacePending(OP_BUYSTOP, lots, bEntry, bSL, bTP, expiry, tag + " BuyStop", clrDodgerBlue);
    PlacePending(OP_SELLSTOP, lots, sEntry, sSL, sTP, expiry, tag + " SellStop", clrCrimson);
    PrintFormat("Pending orders placed: buy stop %.2f / sell stop %.2f, %.2f lots each, risk %.1f%% per side", bEntry, sEntry, lots, risk);
+   ShadowTrendLog();
 }
 
 void PlacePending(int cmd, double lots, double price, double sl, double tp, datetime expiry, string comment, color clr)
