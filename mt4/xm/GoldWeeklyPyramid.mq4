@@ -26,6 +26,7 @@ input int      MaxSpreadPoints     = 60;
 input int      SlippagePoints      = 30;
 input int      MagicNumber         = 770077;
 input double   KeepPct             = 0.0;
+input double   TargetEquity        = 100.0;  // FTMO fund: at/above this, no new entries (withdraw for the challenge)
 
 datetime lastBarTime = 0;
 datetime decidedWeek = 0;
@@ -345,6 +346,7 @@ void OnTick()
    if(c1 > hi) dir = 1; else if(c1 < lo) dir = -1;
    if(dir == 0) return;
    decidedWeek = wk;
+   if(AccountEquity() >= TargetEquity) { PrintFormat("Weekly: equity %.2f >= target %.2f -> no new shot. Withdraw for FTMO.", AccountEquity(), TargetEquity); return; }
    for(int z = OrdersTotal() - 1; z >= 0; z--)
       if(OrderSelect(z, SELECT_BY_POS, MODE_TRADES) && OrderMagicNumber() != MagicNumber && OrderType() <= OP_SELL)
       { Print("Weekly: skip, another bot already has a trade open"); return; }
