@@ -367,3 +367,14 @@ Each filter keeps a subset of trades; tested on its own, no combining, no parame
  F8 Breakout against 5-day momentum
  F9 Monday/Tuesday only;  F10 Thursday/Friday only
 PASS (same bar as Loops): filtered set t >= 3.0 AND avgR >= 1.5x unfiltered avgR on the same dates, both halves positive, >= 60% of years positive, positive at 2x cost (-0.03R). 10 filters tested -> expect ~0-1 false passes; a pass is forward-tested on the FTMO trial before money.
+Round 10 RESULTS (2010-26, base n=2913 avgR +0.039 t 3.10): NO filter passes (bar 1.5x = +0.059).
+ Closest: F5 low vol +0.057 t3.27; F7 with 5d momentum +0.055 t3.30; F1 cloud agrees +0.057 t3.02 (all ~1.45x, both halves +).
+ Weak side: F6 high vol +0.015 t0.85; F8 against momentum +0.019 t0.96. Others (inside day, NR4, weekdays) below.
+ Reading: consistent tilt (calm regimes + momentum help) but not strong enough to skip days. Not deployed as a filter.
+
+## Round 11 (pre-registered Dec 20 2026, BEFORE running): RISK TILT instead of filter
+ Rule T: risk x1.5 when (low vol AND with 5d momentum), x0.5 when (high vol AND against momentum), x1 otherwise (NR7 multiplier kept).
+ Judge on what we care about, vs the same sims without tilt, 2010-26 rolling starts:
+  (a) FTMO 1-Step pass rate & median time at 1.5%/2.5% base (daily cap 3% respected: tilted risk capped at 2.8%)
+  (b) per-trade R-weighted return (sum risk*R) / sum risk, t-stat
+ ADOPT only if (a) pass rate not lower AND time-to-pass shorter, in BOTH halves (2010-17, 2018-26).
