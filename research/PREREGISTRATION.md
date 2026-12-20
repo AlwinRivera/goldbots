@@ -393,3 +393,9 @@ Round 12 RESULTS:
  B) Standalone monthly TSMOM: 12m Sharpe 0.39 t1.61; 3m 0.24; 1m 0.14 -> fails.
  FTMO 1-Step sim (2.0/2.8%): filter keeps pass rate (60% vs 59%) but needs ~half the trades -> SLOWER (~3.4 vs 2.3 months median).
  Decision: real but trades speed for quality. Forward-test as a SHADOW signal (log only) on the next FTMO trial; not switched on yet.
+
+## Round 13 (pre-registered Dec 21 2026, BEFORE running): K-0 daily breakout on other FTMO markets
+ Data: FTMO's own H4 history (EURUSD, GBPUSD, USDJPY, USDCHF; ~2014-2026), server time. Indices not available yet.
+ Method (H4 approximation of K-0): yesterday's high/low; skip day if the 00-04 bar already breaks either side; from 04:00 the first H4 bar touching a side = entry at that level; stop = other side; target 2R; exit at day's last bar close; a bar touching stop and target = stop (conservative). Cost 1.0 pip round trip.
+ Sanity check first: same H4 code on gold (H4 built from our H1/M1 data) must show a positive edge similar in sign to K-0.
+ Market counts as ADD-ON if: t >= 2.0, both halves positive, positive at 2x cost. Portfolio check: gold+add-ons equal-risk, combined t and trades/year.
