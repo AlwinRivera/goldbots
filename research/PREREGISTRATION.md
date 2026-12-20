@@ -399,3 +399,9 @@ Round 12 RESULTS:
  Method (H4 approximation of K-0): yesterday's high/low; skip day if the 00-04 bar already breaks either side; from 04:00 the first H4 bar touching a side = entry at that level; stop = other side; target 2R; exit at day's last bar close; a bar touching stop and target = stop (conservative). Cost 1.0 pip round trip.
  Sanity check first: same H4 code on gold (H4 built from our H1/M1 data) must show a positive edge similar in sign to K-0.
  Market counts as ADD-ON if: t >= 2.0, both halves positive, positive at 2x cost. Portfolio check: gold+add-ons equal-risk, combined t and trades/year.
+Round 13 RESULTS (H4 approximation; sanity: gold H4-approx +0.017R t1.04 vs true K-0 +0.039R -> method UNDER-states edge ~2x):
+ EURUSD +0.005 t0.32 (no) | GBPUSD +0.010 t0.64 (no) | USDCHF -0.010 (no)
+ USDJPY n1373 2009-26 +0.043R t2.50, halves +0.012/+0.074, 67% yrs +, +0.028 at 2x cost -> ADD-ON (meets pre-registered bar).
+ Portfolio gold(K-0)+USDJPY: same-day corr 0.08; per-day t 3.89 vs gold-only 3.10; trades/yr 173+81.
+ FTMO 1-Step sim (3% daily cap): gold 2% alone pass 63%/56% (2010-17/2018-26), ~1.8/2.5 mo; +JPY at 1.4% each 61%/68% but slower (2.2/3.7 mo); at 1.5% each pass drops (54%/44%, double-loss days hit 3%).
+ Decision: USDJPY = genuine diversifier (quality up), NOT a 1-Step speed-up. Forward-test on the current 2-STEP trial (5% daily) as a second chart, separate magic.
