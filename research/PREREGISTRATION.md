@@ -409,3 +409,6 @@ Round 13 RESULTS (H4 approximation; sanity: gold H4-approx +0.017R t1.04 vs true
 ## XM USDJPY bold (Dec 22 2026): GoldBoldBreakout attached to XM USDJPY Daily, magic 660034 (heartbeat/summary off).
  XM specs logged: ContractSize 100000, MinLot 0.01, LotStep 0.10 -> only 0.01 lot (~$0.062/pip) until ~0.1 lot affordable (~$60+ equity); so between $5-60 it trades fixed 0.01 (~$4-8 risk), less bold than the sim (sim: P($100) 15%/39%/64% by wk 8/12/17 with exact sizing - live will be lower).
  First day: skip (price broke range before 02:00).
+
+## Round 14 (pre-registered Dec 22 2026, BEFORE running): K-0 breakout on more pairs (MetaQuotes history via XM History Center, H4)
+ Pairs: AUDUSD, EURJPY (+ USDCAD, NZDUSD, GBPJPY if downloaded). Same H4 method and ADD-ON bar as Round 13 (t>=2.0, both halves +, + at 2x cost); restrict to 2009-2026 to match Round 13.
