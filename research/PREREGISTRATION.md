@@ -441,3 +441,5 @@ Families (22 variants per pair, 132 total):
  C. M5 EMA20/50 trend pullback (as scalp/ema.py): tp 1R/2R, hold 60/180 min, 10:00-22:00 server, swing 3. (4)
 PASS (per variant): avg R after cost > 0 with t >= 3; both halves (2012-18, 2019-26) positive; positive at 2x cost.
 With 132 tests, t>=3 expects ~0.2 false passes. Anything that passes gets a separate forward check before money.
+Round 16 RESULT: FAIL. 0 of 132 variants positive after XM spreads (best GBPJPY London ORB 30m 2R: +0.130R before cost, -0.092R after, t -4.2).
+57/132 positive before costs; spread on M5-sized stops costs 0.1-0.5R per trade. Scalping FX on M5 is closed.
