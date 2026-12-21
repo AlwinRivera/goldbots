@@ -412,3 +412,5 @@ Round 13 RESULTS (H4 approximation; sanity: gold H4-approx +0.017R t1.04 vs true
 
 ## Round 14 (pre-registered Dec 22 2026, BEFORE running): K-0 breakout on more pairs (MetaQuotes history via XM History Center, H4)
  Pairs: AUDUSD, EURJPY (+ USDCAD, NZDUSD, GBPJPY if downloaded). Same H4 method and ADD-ON bar as Round 13 (t>=2.0, both halves +, + at 2x cost); restrict to 2009-2026 to match Round 13.
+Round 14 partial: AUDUSD -0.003R t-0.20 (no). EURJPY n2159 +0.042R t3.34 halves +0.033/+0.051 72% yrs+, +0.032 at 2x cost -> PASS (full bar).
+Round 14b (pre-registered now, BEFORE testing): hypothesis "JPY crosses carry the breakout edge": test AUDJPY, CADJPY, CHFJPY with the same method/bar. Report all, including failures.
