@@ -459,7 +459,7 @@ void OnTick()
    if(FtmoStopped()) { NGuardAlert(); FtmoCloseOwn(MagicNumber); return; }
 
    if(CountOpenTrades() > 0) { DeletePendings("trade filled"); CloseAtSessionEnd(); return; }
-   if(OtherBotTradeOpen()) { if(CountPendings() > 0) DeletePendings("another bot has a trade open"); return; }
+   if(OtherBotTradeOpen()) { if(CountPendings() > 0) DeletePendings("another bot has a trade open"); Why("another bot has a trade open"); return; }
    if(UsePendingOrders) { ManagePendings(); return; }
 
    datetime now = TimeCurrent();
@@ -467,7 +467,7 @@ void OnTick()
    if(dow < 1 || dow > 5) return;
    datetime day = DayStart(now);
    if(TimeHour(now) < StartHour || TimeHour(now) >= EndHour) return;
-   if(decidedDay == day) return;
+   if(decidedDay == day) { Why("decided for today"); return; }
    if(nr7Day != day) CheckNR7(day);
    if(!nr7Active) return;
 
@@ -627,6 +627,9 @@ void DeletePendings(string why)
 // so the entry happens even if MT4 is offline. When one fills, the other is deleted on the next tick; at EndHour
 // unfilled orders are deleted. If MT4 is offline all day both could fill - each side's risk is capped at
 // PendingMaxRisk so even that stays inside FTMO's 5% daily limit.
+string gLastWhy = "";
+void Why(string w) { if(w != gLastWhy) { gLastWhy = w; Print("Waiting: ", w); } }   // logs each new reason once
+
 void ManagePendings()
 {
    datetime now = TimeCurrent();
@@ -636,6 +639,7 @@ void ManagePendings()
    if(dow < 1 || dow > 5 || TimeHour(now) < StartHour || TimeHour(now) >= EndHour)
    {
       if(pend > 0) DeletePendings("outside trading hours");
+      Why("outside trading hours");
       return;
    }
    if(pend > 0)
@@ -647,18 +651,18 @@ void ManagePendings()
          { DeletePendings("left from an earlier day"); break; }
       return;
    }
-   if(decidedDay == day) return;
+   if(decidedDay == day) { Why("decided for today"); return; }
    if(nr7Day != day) CheckNR7(day);
    if(!nr7Active) { decidedDay = day; return; }
-   if(FtmoInNews()) return;
-   if(MarketInfo(Symbol(), MODE_SPREAD) > MaxSpreadPoints) return;
+   if(FtmoInNews()) { Why("news window"); return; }
+   if(MarketInfo(Symbol(), MODE_SPREAD) > MaxSpreadPoints) { Why("spread too wide"); return; }
    RefreshRates();
-   if(Bid >= nr7High || Bid <= nr7Low) return;          // already broken this tick: the market-order path is not used in pending mode
+   if(Bid >= nr7High || Bid <= nr7Low) { Why("price outside yesterday range"); return; }          // already broken this tick: the market-order path is not used in pending mode
 
    decidedDay = day;
    double spread = Ask - Bid;
    double risk = MathMin(BoldRiskPct(), PendingMaxRisk);
-   if(risk <= 0) return;
+   if(risk <= 0) { Why("risk 0 (target reached?)"); return; }
    double stopLvl = MarketInfo(Symbol(), MODE_STOPLEVEL) * Point;
    datetime expiry = day + EndHour * 3600;
 
@@ -674,9 +678,9 @@ void ManagePendings()
 
    int stopPts = (int)MathRound((bEntry - bSL) / Point);
    if(stopPts < MinStopPoints || stopPts > MaxStopPoints) { PrintFormat("Pending skip: stop %d pts outside %d..%d", stopPts, MinStopPoints, MaxStopPoints); return; }
-   if(bEntry - Ask < stopLvl || Bid - sEntry < stopLvl) { decidedDay = 0; return; }   // too close to price for the broker; try next tick
+   if(bEntry - Ask < stopLvl || Bid - sEntry < stopLvl) { decidedDay = 0; Why("too close to broker stop level"); return; }   // too close to price for the broker; try next tick
    double lots = CalculateLots(stopPts, risk);
-   if(lots <= 0) return;
+   if(lots <= 0) { Why(StringFormat("lots 0 (stop %d pts, risk %.1f%%)", stopPts, risk)); return; }
    string tag = nr7Today ? "NR7" : "Breakout";
    PlacePending(OP_BUYSTOP, lots, bEntry, bSL, bTP, expiry, tag + " BuyStop", clrDodgerBlue);
    PlacePending(OP_SELLSTOP, lots, sEntry, sSL, sTP, expiry, tag + " SellStop", clrCrimson);
