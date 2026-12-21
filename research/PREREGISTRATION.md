@@ -405,3 +405,7 @@ Round 13 RESULTS (H4 approximation; sanity: gold H4-approx +0.017R t1.04 vs true
  Portfolio gold(K-0)+USDJPY: same-day corr 0.08; per-day t 3.89 vs gold-only 3.10; trades/yr 173+81.
  FTMO 1-Step sim (3% daily cap): gold 2% alone pass 63%/56% (2010-17/2018-26), ~1.8/2.5 mo; +JPY at 1.4% each 61%/68% but slower (2.2/3.7 mo); at 1.5% each pass drops (54%/44%, double-loss days hit 3%).
  Decision: USDJPY = genuine diversifier (quality up), NOT a 1-Step speed-up. Forward-test on the current 2-STEP trial (5% daily) as a second chart, separate magic.
+
+## XM USDJPY bold (Dec 22 2026): GoldBoldBreakout attached to XM USDJPY Daily, magic 660034 (heartbeat/summary off).
+ XM specs logged: ContractSize 100000, MinLot 0.01, LotStep 0.10 -> only 0.01 lot (~$0.062/pip) until ~0.1 lot affordable (~$60+ equity); so between $5-60 it trades fixed 0.01 (~$4-8 risk), less bold than the sim (sim: P($100) 15%/39%/64% by wk 8/12/17 with exact sizing - live will be lower).
+ First day: skip (price broke range before 02:00).
