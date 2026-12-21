@@ -23,8 +23,8 @@ input double   BoldTarget          = 100.0;  // Account goal ($100 = FTMO fee). 
 input double   BoldMaxRiskPct      = 100.0;  // Bold phase: max % of equity risked per trade
 input string   BoldUntil           = "2027.03.12"; // Bold sizing until this date, then steady
 input double   SteadyRiskPct       = 20.0;   // Risk % per trade after BoldUntil
-input double   RiskPercent         = 20.0;   // (unused in bold build; kept for shared code)
-input double   RiskPercentNR7      = 20.0;   // (unused in bold build)
+input double   RiskPercent         = 10.0;   // TIER A risk %: NR7 day OR with the 12-month trend (after BoldUntil)
+input double   RiskPercentNR7      = 25.0;   // TIER A+ risk %: NR7 day AND with the 12-month trend (after BoldUntil)
 input bool     TradeEveryDay       = true;   // false = trade NR7 days only
 input double   MaxRiskPercent      = 100.0;  // Skip if the minimum lot would risk more than this % of equity
 input double   RewardR             = 2.0;    // Take profit = this x stop distance
@@ -627,6 +627,26 @@ void DeletePendings(string why)
 // so the entry happens even if MT4 is offline. When one fills, the other is deleted on the next tick; at EndHour
 // unfilled orders are deleted. If MT4 is offline all day both could fill - each side's risk is capped at
 // PendingMaxRisk so even that stays inside FTMO's 5% daily limit.
+
+// Tiered sizing after the bold phase (Dec 22 2026): bet big only on the strongest setups.
+// NR7 days ~3x edge; trades WITH the 12-month trend +0.060R vs +0.016R against (Rounds 8/12).
+bool TrendAgrees(int dir)
+{
+   double now = iClose(NULL, PERIOD_D1, 1), past = iClose(NULL, PERIOD_D1, 253);
+   if(now <= 0 || past <= 0) return(false);
+   return(dir > 0 ? now > past : now < past);
+}
+double SideRiskPct(int dir)
+{
+   double base = BoldRiskPct();
+   if(base <= 0) return(0);
+   if(TimeCurrent() < StringToTime(BoldUntil)) return(base);        // bold phase: unchanged
+   bool tr = TrendAgrees(dir);
+   if(nr7Today && tr) return(RiskPercentNR7);                       // A+
+   if(nr7Today || tr) return(RiskPercent);                          // A
+   return(SteadyRiskPct);                                           // normal
+}
+
 string gLastWhy = "";
 void Why(string w) { if(w != gLastWhy) { gLastWhy = w; Print("Waiting: ", w); } }   // logs each new reason once
 
@@ -679,12 +699,13 @@ void ManagePendings()
    int stopPts = (int)MathRound((bEntry - bSL) / Point);
    if(stopPts < MinStopPoints || stopPts > MaxStopPoints) { PrintFormat("Pending skip: stop %d pts outside %d..%d", stopPts, MinStopPoints, MaxStopPoints); return; }
    if(bEntry - Ask < stopLvl || Bid - sEntry < stopLvl) { decidedDay = 0; Why("too close to broker stop level"); return; }   // too close to price for the broker; try next tick
-   double lots = CalculateLots(stopPts, risk);
-   if(lots <= 0) { Why(StringFormat("lots 0 (stop %d pts, risk %.1f%%)", stopPts, risk)); return; }
+   double rB = MathMin(SideRiskPct(1), PendingMaxRisk), rS = MathMin(SideRiskPct(-1), PendingMaxRisk);
+   double lotsB = CalculateLots(stopPts, rB), lotsS = CalculateLots(stopPts, rS);
+   if(lotsB <= 0 && lotsS <= 0) { Why(StringFormat("lots 0 (stop %d pts, risk %.1f%%/%.1f%%)", stopPts, rB, rS)); return; }
    string tag = nr7Today ? "NR7" : "Breakout";
-   PlacePending(OP_BUYSTOP, lots, bEntry, bSL, bTP, expiry, tag + " BuyStop", clrDodgerBlue);
-   PlacePending(OP_SELLSTOP, lots, sEntry, sSL, sTP, expiry, tag + " SellStop", clrCrimson);
-   PrintFormat("Pending orders placed: buy stop %.2f / sell stop %.2f, %.2f lots each, risk %.1f%% per side", bEntry, sEntry, lots, risk);
+   if(lotsB > 0) PlacePending(OP_BUYSTOP, lotsB, bEntry, bSL, bTP, expiry, tag + " BuyStop", clrDodgerBlue);
+   if(lotsS > 0) PlacePending(OP_SELLSTOP, lotsS, sEntry, sSL, sTP, expiry, tag + " SellStop", clrCrimson);
+   PrintFormat("Pending orders placed: buy stop %.3f (%.2f lots, %.0f%% risk) / sell stop %.3f (%.2f lots, %.0f%% risk)%s, trend %s", bEntry, lotsB, rB, sEntry, lotsS, rS, nr7Today ? " NR7" : "", TrendAgrees(1) ? "UP" : "DOWN");
 }
 
 void PlacePending(int cmd, double lots, double price, double sl, double tp, datetime expiry, string comment, color clr)
