@@ -414,3 +414,7 @@ Round 13 RESULTS (H4 approximation; sanity: gold H4-approx +0.017R t1.04 vs true
  Pairs: AUDUSD, EURJPY (+ USDCAD, NZDUSD, GBPJPY if downloaded). Same H4 method and ADD-ON bar as Round 13 (t>=2.0, both halves +, + at 2x cost); restrict to 2009-2026 to match Round 13.
 Round 14 partial: AUDUSD -0.003R t-0.20 (no). EURJPY n2159 +0.042R t3.34 halves +0.033/+0.051 72% yrs+, +0.032 at 2x cost -> PASS (full bar).
 Round 14b (pre-registered now, BEFORE testing): hypothesis "JPY crosses carry the breakout edge": test AUDJPY, CADJPY, CHFJPY with the same method/bar. Report all, including failures.
+Round 14/14b RESULTS (2009-26, H4 method): AUDUSD -0.003 (no) | EURJPY +0.042 t3.34 PASS | GBPJPY +0.026 t2.04 add-on | AUDJPY +0.022 t1.67 (no) | CADJPY +0.019 t1.51 (no) | CHFJPY +0.009 t0.72 (no).
+ With USDJPY (+0.043 t2.50): yen majors/crosses with EUR/GBP/USD carry it; commodity-yen crosses weaker. 9 pairs tested -> GBPJPY borderline.
+ DEPLOYED on XM (Ultra Low Micro, m# symbols: contract 1000, min 0.10 lot, step 0.01, lev 1:1000, swap 0): GoldBoldBreakout on USDJPYm# (660034), EURJPYm# (660035), GBPJPYm# (660036), heartbeat/summary off. One trade at a time across XM bots (OtherBotTradeOpen guard).
+ Plain USDJPY chart removed (standard symbol, contract 100000, wrong for this account).
