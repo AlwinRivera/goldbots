@@ -429,3 +429,15 @@ Round 14/14b RESULTS (2009-26, H4 method): AUDUSD -0.003 (no) | EURJPY +0.042 t3
  Long when z <= -2 (panic below average), short when z >= +2 (mirror). Enter next day's open; exit when close crosses back to SMA25 or after 5 days; stop 2 x ATR20. R = pnl / (2 x ATR20). Cost: gold $0.50, FX 1 pip.
  Variants: long-only and both sides (2 variants x 4 markets). PASS: t>=3 (pooled across markets) AND both halves positive AND positive at 2x cost.
 Round 15 RESULTS: FAIL. Pooled both sides n323 -0.036R t-0.78; pooled long-only n144 +0.073R t1.08 (halves +0.091/+0.056). Per market: gold long-only +0.177 t1.33 (n30), others ~0 or negative. Not deployed.
+
+## Round 16 — FX scalping on M5 (Dec 22 2026, written BEFORE running)
+User asked to try scalping on other pairs. Data: XM M5 history 2012-01-01..2026-12-21,
+EURJPY GBPJPY AUDUSD AUDJPY CADJPY CHFJPY (server time, GMT+2/+3).
+Costs (XM Ultra Low round-trip spread, pips): EURJPY 1.8, GBPJPY 2.6, AUDUSD 1.2, AUDJPY 1.6, CADJPY 2.0, CHFJPY 2.6.
+Families (22 variants per pair, 132 total):
+ A. Opening-range breakout: session open 02:00 (Tokyo), 10:00 (London), 16:30 (NY) server;
+    range 15/30 min; stop at range middle; target 1R/2R; max hold 120 min.            (12)
+ B. Opening-range fade: same sessions/ranges; enter against the first break; stop 1x range; target 1R; hold 120. (6)
+ C. M5 EMA20/50 trend pullback (as scalp/ema.py): tp 1R/2R, hold 60/180 min, 10:00-22:00 server, swing 3. (4)
+PASS (per variant): avg R after cost > 0 with t >= 3; both halves (2012-18, 2019-26) positive; positive at 2x cost.
+With 132 tests, t>=3 expects ~0.2 false passes. Anything that passes gets a separate forward check before money.
