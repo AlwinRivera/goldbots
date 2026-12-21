@@ -418,3 +418,8 @@ Round 14/14b RESULTS (2009-26, H4 method): AUDUSD -0.003 (no) | EURJPY +0.042 t3
  With USDJPY (+0.043 t2.50): yen majors/crosses with EUR/GBP/USD carry it; commodity-yen crosses weaker. 9 pairs tested -> GBPJPY borderline.
  DEPLOYED on XM (Ultra Low Micro, m# symbols: contract 1000, min 0.10 lot, step 0.01, lev 1:1000, swap 0): GoldBoldBreakout on USDJPYm# (660034), EURJPYm# (660035), GBPJPYm# (660036), heartbeat/summary off. One trade at a time across XM bots (OtherBotTradeOpen guard).
  Plain USDJPY chart removed (standard symbol, contract 100000, wrong for this account).
+
+## XM sizing change (Dec 22 2026, user: "no more all-in, fastest but right way")
+ grow.py (yen trades 2010-26, one at a time, $5/wk, min-lot floor): P($100) by wk 12/17/20 -> 2%: 0/8/83%; 5%: 0/26/71%; 10%: 6/38/65%; 20%: 19/46/61%. Deposits alone: $100 at wk 19.
+ Chosen 5%. Chart inputs on all 4 GoldBoldBreakout charts (GOLDm# 660033, USDJPYm# 660034, EURJPYm# 660035, GBPJPYm# 660036): BoldUntil=2026.01.01 (bold off), SteadyRiskPct=5, MaxRiskPercent=20 (min-lot floor allowed up to 20%). Weekly pyramid removed. Tonight's all-in GBPJPY pendings cancelled by hand.
+ NOTE: code defaults are still bold -> after any recompile that changes inputs, re-set these chart inputs.
