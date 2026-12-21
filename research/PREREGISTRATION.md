@@ -428,3 +428,4 @@ Round 14/14b RESULTS (2009-26, H4 method): AUDUSD -0.003 (no) | EURJPY +0.042 t3
  Daily bars 2010-2026 (gold from our H1/M1; USDJPY/EURJPY/GBPJPY from FTMO/MetaQuotes H4). Deviation = (close - SMA25)/SMA25, z-scored by its own 250-day stdev.
  Long when z <= -2 (panic below average), short when z >= +2 (mirror). Enter next day's open; exit when close crosses back to SMA25 or after 5 days; stop 2 x ATR20. R = pnl / (2 x ATR20). Cost: gold $0.50, FX 1 pip.
  Variants: long-only and both sides (2 variants x 4 markets). PASS: t>=3 (pooled across markets) AND both halves positive AND positive at 2x cost.
+Round 15 RESULTS: FAIL. Pooled both sides n323 -0.036R t-0.78; pooled long-only n144 +0.073R t1.08 (halves +0.091/+0.056). Per market: gold long-only +0.177 t1.33 (n30), others ~0 or negative. Not deployed.
