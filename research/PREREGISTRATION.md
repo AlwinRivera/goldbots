@@ -459,3 +459,14 @@ PASS: same as Round 16 (t>=3 after cost, both halves +, + at 2x cost). Halves: g
 Round 17 RESULT: FAIL. 0/56 positive after cost (all t <= -2.67). Before cost: gold negative in every variant (-0.05 to -0.18R);
 FX ~0 without bias, small + with the sweep bias on JPY crosses (best CHFJPY +0.125R zero-cost) but -0.14 to -0.46R after spread.
 Together with Loop 6 (H1 Silver Bullet, Judas swing) and the sweep tests: ICT setups show no edge on our markets.
+
+## Round 18 — ICT ideas on the DAILY chart, gold 2004-2026 (Dec 23 2026, written BEFORE running)
+Why: Rounds 17/Loop 6 failed intraday mostly on spread; daily moves dwarf the $0.30 spread. Daily OHLC only, $0.30 cost + $0.30 slippage per trade
+(entries at next day's open, so no intrabar guessing except stop-first if stop and target hit the same day). Swap ignored (noted).
+ D-1 Turtle soup (daily liquidity sweep): day i makes a new 20-day high but closes back below the prior 20-day high -> sell at day i+1 open,
+     stop = day i high, target 2R, max hold 5 days (exit at close). Mirror for lows -> buy.
+ D-2 Daily FVG retrace: bullish FVG (low[i] > high[i-2]) -> buy limit at low[i] valid days i+1..i+5; stop = low[i-2]; target 2R; max hold 10 days.
+     Mirror bearish (high[i] < low[i-2]): sell limit at high[i], stop high[i-2].
+ D-3 Premium/discount filter on our K-0 breakout (k0_gold_trades.csv): keep longs only if yesterday's close is in the lower half
+     (discount) of the prior 20-day range, shorts only in the upper half (premium).
+PASS: D-1/D-2 full bar (t>=3, both halves 2004-14/2015-26 +, >=60% years +, + at 2x cost). D-3 filter bar: >=1.5x unfiltered avg R, t>=3, both halves +.
