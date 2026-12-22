@@ -443,3 +443,16 @@ PASS (per variant): avg R after cost > 0 with t >= 3; both halves (2012-18, 2019
 With 132 tests, t>=3 expects ~0.2 false passes. Anything that passes gets a separate forward check before money.
 Round 16 RESULT: FAIL. 0 of 132 variants positive after XM spreads (best GBPJPY London ORB 30m 2R: +0.130R before cost, -0.092R after, t -4.2).
 57/132 positive before costs; spread on M5-sized stops costs 0.1-0.5R per trade. Scalping FX on M5 is closed.
+
+## Round 17 — ICT Silver Bullet on M1/M5 (Dec 23 2026, written BEFORE running)
+Follow-up to Loop 6 (H1 version failed); ICT is traded on M1-M5, so test it there.
+Data: gold M1 2023-01..2026-11 (scalp/m1.npz, cost $0.35); XM M5 2012..2026 for EURJPY GBPJPY AUDUSD AUDJPY CADJPY CHFJPY (Round 16 costs).
+Server time = New York + 7h. Silver Bullet window 17:00-18:00 server (10-11 NY).
+Rules: first fair value gap whose 3 bars all lie inside the window (bullish: low[i] > high[i-2]; bearish: high[i] < low[i-2]).
+ Entry = limit order at the gap: TOP (edge nearest price: low[i] for bull) or MID; must fill before 18:00 server.
+ Stop = beyond bars i-2..i-1 extreme (min low for bull / max high for bear). Skip if stop distance < spread.
+ Target 2R or 3R; exit 19:00 server (noon NY) otherwise. Same-bar stop-first; on the fill bar only the stop is checked.
+ BIAS variant: London range = 10:00-16:29 server; if 16:30..FVG bar swept ONLY the London high -> bear gaps only;
+ ONLY the low -> bull gaps only; else no trade. NONE variant: take any gap.
+Variants: entry {top,mid} x target {2R,3R} x bias {none,sweep} = 8 per market, 56 total.
+PASS: same as Round 16 (t>=3 after cost, both halves +, + at 2x cost). Halves: gold 2023-24 / 2025-26; FX 2012-18 / 2019-26.
