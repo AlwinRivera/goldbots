@@ -456,3 +456,6 @@ Rules: first fair value gap whose 3 bars all lie inside the window (bullish: low
  ONLY the low -> bull gaps only; else no trade. NONE variant: take any gap.
 Variants: entry {top,mid} x target {2R,3R} x bias {none,sweep} = 8 per market, 56 total.
 PASS: same as Round 16 (t>=3 after cost, both halves +, + at 2x cost). Halves: gold 2023-24 / 2025-26; FX 2012-18 / 2019-26.
+Round 17 RESULT: FAIL. 0/56 positive after cost (all t <= -2.67). Before cost: gold negative in every variant (-0.05 to -0.18R);
+FX ~0 without bias, small + with the sweep bias on JPY crosses (best CHFJPY +0.125R zero-cost) but -0.14 to -0.46R after spread.
+Together with Loop 6 (H1 Silver Bullet, Judas swing) and the sweep tests: ICT setups show no edge on our markets.
