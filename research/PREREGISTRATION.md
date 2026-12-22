@@ -470,3 +470,7 @@ Why: Rounds 17/Loop 6 failed intraday mostly on spread; daily moves dwarf the $0
  D-3 Premium/discount filter on our K-0 breakout (k0_gold_trades.csv): keep longs only if yesterday's close is in the lower half
      (discount) of the prior 20-day range, shorts only in the upper half (premium).
 PASS: D-1/D-2 full bar (t>=3, both halves 2004-14/2015-26 +, >=60% years +, + at 2x cost). D-3 filter bar: >=1.5x unfiltered avg R, t>=3, both halves +.
+Round 18 RESULTS (a sign bug in D-1's risk dropped all sells on the first run (n=5); fixed, rules unchanged):
+ D-1 turtle soup n397 -0.063R t-0.94 -> FAIL.
+ D-2 daily FVG retrace n785 +0.065R t1.46, halves +0.035/+0.095, 65% yrs+, +0.032 at 2x -> FAIL (t short of 3). Watch-list only.
+ D-3 premium/discount filter on K-0: kept n1657 +0.020 vs base +0.047 -> FAIL (excluded trades did better, +0.069: post-hoc, not usable without a fresh test).

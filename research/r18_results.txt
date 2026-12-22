@@ -1,0 +1,4 @@
+D-1 turtle soup              n  397 avg -0.063R t -0.94 | 04-14 -0.055 15-26 -0.070 | yrs+ 52% | 2x -0.160 -> FAIL
+D-2 daily FVG retrace        n  785 avg +0.065R t  1.46 | 04-14 +0.035 15-26 +0.095 | yrs+ 65% | 2x +0.032 -> FAIL
+D-3 K-0 base n 3700 avg +0.047 | discount/premium filtered n 1657 avg +0.020 t 1.20 halves +0.045/-0.001 -> FAIL
+    (the excluded trades: n 2043 avg +0.069)
