@@ -474,3 +474,10 @@ Round 18 RESULTS (a sign bug in D-1's risk dropped all sells on the first run (n
  D-1 turtle soup n397 -0.063R t-0.94 -> FAIL.
  D-2 daily FVG retrace n785 +0.065R t1.46, halves +0.035/+0.095, 65% yrs+, +0.032 at 2x -> FAIL (t short of 3). Watch-list only.
  D-3 premium/discount filter on K-0: kept n1657 +0.020 vs base +0.047 -> FAIL (excluded trades did better, +0.069: post-hoc, not usable without a fresh test).
+
+## Round 19 — out-of-sample check of D-2 (daily FVG retrace) on 10 FX pairs (Dec 23 2026, written BEFORE running)
+Rules EXACTLY as Round 18 D-2 (limit at the gap edge for 5 days, stop beyond bar i-2, 2R, max hold 10 days, fill-bar stop-only).
+Daily bars built from H4 history (server days, Sunday stubs merged into Monday): XM EURJPY GBPJPY AUDUSD AUDJPY CADJPY CHFJPY (2009-26),
+FTMO EURUSD GBPUSD USDCHF USDJPY. Cost per trade = 2x Round 16 spread (spread + slippage); FTMO pairs: EURUSD 1.0, GBPUSD 1.4, USDCHF 1.4, USDJPY 1.2 pips.
+PASS (D-2 is real): pooled avg R > 0 with t >= 3, both halves (2009-17 / 2018-26) positive, positive in >= 6 of 10 pairs.
+If it passes, it becomes a candidate for a demo/shadow run (not real money) next to the K-0 bots.
