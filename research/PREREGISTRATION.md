@@ -481,3 +481,6 @@ Daily bars built from H4 history (server days, Sunday stubs merged into Monday):
 FTMO EURUSD GBPUSD USDCHF USDJPY. Cost per trade = 2x Round 16 spread (spread + slippage); FTMO pairs: EURUSD 1.0, GBPUSD 1.4, USDCHF 1.4, USDJPY 1.2 pips.
 PASS (D-2 is real): pooled avg R > 0 with t >= 3, both halves (2009-17 / 2018-26) positive, positive in >= 6 of 10 pairs.
 If it passes, it becomes a candidate for a demo/shadow run (not real money) next to the K-0 bots.
+Round 19 RESULT: FAIL (near miss). Pooled n5134 +0.048R t2.75, halves +0.085/+0.016, 9/10 pairs positive.
+Consistent small positive sign out of sample, but below t>=3 and the recent half is weak; JPY crosses are correlated (pooled t overstated).
+Status: CANDIDATE for live paper trading only (no real money) until it earns more evidence.
