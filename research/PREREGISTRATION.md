@@ -494,3 +494,5 @@ Volume ratio = tick volume of the 12 M5 bars ending with the breakout bar / medi
  O-HI: keep trades with ratio >= 1.5 (surge-confirmed breakouts). O-LO: ratio < 1.0 (quiet breakouts), reported for contrast.
 PASS (filter bar): pooled kept avg R >= 1.5x pooled unfiltered avg R, t >= 3, both halves (2012-18 / 2019-26) positive.
 Sanity: unfiltered pooled K-0 should be ~+0.02..0.05R (Rounds 13/14).
+Round 20 RESULT: FAIL. Unfiltered M5 K-0 pooled n17760 -0.002R (sanity lower than H4 method; EURJPY +0.026, GBPJPY +0.009, AUDUSD/CADJPY/CHFJPY negative as before).
+ O-HI (volume surge >=1.5x) n2546 -0.002R t-0.18 -> FAIL. O-LO (quiet) -0.015R t-2.13; middle +0.012R t1.69. Tick-volume confirmation adds nothing usable.

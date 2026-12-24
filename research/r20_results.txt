@@ -1,0 +1,12 @@
+        count   mean
+p                   
+AUDJPY   2877  0.013
+AUDUSD   2964 -0.022
+CADJPY   2981 -0.013
+CHFJPY   3015 -0.025
+EURJPY   2962  0.026
+GBPJPY   2961  0.009
+K-0 unfiltered         n 17760 avg -0.002R t -0.43 halves -0.010/+0.005 
+O-HI ratio>=1.5        n  2546 avg -0.002R t -0.18 halves -0.026/+0.015 FAIL
+O-LO ratio<1 (contrast) n  8020 avg -0.015R t -2.13 halves -0.020/-0.011 FAIL
+middle 1-1.5           n  7194 avg +0.012R t  1.69 halves +0.005/+0.020 
