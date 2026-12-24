@@ -484,3 +484,13 @@ If it passes, it becomes a candidate for a demo/shadow run (not real money) next
 Round 19 RESULT: FAIL (near miss). Pooled n5134 +0.048R t2.75, halves +0.085/+0.016, 9/10 pairs positive.
 Consistent small positive sign out of sample, but below t>=3 and the recent half is weak; JPY crosses are correlated (pooled t overstated).
 Status: CANDIDATE for live paper trading only (no real money) until it earns more evidence.
+
+## Round 20 — order-flow proxy (tick-volume confirmation) on the K-0 breakout, 6 XM pairs (Dec 25 2026, written BEFORE running)
+True order flow (book/delta) does not exist for spot FX/CFD gold; MT4 tick volume is the available proxy.
+Data: XM M5 2012-2026 EURJPY GBPJPY AUDUSD AUDJPY CADJPY CHFJPY (tick volume = field v). Cost = Round 16 spread.
+K-0 on M5: from 02:00 server, buy stop at prior day high / sell stop at prior day low (skip if price already beyond at 02:00);
+ stop at the other side, 2R target, exit 23:00 server; first touch wins; same-bar stop-first.
+Volume ratio = tick volume of the 12 M5 bars ending with the breakout bar / median of the same clock window over the prior 20 days.
+ O-HI: keep trades with ratio >= 1.5 (surge-confirmed breakouts). O-LO: ratio < 1.0 (quiet breakouts), reported for contrast.
+PASS (filter bar): pooled kept avg R >= 1.5x pooled unfiltered avg R, t >= 3, both halves (2012-18 / 2019-26) positive.
+Sanity: unfiltered pooled K-0 should be ~+0.02..0.05R (Rounds 13/14).
