@@ -1,0 +1,2 @@
+A: n 735 avg +0.015R t 0.57 halves -0.001/+0.026 2x +0.004 FAIL by year {2015: np.float64(0.078), 2016: np.float64(-0.08), 2017: np.float64(-0.046), 2018: np.float64(0.04), 2019: np.float64(0.084)}
+B: n 838 avg +0.016R t 0.34 halves -0.093/+0.095 2x +0.005 FAIL by year {2015: np.float64(0.066), 2016: np.float64(-0.243), 2017: np.float64(0.026), 2018: np.float64(0.105), 2019: np.float64(0.158)}

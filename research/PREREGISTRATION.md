@@ -542,3 +542,7 @@ Data: histdata NSXUSD M1 2015-2019 (EST no-DST -> server time = New York + 7h; s
 Cost per trade: 2 x 0.0054% of price (XM US100 spread now ~1.5 pt at 27,800, scaled), i.e. spread + slippage; 2x test doubles it.
 PASS (add-on bar, like Rounds 13/14): avg R > 0 with t >= 2, both halves (2015-16 / 2017-19) positive, positive at 2x cost.
 Also finish Round 23 (ICT Silver Bullet) on all 5 years with its pre-registered rules.
+Round 23 FINAL (Nasdaq 2015-19, ICT Silver Bullet): FAIL. All 8 variants negative after cost (-0.03 to -0.26R); no-bias variants ~0 before cost;
+ sweep-bias +0.07..+0.14R before cost but -0.03..-0.07 after (n~300, t > -1). Median stop 2-3 pts: spread dominates.
+Round 24 RESULT (K-0 on Nasdaq 2015-19): FAIL. A n735 +0.015R t0.57 (halves -0.001/+0.026); B n838 +0.016R t0.34 (halves -0.093/+0.095).
+ The daily breakout edge does not show up on the Nasdaq in this sample.
