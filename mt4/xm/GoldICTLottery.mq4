@@ -73,7 +73,7 @@ void NotifyInit()
    // remember trades already open, so a restart doesn't re-announce them
    ArrayResize(gKnown, 0);
    for(int i = OrdersTotal() - 1; i >= 0; i--)
-      if(OrderSelect(i, SELECT_BY_POS, MODE_TRADES) && OrderSymbol() == Symbol() && OrderMagic() == Magic)
+      if(OrderSelect(i, SELECT_BY_POS, MODE_TRADES) && OrderSymbol() == Symbol() && OrderMagicNumber() == Magic)
       {
          int n = ArraySize(gKnown); ArrayResize(gKnown, n + 1); gKnown[n] = OrderTicket();
       }
@@ -168,7 +168,7 @@ void NTrades()
    double tv = MarketInfo(Symbol(), MODE_TICKVALUE), ts = MarketInfo(Symbol(), MODE_TICKSIZE);
    for(int i = OrdersTotal() - 1; i >= 0; i--)
    {
-      if(!OrderSelect(i, SELECT_BY_POS, MODE_TRADES) || OrderSymbol() != Symbol() || OrderMagic() != Magic) continue;
+      if(!OrderSelect(i, SELECT_BY_POS, MODE_TRADES) || OrderSymbol() != Symbol() || OrderMagicNumber() != Magic) continue;
       if(OrderType() > OP_SELL) continue;
       int t = OrderTicket();
       int n = ArraySize(cur); ArrayResize(cur, n + 1); cur[n] = t;
