@@ -616,3 +616,8 @@ XM M5 files 2000-01-01..2011-12-31 (never used at M5; K-0 on JPY crosses was see
  L3 session-range breakouts S-ASIA and S-LON (Round 26), JPY crosses pooled.
  L4 (validation, not a scalp) live set-and-forget K-0 (Round 21 B) on EURJPY GBPJPY AUDJPY.
 PASS each: net > 0 with t >= 2 on this fresh sample, both halves (2000-05/2006-11) positive. 4 leads (5 tests): a lone t~2 is weak evidence.
+Round 30 RESULT: L1 AUDUSD dips PASS (+2.92 bp net, t6.39, both halves). L2 FAIL (-0.215R). L3 FAIL both.
+ L4 VALIDATION OF THE LIVE MODE FAILS: B +0.016R t1.01 on 2000-11 (EURJPY -0.012, GBPJPY +0.044, AUDJPY +0.013); A -0.001R. The 2012-26 figure (+0.046) is likely flattering.
+Round 30b (stress of L1 as ONE tradable rule, defined before running): AUDUSD, enter at most one position at a time when any of the 6 states fires, 5 min later,
+ exit after its hold. By period, by year, at 1.2/1.6/2.0/2.5 pips; 15-min-late entry; minus same-year same-hour drift; with a 40-pip stop.
+ Usable only if 2019-26 trade-level net > 0 with t >= 2 at 1.2 pips, > 0 at 1.6, and > 0 after drift.

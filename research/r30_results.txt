@@ -1,0 +1,13 @@
+L1 AUDUSD dips (bp)                n   2586 net +2.9152 t +6.39 halves +2.5252/+3.2864 PASS
+   same, before spread             n   2586 net +4.5725 t +10.02 halves +4.4421/+4.6967 PASS
+L2 EURJPY M15 pullback (R)         n    821 net -0.2151 t -4.52 halves -0.2295/-0.1941 FAIL
+L3 S-ASIA (R)                      n   9550 net -0.0120 t -0.85 halves -0.0363/+0.0126 FAIL
+L3 S-LON (R)                       n   7348 net -0.0306 t -1.95 halves -0.1052/+0.0460 FAIL
+L4 K-0 mode B (R)                  n   7392 net +0.0156 t +1.01 halves +0.0077/+0.0241 FAIL
+     EURJPY                        n   2393 net -0.0122 t -0.45 halves -0.0054/-0.0188 FAIL
+     GBPJPY                        n   2568 net +0.0441 t +1.66 halves +0.0524/+0.0351 FAIL
+     AUDJPY                        n   2431 net +0.0128 t +0.48 halves -0.0263/+0.0581 FAIL
+L4 K-0 mode A (R)                  n   6750 net -0.0008 t -0.11 halves -0.0320/+0.0320 FAIL
+     EURJPY                        n   2179 net -0.0029 t -0.22 halves -0.0181/+0.0118 FAIL
+     GBPJPY                        n   2344 net +0.0067 t +0.52 halves -0.0228/+0.0382 FAIL
+     AUDJPY                        n   2227 net -0.0066 t -0.53 halves -0.0543/+0.0466 FAIL
