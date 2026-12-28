@@ -581,3 +581,13 @@ PASS: avg R after cost > 0, t >= 3, both halves positive, positive at 2x cost.
 Round 27 RESULT: FAIL, 0/20. Full rules after XM cost: AUDUSD -0.278R, EURJPY -0.296, GBPJPY -0.312, AUDJPY -0.286, gold -0.150 (t -2.7 to -12.2).
  Before cost -0.02..-0.06R (all five markets); full 2R wins 23-26% with break-even, 31-34% without (random = 33%). At 0.3x cost still negative everywhere.
  EURUSD itself and the news filter were not tested (no M5 data / no calendar).
+
+## Round 28 — exhaustive scalp map with a holdout (Dec 29 2026, written BEFORE running)
+Question: is there ANY simple short-term state on XM markets whose average move beats XM's spread?
+Data: M5 AUDUSD EURJPY GBPJPY AUDJPY 2012-2026, train 2012-18, holdout 2019-26; gold M5 train 2023-24, holdout 2025-26.
+State = server hour of entry (01..22; 23 and 00 excluded: rollover spreads widen and bid-only data fakes reversals)
+ x lookback move (1,3,12,48 bars) as z-score vs trailing 1-day vol of such moves, 7 buckets (cuts -3,-2,-1,1,2,3)
+ x hold (3,6,12,24,48 bars = 15 min..4 h). Entry next bar open, exit at close, no crossing of weekends/gaps (elapsed time must match).
+ 22*4*7*5 = 3080 states per market, 15,400 total. Direction = sign of the train mean. t-stats on daily means (clustered by day).
+SELECT on train only: net of XM spread > 0, t(net) >= 3, at least 100 days.
+PASS: the selected states, pooled equally in the HOLDOUT, have net mean > 0 with t >= 3. Also report how many selected states stay net positive.
