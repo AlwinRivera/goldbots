@@ -496,3 +496,15 @@ PASS (filter bar): pooled kept avg R >= 1.5x pooled unfiltered avg R, t >= 3, bo
 Sanity: unfiltered pooled K-0 should be ~+0.02..0.05R (Rounds 13/14).
 Round 20 RESULT: FAIL. Unfiltered M5 K-0 pooled n17760 -0.002R (sanity lower than H4 method; EURJPY +0.026, GBPJPY +0.009, AUDUSD/CADJPY/CHFJPY negative as before).
  O-HI (volume surge >=1.5x) n2546 -0.002R t-0.18 -> FAIL. O-LO (quiet) -0.015R t-2.13; middle +0.012R t1.69. Tick-volume confirmation adds nothing usable.
+
+## Round 21 — "set and forget" K-0 (laptop on only ~08:00 PHT) (Dec 29 2026, written BEFORE running)
+User wants the laptop off most of the day. Orders placed at 02:00 server live on XM's server; without MT4 we lose OCO and the 23:00 exit.
+Data: XM M5 2012-2026 EURJPY GBPJPY AUDJPY; cost = Round 16 spread per filled trade.
+ A (current): buy/sell stops at prior day high/low from 02:00 (skip if price already beyond), first fill cancels the other, stop other side, 2R, exit 23:00.
+ B (set & forget): both stops live until 23:00 (no OCO; a stopped-out long can trigger the short), each trade exits only at its stop or 2R target
+   (cap 10 days, then close).
+DEPLOY B only if pooled B avg R >= 0 per filled trade with t >= 1.5 AND B total R per day >= 0.8x A's (i.e. not much worse than current).
+Round 21 RESULT: B PASSES the deploy rule. A n8800 +0.016R t2.40, +0.0135R/day. B n9780 +0.046R t3.36, +0.0421R/day (3.1x A); better on all 3 pairs.
+Letting trades run to stop/target (no 23:00 exit) helps; the extra reversal fills are fine. XM m# FX swap = 0, so overnight holds cost nothing there.
+Caveats: gold not tested (GOLDm# min-lot risk is above the cap at current balance anyway); concurrent exposure is higher (multi-day holds, no OCO, no
+one-at-a-time guard while the laptop is off) -> cap open trades at placement time.

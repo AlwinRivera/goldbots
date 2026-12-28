@@ -1,0 +1,4 @@
+A: trades 8800 avg +0.016R t 2.40 | total R per eligible day +0.0135 (days 10627)
+   by pair {'AUDJPY': 0.013, 'EURJPY': 0.026, 'GBPJPY': 0.009}
+B: trades 9780 avg +0.046R t 3.36 | total R per eligible day +0.0421 (days 10627)
+   by pair {'AUDJPY': 0.035, 'EURJPY': 0.055, 'GBPJPY': 0.047}
