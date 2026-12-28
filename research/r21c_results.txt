@@ -1,0 +1,12 @@
+--- rollover ask spike 0.0 pips
+   by pair {'AUDJPY': 0.013, 'EURJPY': 0.026, 'GBPJPY': 0.009}
+B: trades 9780 avg +0.046R t 3.36 | total R per eligible day +0.0421 (days 10627)
+   by pair {'AUDJPY': 0.035, 'EURJPY': 0.055, 'GBPJPY': 0.047}
+--- rollover ask spike 10.0 pips
+   by pair {'AUDJPY': 0.013, 'EURJPY': 0.026, 'GBPJPY': 0.009}
+B: trades 9780 avg +0.043R t 3.18 | total R per eligible day +0.0399 (days 10627)
+   by pair {'AUDJPY': 0.032, 'EURJPY': 0.052, 'GBPJPY': 0.046}
+--- rollover ask spike 15.0 pips
+   by pair {'AUDJPY': 0.013, 'EURJPY': 0.026, 'GBPJPY': 0.009}
+B: trades 9780 avg +0.039R t 2.86 | total R per eligible day +0.0358 (days 10627)
+   by pair {'AUDJPY': 0.027, 'EURJPY': 0.047, 'GBPJPY': 0.042}

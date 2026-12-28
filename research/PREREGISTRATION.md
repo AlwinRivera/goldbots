@@ -605,3 +605,6 @@ AUDUSD EURJPY GBPJPY AUDJPY 2012-26, Round 16 costs. PASS: t>=3 after cost, both
 ## Round 21c — stress of the LIVE set-and-forget mode: rollover spread spike
 Sells stop out on the ask. For bars 23:30-00:59 server, add 10 pips (and 15) to the ask when checking a sell's stop; same Round 21 B data and rules.
 Keep the live mode only if avg R stays > 0 with t >= 2 at 10 pips; otherwise fix or revert.
+Round 29 RESULT: FAIL 0/16. Best EURJPY strict no-BE n690 +0.046R t0.8 (halves -0.004/+0.097, 2x -0.050); AUDUSD ~-0.02; GBPJPY -0.17; AUDJPY ~-0.1.
+Round 21c RESULT: live mode survives the rollover stress: +0.046 -> +0.043 (10 pips, t3.18) -> +0.039 (15 pips, t2.86). Keep.
+GAP FOUND: Round 21/21b tested EURJPY GBPJPY AUDJPY only, but LaptopLight was also deployed on USDJPYm# and GOLDm#, untested in that mode. Turn it off there until tested.
