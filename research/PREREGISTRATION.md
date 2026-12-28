@@ -564,3 +564,17 @@ User wants an opportunity every session. Server time (NY+7). Data: XM M5 2012-20
 PASS (each, add-on bar): avg R > 0 after cost, t >= 3, both halves (2012-18/2019-26) positive, positive at 2x cost.
 Round 26 RESULT: FAIL (both). S-ASIA n11891 +0.056R before cost, +0.012 after (t0.96, halves +0.030/-0.003, 2x -0.032).
  S-LON n9913 +0.061 before, +0.022 after (t1.62, halves +0.004/+0.038, 2x -0.016). Real but small edge before costs; spread leaves ~0.
+
+## Round 27 — user-supplied "M5 EMA pullback" strategy (Dec 29 2026, written BEFORE running)
+Source: text pasted by the user. Recommended pair EURUSD: no M5 history available (histdata blocked from here), so AUDUSD is the USD-major proxy;
+EURUSD remains UNTESTED. Data: XM M5 2012-2026 AUDUSD EURJPY GBPJPY AUDJPY; gold M1->M5 2023-2026.
+Window 20:00-24:00 PHT = 12:00-16:00 UTC. Source files are in server time (NY+7), so UTC is derived per bar from the US DST calendar.
+Rules: bias from the last CLOSED M15 bar: close>EMA20>EMA50 and EMA20 above its value 4 M15 bars ago and M15 swing (max high last 8 > max high prior 8,
+ min low last 8 > min low prior 8) = buys; mirror = sells. M5: low touches EMA20 (<= EMA20) and close > EMA50 (zone held);
+ trigger bar = bullish engulfing OR pin bar (lower wick >= 2x body, close in top third), closing above EMA20. Entry next M5 open.
+ Stop = swing low of last 6 M5 bars. Take only stops <= 10 pips on AUDUSD; <=20 pips on JPY pairs, <= $10 gold (scaled). Skip stop < 2x spread.
+ Target 2R. Break-even: stop to entry once +1R touched (active from the next bar). Max hold 24h. One position at a time.
+ Day rule: stop after 2 consecutive losses or one full 2R win.
+Variants: {full rules, no break-even} x {full trigger, any close back above EMA20 (looser)} = 4 per market, 20 total. No news filter (no calendar data).
+Costs: round-trip spread as Rounds 16/17 (AUDUSD 1.2, EURJPY 1.8, GBPJPY 2.6, AUDJPY 1.6 pips; gold $0.35). Also report at 0.3x cost (raw-spread broker).
+PASS: avg R after cost > 0, t >= 3, both halves positive, positive at 2x cost.
