@@ -522,3 +522,5 @@ Rule: at the open of each H4 (or H1) bar, place a buy stop at the previous bar's
 Each fill: stop at the other side of that range, 2R target, exits only at stop/target (cap 5 days), no OCO. Every bar is a new setup.
 Data: XM M5 2012-2026 EURJPY GBPJPY AUDJPY; cost = Round 16 spread per filled trade. Variants: H4, H1 (2 variants x 3 pairs).
 PASS: pooled avg R after cost > 0 with t >= 3, both halves (2012-18/2019-26) positive, positive at 2x cost.
+Round 22 RESULT: FAIL. H4 repeated breakout: EURJPY -0.049R t-5.1, GBPJPY -0.051 t-5.3, AUDJPY -0.061 t-6.4 (~21k trades each).
+H1: -0.15 to -0.16R, t about -32 (~85k trades each). Negative in both halves. The breakout edge exists only at the daily scale.
