@@ -1,0 +1,2 @@
+S-ASIA n 11891 zeroCost +0.056 avg +0.012R t 0.96 halves +0.030/-0.003 2x -0.032 FAIL
+S-LON  n 9913 zeroCost +0.061 avg +0.022R t 1.62 halves +0.004/+0.038 2x -0.016 FAIL

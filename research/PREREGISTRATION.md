@@ -562,3 +562,5 @@ User wants an opportunity every session. Server time (NY+7). Data: XM M5 2012-20
    sell stop at range low (skip if price outside at 10:00); stop other side, 2R target, no OCO, exits only at stop/target (cap 5 days).
  S-LON: range = 10:00-16:29 server; orders live 16:30-22:59 (New York); same rules.
 PASS (each, add-on bar): avg R > 0 after cost, t >= 3, both halves (2012-18/2019-26) positive, positive at 2x cost.
+Round 26 RESULT: FAIL (both). S-ASIA n11891 +0.056R before cost, +0.012 after (t0.96, halves +0.030/-0.003, 2x -0.032).
+ S-LON n9913 +0.061 before, +0.022 after (t1.62, halves +0.004/+0.038, 2x -0.016). Real but small edge before costs; spread leaves ~0.
