@@ -555,3 +555,10 @@ Round 25 RESULT: FAIL (both). SPX A n734 +0.029R t1.15 (halves +0.019/+0.036, 2x
  DAX A n771 +0.030R t1.29 (halves +0.060/+0.009, 2x +0.020); B -0.056 t-1.18.
  Note (post-hoc, not a pass): A is mildly positive on all three indices (NQ +0.015, SPX +0.029, DAX +0.030); holding overnight (B) hurts on indices.
  Watch-list only; 5 years of index data is too short to separate a +0.03R edge from luck.
+
+## Round 26 — session-range breakouts (2 extra setups/day) (Dec 29 2026, written BEFORE running)
+User wants an opportunity every session. Server time (NY+7). Data: XM M5 2012-2026 EURJPY GBPJPY AUDJPY; Round 16 spreads.
+ S-ASIA: range = 02:00-09:59 server (Tokyo session, 08:00-16:00 PHT). From 10:00 to 16:29 (London) place buy stop at range high /
+   sell stop at range low (skip if price outside at 10:00); stop other side, 2R target, no OCO, exits only at stop/target (cap 5 days).
+ S-LON: range = 10:00-16:29 server; orders live 16:30-22:59 (New York); same rules.
+PASS (each, add-on bar): avg R > 0 after cost, t >= 3, both halves (2012-18/2019-26) positive, positive at 2x cost.
