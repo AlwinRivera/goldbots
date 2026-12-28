@@ -534,3 +534,11 @@ Round 23 PARTIAL (2019 only, Nasdaq 100 M1 from histdata; other years' downloads
  none-bias n~235: zero-cost +0.03..+0.15R, after cost -0.10..-0.00R (best mid 3R: +0.154 zero-cost, -0.004 after, t-0.04).
  sweep-bias n~64: mostly negative. Median stop only 3-5 Nasdaq points (M1 gaps are tiny), so even a 0.4-pt spread costs ~0.1R.
  Not a pass on one year; more years needed before any verdict.
+
+## Round 24 — K-0 daily breakout on the Nasdaq 100 (diversifier) (Dec 29 2026, written BEFORE running)
+Data: histdata NSXUSD M1 2015-2019 (EST no-DST -> server time = New York + 7h; server day = 17:00 NY to 17:00 NY).
+ A: buy/sell stop at prior server-day high/low from 02:00 server (skip if broken before), stop other side, 2R, OCO, exit 23:00 server.
+ B: same entries, no OCO, exits only at stop/target (cap 10 days), minus 0.015R financing per night held (XM index CFD swap estimate).
+Cost per trade: 2 x 0.0054% of price (XM US100 spread now ~1.5 pt at 27,800, scaled), i.e. spread + slippage; 2x test doubles it.
+PASS (add-on bar, like Rounds 13/14): avg R > 0 with t >= 2, both halves (2015-16 / 2017-19) positive, positive at 2x cost.
+Also finish Round 23 (ICT Silver Bullet) on all 5 years with its pre-registered rules.
