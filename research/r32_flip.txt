@@ -1,0 +1,12 @@
+K-0 2R n 14224 avg +0.034 (2012+ +0.052) t 2.9 full-target 33% spread cost 0.020R median days 4, winners 9
+   history  two shots: median $7.68 >5.35 56% >=10 13% >=20 0% >=50 0.0% <1 40% | keep betting 50%: reach $20 27%, reach $95 6.2%
+   no edge  two shots: median $7.13 >5.35 56% >=10 13% >=20 0% >=50 0.0% <1 39% | keep betting 50%: reach $20 24%, reach $95 4.6%
+K-0 3R n 14224 avg +0.044 (2012+ +0.065) t 3.1 full-target 23% spread cost 0.020R median days 6, winners 14
+   history  two shots: median $3.22 >5.35 46% >=10 40% >=20 5% >=50 0.0% <1 47% | keep betting 50%: reach $20 27%, reach $95 6.3%
+   no edge  two shots: median $2.90 >5.35 45% >=10 25% >=20 5% >=50 0.0% <1 47% | keep betting 50%: reach $20 24%, reach $95 4.7%
+K-0 5R n 14224 avg +0.036 (2012+ +0.062) t 2.2 full-target 10% spread cost 0.020R median days 7, winners 22
+   history  two shots: median $0.06 >5.35 38% >=10 26% >=20 4% >=50 0.0% <1 53% | keep betting 50%: reach $20 26%, reach $95 5.9%
+   no edge  two shots: median $0.00 >5.35 37% >=10 25% >=20 4% >=50 0.0% <1 53% | keep betting 50%: reach $20 24%, reach $95 4.7%
+K-0 10R n 14224 avg +0.038 (2012+ +0.073) t 2.0 full-target 2% spread cost 0.020R median days 7, winners 27
+   history  two shots: median $0.06 >5.35 35% >=10 22% >=20 8% >=50 0.1% <1 54% | keep betting 50%: reach $20 22%, reach $95 4.8%
+   no edge  two shots: median $0.00 >5.35 34% >=10 20% >=20 7% >=50 0.1% <1 54% | keep betting 50%: reach $20 19%, reach $95 3.7%

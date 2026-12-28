@@ -630,3 +630,9 @@ Sizing check (r31_size.py): see r31_size.txt. Bets far above Kelly shrink the me
 Goal: which Silver Bullet version (Round 17 rules; exit 23:00 server) gives the best chance of $5.35 -> $95 / $20 / $10.70, resampling 2012-26 trades (gold 2023-26).
 Grid: market x bias x target 2/3/5R x min stop = 5x spread x bet 20/35/50/100%. Best-of-grid odds are optimistic; a fair coin gives start/target.
 Round 31 OUTPUT: best odds = gold, sweep bias, 3R/5R, 20% stake (~1.2 trades/week). +0.13R at 3R on n=232, best of 30 cells -> treat as luck. EA GoldICTLottery built, LiveTrading=false by default; the user turns it on himself.
+
+## Round 32 — best "flip" vehicle for $5.35 (Dec 29 2026). Odds comparison, not an edge claim. User knowingly gambles.
+Vehicles: daily breakout (Round 21 B rules) EURJPY/GBPJPY/AUDJPY with 2/3/5/10R targets (cap 20 days) vs ICT gold (Round 31). Data 2000-2026.
+Staking: (a) two fixed $2.65 shots; (b) 50% of equity per shot until target or under $0.70, max 60 shots. Report also with the edge removed (mean set to 0 before cost).
+Round 32 OUTPUT: best flip vehicle = daily breakout (cost only 0.02R) at 3R, 50% of equity per shot. Reach $20: 27% (24% with no edge; fair game 27%). Reach $95: 6.3% (4.7%; fair 5.6%).
+ Two fixed shots 3R: ahead 46%, >=$20 5%, <$1 47%. State: all XM bots removed Dec 29 05:28 PHT at user's request; ICT EA installed, NOT attached; XM heartbeat off.
