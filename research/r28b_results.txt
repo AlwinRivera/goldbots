@@ -1,0 +1,17 @@
+states 35
+as reported                                  +1.03 bp  t +5.42  days 2069 states 35
+K1 no rollover                               +1.01 bp  t +4.08  days 2065 states 15
+K1+K2 5-min later entry                      +0.48 bp  t +1.97  days 2065 states 15
+K1+K2+K3 minus drift                         -0.09 bp  t -0.38  days 2065 states 15
+K1+K2+K4 2x spread                           -1.08 bp  t -4.40  days 2065 states 15
+rollover trades alone                        +0.88 bp  t +4.47  days 1945 states 20
+gross of K1+K2 (no cost)                     +2.04 bp  t +8.35  days 2065 states 15
+K1+K2 by year (bp): {2019: -0.85, 2020: -0.64, 2021: -1.33, 2022: -0.91, 2023: -1.0, 2024: -1.02, 2025: 0.63, 2026: -0.64}
+  K1+K2 AUDUSD                               +1.27 bp  t +2.98  days 1670 states 6
+  K1+K2+K3 AUDUSD                            +1.16 bp  t +2.72  days 1670 states 6
+  K1+K2 EURJPY                               +0.80 bp  t +2.70  days 2020 states 5
+  K1+K2+K3 EURJPY                            +0.07 bp  t +0.22  days 2020 states 5
+  K1+K2 GBPJPY                               +1.83 bp  t +2.90  days 1591 states 1
+  K1+K2+K3 GBPJPY                            +0.06 bp  t +0.09  days 1591 states 1
+  K1+K2 AUDJPY                               -0.06 bp  t -0.14  days 1948 states 3
+  K1+K2+K3 AUDJPY                            -0.40 bp  t -0.94  days 1948 states 3

@@ -595,3 +595,6 @@ Round 28 first output: PASS on its written bar (35 selected, holdout +1.06 bp ne
  K1 drop states whose hold overlaps 23:00-01:00 server (rollover spread; exits were not excluded in the prereg - my oversight).
  K2 enter one bar (5 min) later (kills fake bounces from momentary bid dips). K3 subtract the same-hour, same-hold unconditional move (trend drift).
  K4 2x spread. Survives only if K1+K2 net > 0 with t >= 3 AND K1+K2+K3 net > 0 with t >= 2 AND K1+K2 at 2x cost > 0.
+Round 28 FINAL: REJECTED by artifact checks. 20 of 35 states held through rollover. The clean 15: enter 5 min later +0.48 bp t1.97 (<3);
+ minus same-hour drift -0.09 bp t-0.38; 2x spread -1.08 bp. Weighted per trade, K1+K2 is negative in 7 of 8 holdout years.
+ Gross move is real (+2.0 bp, t 8.4) but about equal to the spread. AUDUSD subset +1.27 bp t2.98 is post-hoc; watch-list only, not tradable evidence.
