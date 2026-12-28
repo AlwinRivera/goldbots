@@ -516,3 +516,9 @@ USE any-time placement if starts up to 10:00 server keep avg R > 0 with t >= 1.5
 Round 21b RESULT: PASS. Late placement keeps (and raises) the edge: 08 PHT +0.050R t3.33 (n8147) | 12 PHT +0.075 t3.74 (n4512) |
 16 PHT +0.106 t4.28 (n2952) | 20 PHT +0.153 t4.32 (n1431). Days still inside yesterday's range late are compressed days (NR7-like).
 => "trade whenever the laptop is on" works: place when MT4 starts if price is still inside the range; trades run to stop/target on the server.
+
+## Round 22 — repeated intraday breakout ("scalp all day" version of K-0) (Dec 29 2026, written BEFORE running)
+Rule: at the open of each H4 (or H1) bar, place a buy stop at the previous bar's high and a sell stop at its low (skip if the new bar opens outside).
+Each fill: stop at the other side of that range, 2R target, exits only at stop/target (cap 5 days), no OCO. Every bar is a new setup.
+Data: XM M5 2012-2026 EURJPY GBPJPY AUDJPY; cost = Round 16 spread per filled trade. Variants: H4, H1 (2 variants x 3 pairs).
+PASS: pooled avg R after cost > 0 with t >= 3, both halves (2012-18/2019-26) positive, positive at 2x cost.
