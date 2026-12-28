@@ -10,7 +10,9 @@
 //+------------------------------------------------------------------+
 #property strict
 input bool   LiveTrading  = false;   // SAFETY: false = only log what it would do. YOU switch this to true.
-input double StakePct     = 20.0;    // Risk per trade, % of equity
+input double StakeUSD     = 2.65;    // Dollars risked per shot (0 = use StakePct instead)
+input int    MaxShots     = 2;       // Bullets: stop for good after this many trades (0 = no limit)
+input double StakePct     = 20.0;    // Risk per trade, % of equity (only if StakeUSD = 0)
 input double MaxStakePct  = 35.0;    // Skip if the smallest lot risks more than this %
 input double RewardR      = 3.0;     // Target = this x risk
 input double TargetEquity = 95.0;    // Stop opening trades at this equity (FTMO fee)
@@ -19,9 +21,24 @@ input int    MaxSpreadPts = 60;
 input int    Magic        = 990077;
 
 datetime lastBar = 0, doneDay = 0;
+string GV(string k) { return("GICT" + IntegerToString(Magic) + "_" + k); }
+// Shots fired: remembered on this PC (reset: F3 in MT4, delete GICT..._shots and _last)
+void NoteShot(int tk) { if(tk > GlobalVariableGet(GV("last"))) { GlobalVariableSet(GV("last"), tk); GlobalVariableSet(GV("shots"), GlobalVariableGet(GV("shots")) + 1); GlobalVariablesFlush(); PrintFormat("shot %.0f fired, ticket %d", GlobalVariableGet(GV("shots")), tk); } }
+void ScanShots()
+{
+   int seen[]; int n = 0;
+   for(int pass = 0; pass < 2; pass++)
+      for(int i = 0; i < (pass ? OrdersTotal() : OrdersHistoryTotal()); i++)
+         if(OrderSelect(i, SELECT_BY_POS, pass ? MODE_TRADES : MODE_HISTORY) && OrderSymbol() == Symbol() && OrderMagicNumber() == Magic && OrderType() <= OP_SELL)
+         { ArrayResize(seen, n + 1); seen[n++] = OrderTicket(); }
+   if(n > 1) ArraySort(seen);
+   for(int j = 0; j < n; j++) NoteShot(seen[j]);
+}
 
 int OnInit()
 {
+   ScanShots();
+   PrintFormat("GoldICT shots used %.0f of %d, stake $%.2f per shot, margin for 1 lot $%.2f", GlobalVariableGet(GV("shots")), MaxShots, StakeUSD, MarketInfo(Symbol(), MODE_MARGINREQUIRED));
    PrintFormat("GoldICT inputs: Live=%s Stake=%.0f%% MaxStake=%.0f%% R=%.1f Target=%.2f Magic=%d minLot=%.2f step=%.2f", LiveTrading ? "YES" : "no (log only)",
       StakePct, MaxStakePct, RewardR, TargetEquity, Magic, MarketInfo(Symbol(), MODE_MINLOT), MarketInfo(Symbol(), MODE_LOTSTEP));
    if(Period() != PERIOD_M5) { Alert("GoldICTLottery needs an M5 chart"); return(INIT_FAILED); }
@@ -62,9 +79,14 @@ double Lots(double risk)
 {
    double tv = MarketInfo(Symbol(), MODE_TICKVALUE), ts = MarketInfo(Symbol(), MODE_TICKSIZE), st = MarketInfo(Symbol(), MODE_LOTSTEP), mn = MarketInfo(Symbol(), MODE_MINLOT);
    if(tv <= 0 || ts <= 0 || st <= 0) return(0);
-   double perLot = risk / ts * tv, eq = AccountEquity();
-   double lots = MathFloor(eq * StakePct / 100 / perLot / st + 1e-9) * st;
-   if(lots < mn) { lots = mn; if(mn * perLot > eq * MaxStakePct / 100) { PrintFormat("skip: smallest lot risks $%.2f of $%.2f", mn * perLot, eq); return(0); } }
+   double perLot = risk / ts * tv, eq = AccountEquity(), mr = MarketInfo(Symbol(), MODE_MARGINREQUIRED);
+   if(mr <= 0) return(0);
+   double cap = StakeUSD > 0 ? MathMin(StakeUSD * 1.2, eq) : eq * MaxStakePct / 100;
+   double lots = MathFloor((StakeUSD > 0 ? MathMin(StakeUSD, eq * 0.95) : eq * StakePct / 100) / perLot / st + 1e-9) * st;
+   double room = MathFloor(AccountFreeMargin() * 0.8 / mr / st) * st;      // leave margin so the broker does not close it early
+   if(lots > room) { PrintFormat("size cut from %.2f to %.2f lots by margin", lots, room); lots = room; }
+   if(room < mn) { Print("skip: not enough margin"); return(0); }
+   if(lots < mn) { lots = mn; if(mn * perLot > cap) { PrintFormat("skip: smallest lot risks $%.2f of $%.2f", mn * perLot, eq); return(0); } }
    return(NormalizeDouble(MathMin(lots, MarketInfo(Symbol(), MODE_MAXLOT)), 2));
 }
 void OnTick()
@@ -72,11 +94,14 @@ void OnTick()
    datetime now = TimeCurrent(), day = now - now % 86400;
    int m = (int)((now - day) / 60);
    CloseLate(now);
+   static int lastTot = -1, lastHist = -1;
+   if(OrdersTotal() != lastTot || OrdersHistoryTotal() != lastHist) { lastTot = OrdersTotal(); lastHist = OrdersHistoryTotal(); ScanShots(); }
    if(Count(false) > 0) { if(Count(true) > 0) DropPendings(); doneDay = day; return; }
    if(m < 1020 || m >= 1080) { if(Count(true) > 0) DropPendings(); return; }
    if(Time[0] == lastBar) return;
    lastBar = Time[0];
    int dow = TimeDayOfWeek(now);
+   if(MaxShots > 0 && GlobalVariableGet(GV("shots")) >= MaxShots) { if(Count(true) > 0) DropPendings(); static bool told = false; if(!told) { told = true; Alert("GoldICT: all shots used, bot is finished"); } return; }
    if(dow < 1 || dow > 5 || doneDay == day || AccountEquity() >= TargetEquity || TradedToday(day)) return;
    if(Time[3] < day + 17 * 3600) return;                              // all three gap bars inside the window
    int side = 0;
