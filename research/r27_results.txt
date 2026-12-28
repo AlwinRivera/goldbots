@@ -1,0 +1,25 @@
+AUDUSD 2012-01-02 2026-12-18 bars 1113011
+  BE strict n  2212 full-win 25% zero -0.022 (t -0.8) low-cost -0.099 XM -0.278 t -10.5 halves -0.277/-0.280 2x -0.535 medstop 0.00051 FAIL
+  BE loose  n  3871 full-win 25% zero -0.017 (t -0.8) low-cost -0.096 XM -0.282 t -14.2 halves -0.260/-0.304 2x -0.547 medstop 0.00049 FAIL
+  noBE strict n  2130 full-win 33% zero -0.030 (t -1.0) low-cost -0.107 XM -0.286 t -9.3 halves -0.272/-0.300 2x -0.543 medstop 0.00051 FAIL
+  noBE loose  n  3652 full-win 33% zero -0.026 (t -1.1) low-cost -0.105 XM -0.289 t -12.4 halves -0.276/-0.303 2x -0.553 medstop 0.0005 FAIL
+EURJPY 2012-01-02 2026-12-21 bars 1113207
+  BE strict n  2460 full-win 23% zero -0.057 (t -2.3) low-cost -0.129 XM -0.296 t -12.2 halves -0.318/-0.274 2x -0.535 medstop 0.081 FAIL
+  BE loose  n  4130 full-win 24% zero -0.029 (t -1.5) low-cost -0.103 XM -0.278 t -14.6 halves -0.269/-0.286 2x -0.527 medstop 0.079 FAIL
+  noBE strict n  2334 full-win 32% zero -0.053 (t -1.8) low-cost -0.125 XM -0.292 t -10.1 halves -0.317/-0.267 2x -0.531 medstop 0.081 FAIL
+  noBE loose  n  3889 full-win 32% zero -0.039 (t -1.7) low-cost -0.113 XM -0.285 t -12.6 halves -0.277/-0.294 2x -0.532 medstop 0.08 FAIL
+GBPJPY 2012-01-02 2026-12-21 bars 1113018
+  BE strict n  2188 full-win 23% zero -0.049 (t -1.9) low-cost -0.128 XM -0.312 t -12.1 halves -0.310/-0.314 2x -0.576 medstop 0.105 FAIL
+  BE loose  n  3873 full-win 24% zero -0.041 (t -2.1) low-cost -0.122 XM -0.310 t -15.8 halves -0.344/-0.276 2x -0.579 medstop 0.103 FAIL
+  noBE strict n  2079 full-win 31% zero -0.062 (t -2.0) low-cost -0.141 XM -0.325 t -10.6 halves -0.312/-0.337 2x -0.589 medstop 0.105 FAIL
+  noBE loose  n  3599 full-win 32% zero -0.036 (t -1.5) low-cost -0.116 XM -0.304 t -12.9 halves -0.331/-0.276 2x -0.571 medstop 0.104 FAIL
+AUDJPY 2012-01-02 2026-12-18 bars 1112835
+  BE strict n  2468 full-win 24% zero -0.034 (t -1.4) low-cost -0.109 XM -0.286 t -11.6 halves -0.324/-0.247 2x -0.539 medstop 0.068 FAIL
+  BE loose  n  4065 full-win 24% zero -0.035 (t -1.8) low-cost -0.114 XM -0.297 t -15.4 halves -0.323/-0.269 2x -0.558 medstop 0.065 FAIL
+  noBE strict n  2351 full-win 33% zero -0.019 (t -0.7) low-cost -0.095 XM -0.272 t -9.3 halves -0.326/-0.216 2x -0.524 medstop 0.068 FAIL
+  noBE loose  n  3806 full-win 33% zero -0.022 (t -1.0) low-cost -0.100 XM -0.282 t -12.3 halves -0.294/-0.269 2x -0.542 medstop 0.065 FAIL
+GOLD 2023-01-03 2026-11-27 bars 268180
+  BE strict n   526 full-win 25% zero -0.026 (t -0.5) low-cost -0.064 XM -0.150 t -2.7 halves -0.207/-0.085 2x -0.274 medstop 3.57 FAIL
+  BE loose  n   974 full-win 26% zero -0.023 (t -0.6) low-cost -0.067 XM -0.169 t -4.2 halves -0.199/-0.139 2x -0.315 medstop 3.015 FAIL
+  noBE strict n   506 full-win 34% zero +0.001 (t +0.0) low-cost -0.036 XM -0.122 t -1.9 halves -0.187/-0.051 2x -0.246 medstop 3.595 FAIL
+  noBE loose  n   926 full-win 33% zero -0.026 (t -0.5) low-cost -0.070 XM -0.172 t -3.7 halves -0.230/-0.115 2x -0.318 medstop 3.02 FAIL

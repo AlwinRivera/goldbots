@@ -578,3 +578,6 @@ Rules: bias from the last CLOSED M15 bar: close>EMA20>EMA50 and EMA20 above its 
 Variants: {full rules, no break-even} x {full trigger, any close back above EMA20 (looser)} = 4 per market, 20 total. No news filter (no calendar data).
 Costs: round-trip spread as Rounds 16/17 (AUDUSD 1.2, EURJPY 1.8, GBPJPY 2.6, AUDJPY 1.6 pips; gold $0.35). Also report at 0.3x cost (raw-spread broker).
 PASS: avg R after cost > 0, t >= 3, both halves positive, positive at 2x cost.
+Round 27 RESULT: FAIL, 0/20. Full rules after XM cost: AUDUSD -0.278R, EURJPY -0.296, GBPJPY -0.312, AUDJPY -0.286, gold -0.150 (t -2.7 to -12.2).
+ Before cost -0.02..-0.06R (all five markets); full 2R wins 23-26% with break-even, 31-34% without (random = 33%). At 0.3x cost still negative everywhere.
+ EURUSD itself and the news filter were not tested (no M5 data / no calendar).
