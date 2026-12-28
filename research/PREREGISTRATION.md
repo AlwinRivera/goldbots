@@ -608,3 +608,11 @@ Keep the live mode only if avg R stays > 0 with t >= 2 at 10 pips; otherwise fix
 Round 29 RESULT: FAIL 0/16. Best EURJPY strict no-BE n690 +0.046R t0.8 (halves -0.004/+0.097, 2x -0.050); AUDUSD ~-0.02; GBPJPY -0.17; AUDJPY ~-0.1.
 Round 21c RESULT: live mode survives the rollover stress: +0.046 -> +0.043 (10 pips, t3.18) -> +0.039 (15 pips, t2.86). Keep.
 GAP FOUND: Round 21/21b tested EURJPY GBPJPY AUDJPY only, but LaptopLight was also deployed on USDJPYm# and GOLDm#, untested in that mode. Turn it off there until tested.
+
+## Round 30 — leftover scalp leads + live mode on UNSEEN 2000-2011 data (Dec 29 2026, written BEFORE running)
+XM M5 files 2000-01-01..2011-12-31 (never used at M5; K-0 on JPY crosses was seen on H4 from 2009). Rules frozen, today's XM spreads.
+ L1 the 6 clean AUDUSD states of Round 28 (hours 1,2,2,3,6,6: buy dips), 5-min later entry, net of 1.2 pips, daily-clustered.
+ L2 EURJPY M15 pullback, strict, no break-even (Round 29 best).
+ L3 session-range breakouts S-ASIA and S-LON (Round 26), JPY crosses pooled.
+ L4 (validation, not a scalp) live set-and-forget K-0 (Round 21 B) on EURJPY GBPJPY AUDJPY.
+PASS each: net > 0 with t >= 2 on this fresh sample, both halves (2000-05/2006-11) positive. 4 leads (5 tests): a lone t~2 is weak evidence.
