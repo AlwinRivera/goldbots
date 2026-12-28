@@ -386,6 +386,7 @@ int OnInit()
                MarketInfo(Symbol(), MODE_LOTSTEP), MarketInfo(Symbol(), MODE_TICKVALUE), MarketInfo(Symbol(), MODE_TICKSIZE));
    PrintFormat("Flip inputs: Live=%s Target=%.2f BoldMaxRisk=%.1f%% BoldUntil=%s Steady=%.1f%% MaxRisk=%.1f%% RewardR=%.1f Pending=%s Start=%d End=%d Magic=%d", LiveTrading ? "YES" : "no (log only)", BoldTarget, BoldMaxRiskPct, BoldUntil, SteadyRiskPct, MaxRiskPercent, RewardR, UsePendingOrders ? "yes" : "no", StartHour, EndHour, MagicNumber);
    if(StringFind(Symbol(), "EURJPYm") != 0 && StringFind(Symbol(), "GBPJPYm") != 0) { Alert("FlipBreakout is for EURJPYm# and GBPJPYm# only"); return(INIT_FAILED); }
+   decidedDay = 0; nr7Day = 0;   // re-check today after settings change (a day already broken is still skipped)
    NotifyInit();
    NHeartbeat();
    return(INIT_SUCCEEDED);
