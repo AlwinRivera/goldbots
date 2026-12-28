@@ -524,3 +524,9 @@ Data: XM M5 2012-2026 EURJPY GBPJPY AUDJPY; cost = Round 16 spread per filled tr
 PASS: pooled avg R after cost > 0 with t >= 3, both halves (2012-18/2019-26) positive, positive at 2x cost.
 Round 22 RESULT: FAIL. H4 repeated breakout: EURJPY -0.049R t-5.1, GBPJPY -0.051 t-5.3, AUDJPY -0.061 t-6.4 (~21k trades each).
 H1: -0.15 to -0.16R, t about -32 (~85k trades each). Negative in both halves. The breakout edge exists only at the daily scale.
+
+## Round 23 (pending data) — ICT scalping on US indices
+XM has US100Cash#/US500Cash#/US30Cash# (spread ~1-2 pts on 20-60 pt Silver Bullet moves, ~5% of the move vs 20-40% on FX).
+Data blocked: XM serves only 2048 bars per timeframe (US100 M5 from 2026-12-16), MetaQuotes History Center has no index data,
+histdata.com / Yahoo are not on this session's network allowlist. Waiting for the user to allow a data host or supply M1 CSVs.
+Planned rules: Round 17 rules unchanged (window 10-11 NY, gap entry top/mid, 2R/3R, sweep bias), cost = 2x XM spread.
