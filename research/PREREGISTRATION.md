@@ -621,3 +621,7 @@ Round 30 RESULT: L1 AUDUSD dips PASS (+2.92 bp net, t6.39, both halves). L2 FAIL
 Round 30b (stress of L1 as ONE tradable rule, defined before running): AUDUSD, enter at most one position at a time when any of the 6 states fires, 5 min later,
  exit after its hold. By period, by year, at 1.2/1.6/2.0/2.5 pips; 15-min-late entry; minus same-year same-hour drift; with a 40-pip stop.
  Usable only if 2019-26 trade-level net > 0 with t >= 2 at 1.2 pips, > 0 at 1.6, and > 0 after drift.
+Round 30b RESULT: REJECTED. As a one-position rule AUDUSD dips lose 2019-26 (-0.70p/trade t-2.2 at 1.2p; gross only +0.50p) and 2000-11 (-0.89p).
+ METHOD LESSON: Round 28/30 averaged per day first. Days with many signals are the days price keeps falling, so equal-day weights hide the losers.
+ Always judge on trade-level results of an executable rule.
+Sizing check (r31_size.py): see r31_size.txt. Bets far above Kelly shrink the median account even with a positive edge.

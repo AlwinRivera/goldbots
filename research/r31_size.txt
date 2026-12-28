@@ -1,0 +1,18 @@
+all 2000-26 n 11539 avg +0.037R sd 1.34 t 2.94; 2012-26 avg +0.051R; trades/month 36
+Kelly bet: all 2.0% | 2012-26 2.8%
+all      bet   1%: median after 120 trades x1.03, chance ahead 58%, chance down >50% 0%
+all      bet   2%: median after 120 trades x1.04, chance ahead 55%, chance down >50% 0%
+all      bet   5%: median after 120 trades x0.95, chance ahead 47%, chance down >50% 18%
+all      bet  10%: median after 120 trades x0.55, chance ahead 34%, chance down >50% 47%
+all      bet  12%: median after 120 trades x0.39, chance ahead 29%, chance down >50% 56%
+all      bet  15%: median after 120 trades x0.20, chance ahead 22%, chance down >50% 67%
+all      bet  25%: median after 120 trades x0.01, chance ahead 7%, chance down >50% 90%
+2012-26  bet   1%: median after 120 trades x1.05, chance ahead 63%, chance down >50% 0%
+2012-26  bet   2%: median after 120 trades x1.08, chance ahead 60%, chance down >50% 0%
+2012-26  bet   5%: median after 120 trades x1.04, chance ahead 52%, chance down >50% 15%
+2012-26  bet  10%: median after 120 trades x0.64, chance ahead 38%, chance down >50% 43%
+2012-26  bet  12%: median after 120 trades x0.47, chance ahead 33%, chance down >50% 52%
+2012-26  bet  15%: median after 120 trades x0.25, chance ahead 25%, chance down >50% 63%
+2012-26  bet  25%: median after 120 trades x0.01, chance ahead 9%, chance down >50% 87%
+EURJPY median daily range 102 pips -> smallest trade risks $0.63 = 12% of $5.35
+GBPJPY median daily range 121 pips -> smallest trade risks $0.75 = 14% of $5.35
