@@ -1,12 +1,14 @@
 import numpy as np, pandas as pd, glob
-fs=sorted(glob.glob('/tmp/nq/DAT_ASCII_NSXUSD_M1_*.csv'))
+import sys
+SYM=sys.argv[1] if len(sys.argv)>1 else 'NSXUSD'
+fs=sorted(glob.glob(f'/tmp/nq/DAT_ASCII_{SYM}_M1_*.csv'))
 df=pd.concat([pd.read_csv(f,sep=';',header=None,names=['t','o','h','l','c','v']) for f in fs])
 t=pd.to_datetime(df.t,format='%Y%m%d %H%M%S')
 ny=t.dt.tz_localize('Etc/GMT+5').dt.tz_convert('America/New_York').dt.tz_localize(None)
 srv=ny+pd.Timedelta(hours=7)
 day=((srv.dt.normalize()-pd.Timestamp('1970-01-01')).dt.days).values; mn=(srv.dt.hour*60+srv.dt.minute).values
 dow=srv.dt.dayofweek.values; o,h,l,c=[df[k].values for k in 'ohlc']; n=len(c)
-SPR=0.000054*2
+SPR=float(sys.argv[2])*2 if len(sys.argv)>2 else 0.000054*2
 st=np.r_[0,np.flatnonzero(np.diff(day))+1]; en=np.r_[st[1:],n]
 res={'A':[],'B':[]}
 for di in range(1,len(st)):

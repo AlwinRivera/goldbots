@@ -551,3 +551,7 @@ Round 24 RESULT (K-0 on Nasdaq 2015-19): FAIL. A n735 +0.015R t0.57 (halves -0.0
 Exactly Round 24's A and B rules and bar, on histdata SPXUSD and GRXEUR M1 2015-2019.
 Costs (2x spread, proportional): SPX 2 x 0.0074% (XM US500 ~0.5 pt at 6,800), DAX 2 x 0.0054% (XM GER40 ~1.2 pt at 23,000).
 DAX is quoted in EUR; R units make that irrelevant. Server day as Round 24 (New York + 7h) for both.
+Round 25 RESULT: FAIL (both). SPX A n734 +0.029R t1.15 (halves +0.019/+0.036, 2x +0.009); B -0.064 t-1.36.
+ DAX A n771 +0.030R t1.29 (halves +0.060/+0.009, 2x +0.020); B -0.056 t-1.18.
+ Note (post-hoc, not a pass): A is mildly positive on all three indices (NQ +0.015, SPX +0.029, DAX +0.030); holding overnight (B) hurts on indices.
+ Watch-list only; 5 years of index data is too short to separate a +0.03R edge from luck.
