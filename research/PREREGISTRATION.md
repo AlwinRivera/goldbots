@@ -546,3 +546,8 @@ Round 23 FINAL (Nasdaq 2015-19, ICT Silver Bullet): FAIL. All 8 variants negativ
  sweep-bias +0.07..+0.14R before cost but -0.03..-0.07 after (n~300, t > -1). Median stop 2-3 pts: spread dominates.
 Round 24 RESULT (K-0 on Nasdaq 2015-19): FAIL. A n735 +0.015R t0.57 (halves -0.001/+0.026); B n838 +0.016R t0.34 (halves -0.093/+0.095).
  The daily breakout edge does not show up on the Nasdaq in this sample.
+
+## Round 25 — K-0 daily breakout on S&P 500 and DAX (Dec 29 2026, written BEFORE running)
+Exactly Round 24's A and B rules and bar, on histdata SPXUSD and GRXEUR M1 2015-2019.
+Costs (2x spread, proportional): SPX 2 x 0.0074% (XM US500 ~0.5 pt at 6,800), DAX 2 x 0.0054% (XM GER40 ~1.2 pt at 23,000).
+DAX is quoted in EUR; R units make that irrelevant. Server day as Round 24 (New York + 7h) for both.
