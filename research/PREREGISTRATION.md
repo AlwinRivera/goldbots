@@ -591,3 +591,7 @@ State = server hour of entry (01..22; 23 and 00 excluded: rollover spreads widen
  22*4*7*5 = 3080 states per market, 15,400 total. Direction = sign of the train mean. t-stats on daily means (clustered by day).
 SELECT on train only: net of XM spread > 0, t(net) >= 3, at least 100 days.
 PASS: the selected states, pooled equally in the HOLDOUT, have net mean > 0 with t >= 3. Also report how many selected states stay net positive.
+Round 28 first output: PASS on its written bar (35 selected, holdout +1.06 bp net, t +5.76). NOT accepted yet. Artifact checks, fixed before running them:
+ K1 drop states whose hold overlaps 23:00-01:00 server (rollover spread; exits were not excluded in the prereg - my oversight).
+ K2 enter one bar (5 min) later (kills fake bounces from momentary bid dips). K3 subtract the same-hour, same-hold unconditional move (trend drift).
+ K4 2x spread. Survives only if K1+K2 net > 0 with t >= 3 AND K1+K2+K3 net > 0 with t >= 2 AND K1+K2 at 2x cost > 0.
