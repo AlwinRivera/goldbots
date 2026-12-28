@@ -508,3 +508,11 @@ Round 21 RESULT: B PASSES the deploy rule. A n8800 +0.016R t2.40, +0.0135R/day. 
 Letting trades run to stop/target (no 23:00 exit) helps; the extra reversal fills are fine. XM m# FX swap = 0, so overnight holds cost nothing there.
 Caveats: gold not tested (GOLDm# min-lot risk is above the cap at current balance anyway); concurrent exposure is higher (multi-day holds, no OCO, no
 one-at-a-time guard while the laptop is off) -> cap open trades at placement time.
+
+## Round 21b — "whenever the laptop is on": late placement (Dec 29 2026, written BEFORE running)
+Same as Round 21 B, but orders are first placed at a later hour (laptop switched on late): 02:00, 06:00, 10:00, 14:00 server
+(= 08, 12, 16, 20 PHT). Skip the day if price already left yesterday's range by then. Report trades, avg R, R per day for each start.
+USE any-time placement if starts up to 10:00 server keep avg R > 0 with t >= 1.5.
+Round 21b RESULT: PASS. Late placement keeps (and raises) the edge: 08 PHT +0.050R t3.33 (n8147) | 12 PHT +0.075 t3.74 (n4512) |
+16 PHT +0.106 t4.28 (n2952) | 20 PHT +0.153 t4.32 (n1431). Days still inside yesterday's range late are compressed days (NR7-like).
+=> "trade whenever the laptop is on" works: place when MT4 starts if price is still inside the range; trades run to stop/target on the server.
