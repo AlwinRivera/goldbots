@@ -10,12 +10,12 @@
 //+------------------------------------------------------------------+
 #property strict
 input bool   LiveTrading  = false;   // SAFETY: false = only log what it would do. YOU switch this to true.
-input double StakeUSD     = 2.65;    // Dollars risked per shot (0 = use StakePct instead)
-input int    MaxShots     = 2;       // Bullets: stop for good after this many trades (0 = no limit)
-input double StakePct     = 20.0;    // Risk per trade, % of equity (only if StakeUSD = 0)
-input double MaxStakePct  = 35.0;    // Skip if the smallest lot risks more than this %
+input double StakeUSD     = 0.0;    // Dollars risked per shot (0 = use StakePct instead)
+input int    MaxShots     = 0;       // Bullets: stop for good after this many trades (0 = no limit)
+input double StakePct     = 50.0;    // Risk per trade, % of equity (only if StakeUSD = 0)
+input double MaxStakePct  = 60.0;    // Skip if the smallest lot risks more than this %
 input double RewardR      = 3.0;     // Target = this x risk
-input double TargetEquity = 95.0;    // Stop opening trades at this equity (FTMO fee)
+input double TargetEquity = 100000.0;    // Stop opening trades at this equity (FTMO fee)
 input double MinStopSpreads = 5.0;   // Skip gaps whose stop is under this many spreads
 input int    MaxSpreadPts = 60;
 input int    Magic        = 990077;
@@ -25,7 +25,7 @@ input string   _notify_           = "---- Telegram alerts ----";
 input bool     UseNotify          = true;   // Telegram trade alerts
 input bool     SendHeartbeat      = true;   // MT4-alive signal for the offline alarm
 input bool     SendDailySummary   = true;   // nightly + weekly summary (one EA per account)
-input double   GoalBalance        = 95;     // shown in the summary as progress
+input double   GoalBalance        = 100000;     // shown in the summary as progress
 
 string   gTgToken = "", gTgChat = "", gAcct = "";
 int      gKnown[];
