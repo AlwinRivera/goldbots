@@ -19,14 +19,14 @@
 #property strict
 #property version "1.00"
 
-input double   BoldTarget          = 100.0;  // Account goal ($100 = FTMO fee). At/above it: no new trades, skim alert
+input double   BoldTarget          = 95.0;   // Account goal ($100 = FTMO fee). At/above it: no new trades, skim alert
 input double   BoldMaxRiskPct      = 100.0;  // Bold phase: max % of equity risked per trade
-input string   BoldUntil           = "2027.03.12"; // Bold sizing until this date, then steady
-input double   SteadyRiskPct       = 20.0;   // Risk % per trade after BoldUntil
+input string   BoldUntil           = "2026.01.01"; // Bold sizing until this date, then steady
+input double   SteadyRiskPct       = 5.0;    // Risk % per trade after BoldUntil
 input double   RiskPercent         = 10.0;   // TIER A risk %: NR7 day OR with the 12-month trend (after BoldUntil)
 input double   RiskPercentNR7      = 25.0;   // TIER A+ risk %: NR7 day AND with the 12-month trend (after BoldUntil)
 input bool     TradeEveryDay       = true;   // false = trade NR7 days only
-input double   MaxRiskPercent      = 100.0;  // Skip if the minimum lot would risk more than this % of equity
+input double   MaxRiskPercent      = 20.0;   // Skip if the minimum lot would risk more than this % of equity
 input double   RewardR             = 2.0;    // Take profit = this x stop distance
 input int      StartHour           = 2;      // No entries before this server hour (2 = 8 AM PHT)
 input int      EndHour             = 23;     // No entries from here, and close open trade (23 = 5 AM PHT)
@@ -36,6 +36,8 @@ input int      MaxSpreadPoints     = 60;     // Wait while spread is wider than 
 input int      SlippagePoints      = 30;
 input int      MagicNumber         = 660033;
 input bool     UsePendingOrders    = true;   // Place buy-stop/sell-stop at yesterday's high/low on FTMO's server (entries work while the laptop is off)
+input bool     LaptopLight         = true;   // Dec 29 2026 (Round 21/21b): trades run to stop/target on XM's server, no OCO, no time exit; place whenever MT4 is on
+input int      MaxPairs            = 2;      // LaptopLight: at most this many pairs with our trades/orders at once (caps correlated risk)
 input double   PendingMaxRisk      = 100.0;  // (no cap on XM: the other pending is deleted as soon as one fills)
 
 //+------------------------------------------------------------------+
@@ -250,7 +252,7 @@ int NOpenCount()
 
 void NHeartbeat()
 {
-   if(!SendHeartbeat || IsTesting()) return;
+   if(!SendHeartbeat || IsTesting() || StringFind(Symbol(), "GOLD") != 0) return;   // one heartbeat per account: the gold chart
    if(gLastHb > 0 && TimeLocal() - gLastHb < 300) return;
    if(!IsConnected() || !IsExpertEnabled()) return;
    gLastHb = TimeLocal();
@@ -338,7 +340,7 @@ double NClosedSince(datetime from, int &count)
 // Nightly at 19:05 server (1:05 AM PHT) Mon-Fri; Friday also reports the week.
 void NSummary()
 {
-   if(!SendDailySummary || IsTesting()) return;
+   if(!SendDailySummary || IsTesting() || StringFind(Symbol(), "GOLD") != 0) return;
    datetime now = TimeCurrent();
    datetime day = now - (now % 86400);
    int dow = TimeDayOfWeek(now);
@@ -458,8 +460,16 @@ void OnTick()
 
    if(FtmoStopped()) { NGuardAlert(); FtmoCloseOwn(MagicNumber); return; }
 
-   if(CountOpenTrades() > 0) { DeletePendings("trade filled"); CloseAtSessionEnd(); return; }
-   if(OtherBotTradeOpen()) { if(CountPendings() > 0) DeletePendings("another bot has a trade open"); Why("another bot has a trade open"); return; }
+   if(LaptopLight)
+   {
+      if(CountOpenTrades() > 0) { Why("trade running to its stop/target"); return; }   // no OCO, no time exit
+      if(CountPendings() == 0 && PairsBusy() >= MaxPairs) { Why(StringFormat("%d pairs already busy", MaxPairs)); return; }
+   }
+   else
+   {
+      if(CountOpenTrades() > 0) { DeletePendings("trade filled"); CloseAtSessionEnd(); return; }
+      if(OtherBotTradeOpen()) { if(CountPendings() > 0) DeletePendings("another bot has a trade open"); Why("another bot has a trade open"); return; }
+   }
    if(UsePendingOrders) { ManagePendings(); return; }
 
    datetime now = TimeCurrent();
@@ -598,6 +608,23 @@ bool OtherBotTradeOpen()   // e.g. the pyramid moonshot: don't stack two all-in 
       if(OrderSelect(i, SELECT_BY_POS, MODE_TRADES) && OrderMagicNumber() != MagicNumber && OrderType() <= OP_SELL)
          return(true);
    return(false);
+}
+
+
+// LaptopLight: number of OTHER symbols that have a GoldBold trade or pending order (magics 660033-660039)
+int PairsBusy()
+{
+   string seen = "|";
+   for(int i = OrdersTotal() - 1; i >= 0; i--)
+   {
+      if(!OrderSelect(i, SELECT_BY_POS, MODE_TRADES)) continue;
+      int mg = OrderMagicNumber();
+      if(mg < 660033 || mg > 660039 || OrderSymbol() == Symbol()) continue;
+      if(StringFind(seen, "|" + OrderSymbol() + "|") < 0) seen = seen + OrderSymbol() + "|";
+   }
+   int n = 0;
+   for(int k = 0; k < StringLen(seen); k++) if(StringGetCharacter(seen, k) == '|') n++;
+   return(n - 1);
 }
 
 int CountPendings()
