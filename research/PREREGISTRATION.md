@@ -530,3 +530,7 @@ XM has US100Cash#/US500Cash#/US30Cash# (spread ~1-2 pts on 20-60 pt Silver Bulle
 Data blocked: XM serves only 2048 bars per timeframe (US100 M5 from 2026-12-16), MetaQuotes History Center has no index data,
 histdata.com / Yahoo are not on this session's network allowlist. Waiting for the user to allow a data host or supply M1 CSVs.
 Planned rules: Round 17 rules unchanged (window 10-11 NY, gap entry top/mid, 2R/3R, sweep bias), cost = 2x XM spread.
+Round 23 PARTIAL (2019 only, Nasdaq 100 M1 from histdata; other years' downloads stalled at save dialogs):
+ none-bias n~235: zero-cost +0.03..+0.15R, after cost -0.10..-0.00R (best mid 3R: +0.154 zero-cost, -0.004 after, t-0.04).
+ sweep-bias n~64: mostly negative. Median stop only 3-5 Nasdaq points (M1 gaps are tiny), so even a 0.4-pt spread costs ~0.1R.
+ Not a pass on one year; more years needed before any verdict.

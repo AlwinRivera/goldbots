@@ -1,0 +1,9 @@
+_M1_2019.csv .. _M1_2019.csv bars 341395
+NQ SB top 2R none: n=239 zeroCost=+0.031 cost=-0.105 t=-1.14 2x=-0.241 medRiskPts=3.7
+NQ SB top 2R sweep: n=65 zeroCost=-0.031 cost=-0.156 t=-0.89 2x=-0.282 medRiskPts=5.1
+NQ SB top 3R none: n=239 zeroCost=+0.086 cost=-0.050 t=-0.44 2x=-0.186 medRiskPts=3.7
+NQ SB top 3R sweep: n=65 zeroCost=-0.015 cost=-0.141 t=-0.66 2x=-0.266 medRiskPts=5.1
+NQ SB mid 2R none: n=231 zeroCost=+0.082 cost=-0.076 t=-0.81 2x=-0.235 medRiskPts=3.2
+NQ SB mid 2R sweep: n=63 zeroCost=+0.095 cost=-0.051 t=-0.28 2x=-0.197 medRiskPts=3.9
+NQ SB mid 3R none: n=231 zeroCost=+0.154 cost=-0.004 t=-0.04 2x=-0.163 medRiskPts=3.2
+NQ SB mid 3R sweep: n=63 zeroCost=+0.016 cost=-0.130 t=-0.59 2x=-0.276 medRiskPts=3.9
