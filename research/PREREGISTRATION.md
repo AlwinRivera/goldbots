@@ -598,3 +598,10 @@ Round 28 first output: PASS on its written bar (35 selected, holdout +1.06 bp ne
 Round 28 FINAL: REJECTED by artifact checks. 20 of 35 states held through rollover. The clean 15: enter 5 min later +0.48 bp t1.97 (<3);
  minus same-hour drift -0.09 bp t-0.38; 2x spread -1.08 bp. Weighted per trade, K1+K2 is negative in 7 of 8 holdout years.
  Gross move is real (+2.0 bp, t 8.4) but about equal to the spread. AUDUSD subset +1.27 bp t2.98 is post-hoc; watch-list only, not tradable evidence.
+
+## Round 29 — wider-stop M15 pullback (user-supplied advice) (Dec 29 2026, written BEFORE running)
+Round 27 rules one timeframe up: H1 bias, M15 entry, 07:00-16:00 UTC (15:00-24:00 PHT), stop 15-25 pips only, 2R target, same variants (BE/no BE, strict/loose),
+AUDUSD EURJPY GBPJPY AUDJPY 2012-26, Round 16 costs. PASS: t>=3 after cost, both halves +, + at 2x cost.
+## Round 21c — stress of the LIVE set-and-forget mode: rollover spread spike
+Sells stop out on the ask. For bars 23:30-00:59 server, add 10 pips (and 15) to the ask when checking a sell's stop; same Round 21 B data and rules.
+Keep the live mode only if avg R stays > 0 with t >= 2 at 10 pips; otherwise fix or revert.
