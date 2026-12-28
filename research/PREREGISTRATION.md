@@ -625,3 +625,8 @@ Round 30b RESULT: REJECTED. As a one-position rule AUDUSD dips lose 2019-26 (-0.
  METHOD LESSON: Round 28/30 averaged per day first. Days with many signals are the days price keeps falling, so equal-day weights hide the losers.
  Always judge on trade-level results of an executable rule.
 Sizing check (r31_size.py): see r31_size.txt. Bets far above Kelly shrink the median account even with a positive edge.
+
+## Round 31 — ICT "lottery" odds (Dec 29 2026). NOT an edge test: the user knowingly wants to gamble the XM balance with ICT entries.
+Goal: which Silver Bullet version (Round 17 rules; exit 23:00 server) gives the best chance of $5.35 -> $95 / $20 / $10.70, resampling 2012-26 trades (gold 2023-26).
+Grid: market x bias x target 2/3/5R x min stop = 5x spread x bet 20/35/50/100%. Best-of-grid odds are optimistic; a fair coin gives start/target.
+Round 31 OUTPUT: best odds = gold, sweep bias, 3R/5R, 20% stake (~1.2 trades/week). +0.13R at 3R on n=232, best of 30 cells -> treat as luck. EA GoldICTLottery built, LiveTrading=false by default; the user turns it on himself.
