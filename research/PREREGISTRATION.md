@@ -642,3 +642,6 @@ Live FTMO rules (Round 21 A: prior-day breakout from 02:00 server, OCO, 2R, exit
 Baskets fixed in advance by earlier results: B2 gold+USDJPY (live), B3 +EURJPY (passed R14), B4 +GBPJPY (add-on bar R14), B5 +AUDJPY (failed R14, shown for contrast).
 Report trades/month, avg R, correlations, monthly return distribution, 1-Step pass rate (10% target, 3% daily, 10% EOD trailing capped at start, best day <=50% of positive days)
 at 0.5/0.75/1.0/1.5/2.0% per trade. Rolling starts on real day order. DECISION: use the basket+risk with the best pass rate among B2-B4; floating intraday loss is not modelled, so prefer the smaller risk within 3 points.
+Round 34 RESULT: DECISION B3 (gold+USDJPY+EURJPY) at 0.75% per trade: 1-Step pass 70%, median 5.6 months, avg +0.9%/month, 42% losing months. B2 same odds but 8.9 months.
+ GBPJPY/AUDJPY lower the pass rate (weak edge, correlated with EURJPY). Risk >=1.5% drops pass to 35-46%. 5%/month minimum is not reachable: >=5% in only 10% of months.
+ In-sample caveat (markets chosen on overlapping data); USDJPY on H4 only; unresolved runs excluded. Supersedes the 2.0/2.8% 1-Step plan.
