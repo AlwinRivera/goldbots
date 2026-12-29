@@ -636,3 +636,9 @@ Vehicles: daily breakout (Round 21 B rules) EURJPY/GBPJPY/AUDJPY with 2/3/5/10R 
 Staking: (a) two fixed $2.65 shots; (b) 50% of equity per shot until target or under $0.70, max 60 shots. Report also with the edge removed (mean set to 0 before cost).
 Round 32 OUTPUT: best flip vehicle = daily breakout (cost only 0.02R) at 3R, 50% of equity per shot. Reach $20: 27% (24% with no edge; fair game 27%). Reach $95: 6.3% (4.7%; fair 5.6%).
  Two fixed shots 3R: ahead 46%, >=$20 5%, <$1 47%. State: all XM bots removed Dec 29 05:28 PHT at user's request; ICT EA installed, NOT attached; XM heartbeat off.
+
+## Round 34 — how many markets for FTMO 1-Step, and at what risk (Dec 30 2026, written BEFORE running)
+Live FTMO rules (Round 21 A: prior-day breakout from 02:00 server, OCO, 2R, exit 23:00). Overlap 2012-01..2026-11.
+Baskets fixed in advance by earlier results: B2 gold+USDJPY (live), B3 +EURJPY (passed R14), B4 +GBPJPY (add-on bar R14), B5 +AUDJPY (failed R14, shown for contrast).
+Report trades/month, avg R, correlations, monthly return distribution, 1-Step pass rate (10% target, 3% daily, 10% EOD trailing capped at start, best day <=50% of positive days)
+at 0.5/0.75/1.0/1.5/2.0% per trade. Rolling starts on real day order. DECISION: use the basket+risk with the best pass rate among B2-B4; floating intraday loss is not modelled, so prefer the smaller risk within 3 points.
