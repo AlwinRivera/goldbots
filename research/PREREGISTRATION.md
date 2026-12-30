@@ -742,3 +742,5 @@ Round 46 OUTPUT: one-at-a-time re-arming gives only 1.5-5.6 trades/day (no cell 
 (a) Fireworks rule (8h range, hourly, stacked, 2R) on the 7 other pairs on hand. Add pairs whose 2012-26 net is >= -0.03R (i.e. they burn no faster than ~the spread noise), at most 3.
 (b) "Always in": when flat, enter at market. Direction M = toward the nearer 8h extreme (momentum) or X = away from it; stop at the 8h extreme behind the trade (min 40% of the range), target 2R. Pick the less bad.
 Costs: EURUSD 1.1 GBPUSD 1.6 USDCAD 1.8 AUDUSD 1.2 EURJPY 2.7 GBPJPY 3.0 AUDJPY 2.5 CADJPY 2.8 CHFJPY 3.0 NZDJPY 2.6 pips.
+Round 47 OUTPUT: add GBPUSD (-0.011R), EURUSD (-0.021R), CADJPY (-0.022R); all negative, i.e. extra pairs buy action, not odds. Always-in: momentum, about -0.05R per trade (GBPJPY least bad -0.031R); reversal -0.08 to -0.20R.
+ SessionFireworks 3.00: 6 pairs, always-in (magic 660052), no new trades after 2026.12.31 18:00 server (New Year in Cebu), cancels unfilled FlipBreakout orders (660041) once live, heartbeat added. User-requested gamble.

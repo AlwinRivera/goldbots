@@ -1,0 +1,10 @@
+EURUSD fireworks: net -0.021R 19-26 -0.019 6.7/day min risk $0.28 hold 15h | always-in momentum -0.054 (19-26 -0.061) reversal -0.081 cost 0.049/0.087
+GBPUSD fireworks: net -0.011R 19-26 -0.010 6.7/day min risk $0.35 hold 16h | always-in momentum -0.050 (19-26 -0.048) reversal -0.094 cost 0.055/0.096
+USDCAD fireworks: net -0.074R 19-26 -0.069 7.0/day min risk $0.20 hold 15h | always-in momentum -0.095 (19-26 -0.085) reversal -0.124 cost 0.079/0.140
+AUDUSD fireworks: net -0.041R 19-26 -0.040 6.6/day min risk $0.26 hold 22h | always-in momentum -0.056 (19-26 -0.059) reversal -0.101 cost 0.053/0.093
+EURJPY fireworks: net +0.000R 19-26 -0.025 6.3/day min risk $0.35 hold 21h | always-in momentum -0.043 (19-26 -0.061) reversal -0.151 cost 0.078/0.137
+GBPJPY fireworks: net +0.021R 19-26 +0.018 6.3/day min risk $0.43 hold 20h | always-in momentum -0.031 (19-26 -0.032) reversal -0.129 cost 0.066/0.116
+AUDJPY fireworks: net -0.012R 19-26 +0.003 6.4/day min risk $0.27 hold 22h | always-in momentum -0.044 (19-26 -0.037) reversal -0.174 cost 0.083/0.147
+CADJPY fireworks: net -0.022R 19-26 -0.024 6.7/day min risk $0.25 hold 20h | always-in momentum -0.080 (19-26 -0.080) reversal -0.202 cost 0.108/0.190
+CHFJPY fireworks: net -0.049R 19-26 -0.068 6.3/day min risk $0.38 hold 21h | always-in momentum -0.104 (19-26 -0.116) reversal -0.174 cost 0.096/0.167
+NZDJPY fireworks: net -0.030R 19-26 -0.054 6.4/day min risk $0.24 hold 23h | always-in momentum -0.070 (19-26 -0.089) reversal -0.181 cost 0.092/0.162
