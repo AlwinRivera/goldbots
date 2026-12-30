@@ -1,12 +1,12 @@
 //+------------------------------------------------------------------+
 //| CoinFlip.mq4 - full-margin coin flips on GBPUSDm# (Round 54)     |
-//| A PURE GAMBLE the user chose knowingly. Random direction. Each   |
-//| flip doubles the balance or loses about 80% of it. Then again.   |
+//| A PURE GAMBLE the user chose knowingly. Bets against the last M5 |
+//| candle. Still loses on average after the spread. Then again.     |
 //| Wins about 40% of flips. Stop and target sit on XM's server.     |
 //| New flips 01:00-23:40 server (7 AM - 5:40 AM PHT), Mon-Fri.      |
 //+------------------------------------------------------------------+
 #property strict
-#property version "1.00"
+#property version "1.10"
 
 input bool     LiveTrading   = false;   // SAFETY: false = only log. YOU switch this to true.
 input double   MarginPct     = 95.0;    // % of the balance used as margin on every flip
@@ -188,7 +188,9 @@ void Flip()
    if(lots < minL) { Why("balance too small for another flip. Game over"); return; }
    double pp = tv / ts, win = eq * WinPct / 100.0 / (lots * pp), loss = eq * LossPct / 100.0 / (lots * pp);
    if(loss < sp * 2 + MarketInfo(Symbol(), MODE_STOPLEVEL) * Point) { Why("spread too big for this flip"); return; }
-   bool buy = MathRand() > 16383;
+   // Round 55: betting against the last closed 5-minute candle wins 40.9% instead of 39.4% (100/80) and 30.9% instead of 29.1% (30/25)
+   double mv = iClose(NULL, PERIOD_M5, 1) - iOpen(NULL, PERIOD_M5, 1);
+   bool buy = MathAbs(mv) < Point / 2 ? MathRand() > 16383 : mv < 0;
    double e = buy ? Ask : Bid, sl = NormalizeDouble(buy ? e - loss : e + loss, Digits), tp = NormalizeDouble(buy ? e + win : e - win, Digits);
    gNext = TimeLocal() + (LiveTrading ? 60 : 3600); gWhy = "";
    PrintFormat("%s %s %.2f lots @ %.5f, stop %.5f (-$%.2f), target %.5f (+$%.2f)%s", LiveTrading ? "FLIP" : "WOULD flip", buy ? "BUY" : "SELL", lots, e, sl, eq * LossPct / 100.0, tp, eq * WinPct / 100.0, LiveTrading ? "" : " (LiveTrading is off)");

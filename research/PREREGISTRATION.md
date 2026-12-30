@@ -791,3 +791,9 @@ Leverage 1:1000 to $40k, 1:500 to $80k, 1:200 above. Report balance distribution
 Round 54 OUTPUT (1.55M runs, 2012-26): win rate 39.8%, ~1.5h per flip, ~5 flips by 17:45 PHT. Ever (letting it run): >=$10 42%, >=$95 1 in 56, >=$1,000 1 in 777, $100k ~1 in 300,000 (5 hits). At 17:45 the same day: average $2.69, 84% under $1, >=$95 1 in 326, $100k never.
  EA mt4/xm/CoinFlip.mq4 (magic 660071), log-only by default, stop and target on XM's server.
  04:56 PHT: user wants flips to start now; new flips allowed 01:00-23:40 server.
+
+## Round 55 — "smart" coin flip: does any simple direction rule beat random? (Dec 31 2026, written BEFORE running)
+GBPUSD, full-margin flip sizes 100/80 (12.7/10.2 pips) and 30/25 (3.8/3.2 pips), spread 1.1. One flip at a time, 01:00-23:40 server. Rules: random; momentum and reversal of the last 5 min, 1h, 8h; range breakout direction (1h); fade a 20-bar 2.5 SD stretch; ICT sweep = last bar took out the previous 24-bar high/low and closed back inside -> trade the reversal.
+Need win rate above 44.4% (100/80) or 45.5% (30/25) to stop losing on average. Split 2012-18 / 2019-26. 20 rule-size cells: demand t >= 3 above break-even in both halves.
+Round 55 RESULT: 0/20 reach break-even. Best: fade a 2.5 SD stretch (41.0% / 31.9%, few signals) and fade last 5 min (40.9% / 30.9%) vs random 39.4% / 29.1%; ICT sweep reversal 40.2% / 30.2%. Needed 44.4% / 45.5%. Average cost per flip still -6% to -8%.
+ CoinFlip 1.10 uses "fade last 5-minute candle" instead of random: same action, slightly slower burn.
