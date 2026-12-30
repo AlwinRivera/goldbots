@@ -692,3 +692,5 @@ Round 40 RESULT: 0/3 (and BTC) ADDED. After spread and swap, all history / 2nd h
 NZDJPY, EURUSD, GBPUSD, USDCAD, MetaQuotes M5 via XM History Center. Exact Round 38 rule and pass bar (2012-26 net > 0 with day-t >= 2, both halves > 0, 2000-11 > 0).
 Costs: NZDJPY 2.4 pips, EURUSD 1.1, GBPUSD 1.6, USDCAD 1.8 (guesses, on the high side of tonight's plain-symbol quotes ~2.0-2.5 pips being the standard account; ULm is tighter). Also report at 1.5x cost.
 A pass is NOT deployed until the balance can carry a fourth slot (~$15).
+Round 41 RESULT: 0/4. 2012-26 / 2019-26 net: NZDJPY +0.008/-0.029R, EURUSD -0.025/+0.001R, GBPUSD -0.000/-0.016R, USDCAD -0.045/-0.041R. No pair added.
+ Rounds 38, 40, 41: 0 of 10 new forex/crypto candidates passed (BTC reported only). The search for more XM instruments is CLOSED; do not retest with tweaked rules.

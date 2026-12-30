@@ -1,0 +1,20 @@
+NZDJPY 2007 2026 smallest trade risks $0.42
+  2012-26      n  11350 net +0.008R gross +0.045 at 1.5x cost -0.010 day-t +2.5
+    2012-18    n   5264 net +0.051R gross +0.087 at 1.5x cost +0.033 day-t +3.5
+    2019-26    n   6086 net -0.029R gross +0.009 at 1.5x cost -0.048 day-t +0.1
+    2000-11    n   3512 net +0.046R gross +0.071 at 1.5x cost +0.034 day-t +1.9
+EURUSD 2000 2026 smallest trade risks $0.56
+  2012-26      n  11187 net -0.025R gross -0.008 at 1.5x cost -0.034 day-t +0.2
+    2012-18    n   5254 net -0.055R gross -0.039 at 1.5x cost -0.062 day-t -1.0
+    2019-26    n   5933 net +0.001R gross +0.020 at 1.5x cost -0.009 day-t +1.2
+    2000-11    n   9060 net +0.032R gross +0.043 at 1.5x cost +0.026 day-t +3.1
+GBPUSD 2000 2026 smallest trade risks $0.70
+  2012-26      n  11322 net -0.000R gross +0.019 at 1.5x cost -0.010 day-t +2.4
+    2012-18    n   5315 net +0.017R gross +0.036 at 1.5x cost +0.008 day-t +2.3
+    2019-26    n   6007 net -0.016R gross +0.005 at 1.5x cost -0.026 day-t +1.1
+    2000-11    n   8935 net +0.023R gross +0.036 at 1.5x cost +0.017 day-t +2.2
+USDCAD 2000 2026 smallest trade risks $0.39
+  2012-26      n  11286 net -0.045R gross -0.016 at 1.5x cost -0.059 day-t -0.8
+    2012-18    n   5152 net -0.048R gross -0.020 at 1.5x cost -0.062 day-t -0.6
+    2019-26    n   6134 net -0.041R gross -0.012 at 1.5x cost -0.056 day-t -0.5
+    2000-11    n   8930 net -0.056R gross -0.035 at 1.5x cost -0.066 day-t -1.4
