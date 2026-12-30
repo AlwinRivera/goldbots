@@ -645,3 +645,9 @@ at 0.5/0.75/1.0/1.5/2.0% per trade. Rolling starts on real day order. DECISION: 
 Round 34 RESULT: DECISION B3 (gold+USDJPY+EURJPY) at 0.75% per trade: 1-Step pass 70%, median 5.6 months, avg +0.9%/month, 42% losing months. B2 same odds but 8.9 months.
  GBPJPY/AUDJPY lower the pass rate (weak edge, correlated with EURJPY). Risk >=1.5% drops pass to 35-46%. 5%/month minimum is not reachable: >=5% in only 10% of months.
  In-sample caveat (markets chosen on overlapping data); USDJPY on H4 only; unresolved runs excluded. Supersedes the 2.0/2.8% 1-Step plan.
+
+## Round 35 — FTMO "10 minutes each morning" mode (Dec 30 2026, written BEFORE running)
+Basket gold+USDJPY+EURJPY (Round 34 data/costs). C: both stops placed 02:00 server (08:00 PHT), live to 23:00 on the server, NO OCO (second side can also fill),
+stop other side, 2R; whatever is still open is closed when the laptop comes on next morning 02:00 (Fri trades: Mon 02:00). Swap charge per held night: gold $0.50, JPY pairs 1.0 pip (estimate).
+Also: A with 40% of days missed at random (this week's reality). 1-Step pass at 0.5/0.75/1.0%; daily P/L booked on entry day.
+USE C if pass rate >= A's minus 3 points and avg R > 0 with t >= 2.
