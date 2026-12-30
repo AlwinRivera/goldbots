@@ -772,3 +772,8 @@ Dec 31 08:00-24:00 PHT, 10 pairs since 2000: biggest run without a 20-pip pullba
 ## Round 51 — Dec 31 seasonality (Dec 31 2026, POST-HOC, descriptive)
 GBPUSD Dec 31 08:00-18:00 PHT rose in 16 of 18 years (avg +22 bp), the most lopsided of 362 calendar dates; about 0.5 dates this lopsided are expected by luck alone per pair, and 6 pairs were looked at. EURUSD 9/18, so it is not a general dollar move. Last year (2025) it FELL 22 bp.
  Pyramid (5p, 8h, to 17:45 PHT) on those days: both ways median $1.85, 0/18 >= $10; buy-only $2.91, 2/18 >= $10. Weak evidence. Buy-only would remove sell-side shocks (Brexit was a sell).
+
+## Round 52 — "only gamble $5 when the market is already wild" (Dec 31 2026, written BEFORE running)
+Pyramid 5p / 8h / bet 50%, 08:00-24:00 PHT, 10 pairs. Filter known before the day starts: average daily range of the previous 5 trading days, as % of price, in fixed buckets <0.6, 0.6-0.9, 0.9-1.2, 1.2-1.6, 1.6-2.0, >2.0.
+Report per bucket: days, average and trimmed average (best 3 days removed), P(>=$10/$95/$1000/$100k), under $1. Split 2000-2011 / 2012-2026. Also at 2x spread, because spreads widen in wild markets.
+USABLE if the top bucket(s) average > $5.35 after trimming at 2x spread in BOTH halves. Report today's reading per pair.
