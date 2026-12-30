@@ -761,3 +761,7 @@ Round 49 OUTPUT (strict version: one add per bar, on the close; 66,126 pair-days
  Chosen "different coin" if the user confirms: GBPJPY, trail 20 pips, 50% of equity at the stop, 1h-range entry: median $1.52, under $1 41%, >=$10 7.0%, >=$95 1 in ~1,200, >=$1000 1 in ~33,000, $100k once (1 in 66,126). Uses close to full margin (up to 800x): needs the user's explicit yes.
  Dec 31 days only (all cells): best $467. NOT built yet.
  User confirmed Dec 31 04:02 PHT. EA mt4/xm/BrexitPyramid.mq4 1.00 (magic 660061), log-only by default; waits for a flat account; closes everything at 2026.12.31 18:00 server.
+
+## Round 50 — New Year moves (Dec 31 2026, descriptive)
+Dec 31 08:00-24:00 PHT, 10 pairs since 2000: biggest run without a 20-pip pullback = GBPUSD -260 (2008). Largest around New Year: AUDJPY -624, GBPJPY -612 pips on 2-3 Jan 2019 (outside the window).
+ CORRECTION: the Round 49 odds given to the user (41% under $1, 7% >=$10) were pooled over 10 pairs. GBPJPY itself is worse: 70% under $1, 4.4% >=$10 (2012+: 55% / 6.7%), because of its 3-pip spread. GBPUSD 2012+: 32% under $1, 10.3% >=$10, >=$95 1 in 433. Only GBPJPY ever reached $100k (Brexit).

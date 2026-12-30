@@ -1,0 +1,43 @@
+
+ DEC 31, 8 AM-midnight PHT
+  GBPUSD -260 pips  2008-12-31 16:20:00 -> 2008-12-31 16:55:00 server
+  GBPJPY -231 pips  2008-12-31 16:20:00 -> 2008-12-31 16:55:00 server
+  GBPUSD -209 pips  2004-12-31 13:45:00 -> 2004-12-31 17:40:00 server
+  EURUSD -209 pips  2008-12-31 12:30:00 -> 2008-12-31 14:25:00 server
+  GBPJPY +202 pips  2009-12-31 05:00:00 -> 2009-12-31 14:35:00 server
+  USDCAD +200 pips  2008-12-31 16:20:00 -> 2008-12-31 17:00:00 server
+  GBPJPY +198 pips  2012-12-31 08:25:00 -> 2012-12-31 17:55:00 server
+  CHFJPY -178 pips  2015-12-31 03:05:00 -> 2015-12-31 17:55:00 server
+  best per pair: {'EURUSD': 209, 'GBPUSD': 260, 'USDCAD': 200, 'AUDUSD': 100, 'EURJPY': 150, 'GBPJPY': 231, 'AUDJPY': 99, 'CADJPY': 123, 'CHFJPY': 178, 'NZDJPY': 88} median of yearly best GBPJPY 113
+
+ DEC 27 - JAN 5, any hour
+  AUDJPY -624 pips  2019-01-02 18:15:00 -> 2019-01-03 00:35:00 server
+  GBPJPY -612 pips  2019-01-02 20:25:00 -> 2019-01-03 00:35:00 server
+  EURJPY -544 pips  2019-01-02 17:10:00 -> 2019-01-03 00:35:00 server
+  CHFJPY -433 pips  2019-01-02 17:05:00 -> 2019-01-03 00:35:00 server
+  CADJPY -379 pips  2019-01-02 20:00:00 -> 2019-01-03 00:35:00 server
+  NZDJPY -339 pips  2019-01-02 17:05:00 -> 2019-01-03 00:35:00 server
+  GBPJPY -332 pips  2008-01-03 09:05:00 -> 2008-01-03 12:00:00 server
+  GBPJPY -310 pips  2008-01-02 15:40:00 -> 2008-01-02 17:20:00 server
+
+pyramid (20p, 50%) on past Dec 31s
+  EURUSD: 18 years, median $2.98, >=$10 0, best $8.42 (2024) | all days >=$10 8.4%, >=$95 4/6987
+  GBPUSD: 18 years, median $2.60, >=$10 1, best $11.33 (2018) | all days >=$10 7.7%, >=$95 11/7015
+  USDCAD: 18 years, median $3.85, >=$10 3, best $29.29 (2019) | all days >=$10 7.1%, >=$95 6/7016
+  AUDUSD: 18 years, median $2.36, >=$10 2, best $10.30 (2010) | all days >=$10 8.2%, >=$95 7/7010
+  EURJPY: 18 years, median $1.15, >=$10 1, best $33.44 (2015) | all days >=$10 6.3%, >=$95 2/6883
+  GBPJPY: 18 years, median $0.28, >=$10 1, best $19.60 (2012) | all days >=$10 4.4%, >=$95 8/7010
+  AUDJPY: 18 years, median $2.03, >=$10 0, best $9.18 (2015) | all days >=$10 6.7%, >=$95 7/6950
+  CADJPY: 14 years, median $2.34, >=$10 1, best $11.12 (2019) | all days >=$10 8.0%, >=$95 3/5142
+  CHFJPY: 18 years, median $2.61, >=$10 1, best $42.07 (2015) | all days >=$10 6.0%, >=$95 2/6953
+  NZDJPY: 14 years, median $2.18, >=$10 0, best $7.99 (2021) | all days >=$10 7.5%, >=$95 6/5160
+
+gold Dec 31, 2023-26 data:
+   2024 biggest run $14.5 = 0.56% day range 0.96%
+   2025 biggest run $-57.0 = -1.31% day range 2.28%
+
+crypto Dec 31 daily range
+   XRPUSD 2025 3.9%, 2024 6.7%, 2023 3.3%, 2022 1.5%, 2021 5.6%, 2020 10.0%, 2019 2.5%, 2018 6.2%, 2017 24.9%
+   ETHUSD 2025 2.2%, 2024 4.1%, 2023 2.7%, 2022 1.4%, 2021 5.3%, 2020 4.2%, 2019 4.3%, 2018 7.5%, 2017 7.3%
+   SOLUSD 2025 3.3%, 2024 5.8%, 2023 5.8%, 2022 5.4%, 2021 5.8%, 2020 7.8%
+   BTCUSD 2025 2.3%, 2024 4.6%, 2023 2.1%, 2022 1.0%, 2021 6.2%, 2020 4.6%, 2019 2.6%, 2018 5.5%, 2017 12.8%
