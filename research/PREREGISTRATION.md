@@ -797,3 +797,5 @@ GBPUSD, full-margin flip sizes 100/80 (12.7/10.2 pips) and 30/25 (3.8/3.2 pips),
 Need win rate above 44.4% (100/80) or 45.5% (30/25) to stop losing on average. Split 2012-18 / 2019-26. 20 rule-size cells: demand t >= 3 above break-even in both halves.
 Round 55 RESULT: 0/20 reach break-even. Best: fade a 2.5 SD stretch (41.0% / 31.9%, few signals) and fade last 5 min (40.9% / 30.9%) vs random 39.4% / 29.1%; ICT sweep reversal 40.2% / 30.2%. Needed 44.4% / 45.5%. Average cost per flip still -6% to -8%.
  CoinFlip 1.10 uses "fade last 5-minute candle" instead of random: same action, slightly slower burn.
+
+## Direction change (Dec 31 2026 05:19 PHT): user wants long-term passive income from his own account (no FTMO for now), with a % of income deposited. CoinFlip set to log-only. New rule: no full-margin bots on an account that receives deposits.
