@@ -768,3 +768,7 @@ Dec 31 08:00-24:00 PHT, 10 pairs since 2000: biggest run without a 20-pip pullba
  User agreed (04:16 PHT) to move the pyramid from GBPJPY to GBPUSD: BrexitPyramid 1.10.
  04:22 PHT: user chose the most $100k-capable GBPUSD cell: trail 5 pips, 8h range, bet 50% (58% under $1, 5.4% >= $10, >= $95 1 in 280, $100k once in 7,015 days = Brexit). Live by the user's own switch.
  04:28 PHT: end time moved to 11:45 server (5:45 PM PHT) because the user may leave with the laptop off at 6 PM. Replay to 11:45: median $1.57, 37% under $1, 5.6% >= $10, >= $95 13/7015.
+
+## Round 51 — Dec 31 seasonality (Dec 31 2026, POST-HOC, descriptive)
+GBPUSD Dec 31 08:00-18:00 PHT rose in 16 of 18 years (avg +22 bp), the most lopsided of 362 calendar dates; about 0.5 dates this lopsided are expected by luck alone per pair, and 6 pairs were looked at. EURUSD 9/18, so it is not a general dollar move. Last year (2025) it FELL 22 bp.
+ Pyramid (5p, 8h, to 17:45 PHT) on those days: both ways median $1.85, 0/18 >= $10; buy-only $2.91, 2/18 >= $10. Weak evidence. Buy-only would remove sell-side shocks (Brexit was a sell).
