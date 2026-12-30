@@ -687,3 +687,8 @@ Costs per trade: spread ETH 1.5, BTC 10, XRP 0.6%, SOL 0.3% of price (last two g
 ADD a coin if net > 0 with t >= 2 (daily-clustered) and both halves > 0 after costs. 3 candidates.
 Round 40 RESULT: 0/3 (and BTC) ADDED. After spread and swap, all history / 2nd half: ETH -0.013/-0.089R, XRP -0.159/-0.233R, SOL -0.073/-0.108R, BTC -0.060/-0.120R. Trade-level means; day-t values are flattered by day averaging, ignore them.
  Caveat: daily bars count ambiguous days as stops (pessimistic). No instrument added. Still untested: remaining forex micros (no history downloaded).
+
+## Round 41 — last four forex candidates (Dec 31 2026, written BEFORE running or seeing the data)
+NZDJPY, EURUSD, GBPUSD, USDCAD, MetaQuotes M5 via XM History Center. Exact Round 38 rule and pass bar (2012-26 net > 0 with day-t >= 2, both halves > 0, 2000-11 > 0).
+Costs: NZDJPY 2.4 pips, EURUSD 1.1, GBPUSD 1.6, USDCAD 1.8 (guesses, on the high side of tonight's plain-symbol quotes ~2.0-2.5 pips being the standard account; ULm is tighter). Also report at 1.5x cost.
+A pass is NOT deployed until the balance can carry a fourth slot (~$15).
