@@ -651,3 +651,5 @@ Basket gold+USDJPY+EURJPY (Round 34 data/costs). C: both stops placed 02:00 serv
 stop other side, 2R; whatever is still open is closed when the laptop comes on next morning 02:00 (Fri trades: Mon 02:00). Swap charge per held night: gold $0.50, JPY pairs 1.0 pip (estimate).
 Also: A with 40% of days missed at random (this week's reality). 1-Step pass at 0.5/0.75/1.0%; daily P/L booked on entry day.
 USE C if pass rate >= A's minus 3 points and avg R > 0 with t >= 2.
+Round 35 RESULT: C (morning-only) REJECTED: avg -0.014R/day, pass 26% vs 70% at 0.75% (gold -0.005R; USDJPY figure inflated by swap on tiny holiday ranges, but verdict does not depend on it).
+ Uptime matters: A missing 40% of days takes 8.9 months instead of 5.4 (pass odds similar). Keep mode A, laptop on 08:00-05:00 PHT weekdays, or a VPS.

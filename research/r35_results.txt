@@ -1,0 +1,12 @@
+GOLD C: per day -0.005R t -0.3 (2019+ +0.017), both sides filled 11%, held overnight 84% | A +0.036R
+USDJPY C: per day -0.059R t -1.1 (2019+ -0.081), both sides filled 9%, held overnight 84% | A +0.041R
+EURJPY C: per day +0.014R t +1.0 (2019+ +0.002), both sides filled 10%, held overnight 88% | A +0.030R
+A laptop on all day avg/day +0.063R t 4.0
+   0.5%: month +0.61% losing 42% worst -3.5% pass 81% median 11.0 mo, days<=-3% 0.00%
+   0.75%: month +0.92% losing 42% worst -5.3% pass 70% median 5.4 mo, days<=-3% 0.00%
+   1.0%: month +1.23% losing 42% worst -7.0% pass 63% median 3.2 mo, days<=-3% 0.14%
+C morning only avg/day -0.014R t -0.6
+   0.5%: month -0.14% losing 53% worst -31.6% pass 39% median 10.8 mo, days<=-3% 0.06%
+   0.75%: month -0.21% losing 53% worst -47.4% pass 26% median 4.3 mo, days<=-3% 0.34%
+   1.0%: month -0.27% losing 53% worst -63.3% pass 24% median 2.1 mo, days<=-3% 0.94%
+A missing 40% of days, 0.75%: pass 77%, median 8.9 months
