@@ -716,3 +716,10 @@ Exact mechanisation. Window 14:00-17:29 server (20:00-23:30 PHT). Levels: (L) Lo
  6 cells. PASS (EURUSD): 2012-26 net > 0 with t >= 2.5, both halves > 0, and 2000-11 > 0. Also shown at zero spread, to see whether the entry has any edge at all.
 Round 43 RESULT: FAIL 0/6 EURUSD, 0/6 gold. EURUSD 2012-26 with spread -0.07 to -0.17R per trade (t -1.9 to -4.7); even at ZERO spread -0.06 to +0.05R (t <= 1.3). Gold 2023-26 -0.14 to -0.20R, negative at zero spread too.
  So the entry has no reliable edge; limit orders do not avoid the spread (buy limits fill on the ask, shorts exit on the ask).
+
+## Round 44 — H1/H4 trend pullback (Dec 31 2026, written BEFORE running)
+EURUSD, EURJPY, GBPJPY, AUDJPY, M5 data resampled to H1/H4 (server time). Trend up = EMA50 > EMA200 and close > EMA200 (mirror for down).
+ Trigger P: bar touches EMA20 and closes back on the trend side of it, closing in the trend direction. Trigger Q: RSI14 was below 40 on the previous bar and closes back above 40 (mirror 60).
+ Enter next bar open, stop 1.5 x ATR14, target 2R or 3R, cap 10 days, one position per pair, no entries 23:00-00:59 server. Exits walked on M5 bars, stop first.
+ Costs: EURUSD 1.1, EURJPY 2.5, GBPJPY 2.7, AUDJPY 2.4 pips (yen = seen live tonight). Swap 0 per MT4 spec.
+ 8 cells (TF x trigger x target), pooled over the 4 pairs. PASS: 2012-26 net > 0 with weekly-clustered t >= 3, both halves > 0, 2000-11 > 0, at least 3 of 4 pairs > 0. A pass goes to DEMO first.
