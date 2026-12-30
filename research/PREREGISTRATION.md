@@ -657,3 +657,9 @@ Round 35 RESULT: C (morning-only) REJECTED: avg -0.014R/day, pass 26% vs 70% at 
 ## Round 36 — odds of the $5.35 multi-pair daily breakout at real lot sizes (not an edge test)
 EURJPY+GBPJPY: $95 in 6 months 8.6% (2.8% without edge); median after 1 month $2.87, 6 months ~$1; first month >=+5% only 32%. A third pair (AUDJPY) barely changes $95 odds (9.3/3.2%) and drains faster.
 Smallest trade risks ~$0.62-0.69 = 12-13% of $5.35. Set up at the user's request with two pairs; LiveTrading=false by default, user switches it.
+
+## Round 37 — "whenever the laptop is on": rolling 24-hour range breakout (Dec 31 2026, written BEFORE running)
+XM M5 EURJPY GBPJPY AUDJPY, Round 16 spreads. At switch-on time S (server 04,08,10,14,18,20 = 10,14,16,20,00,02 PHT), range = high/low of the previous 288 M5 bars (24 trading hours).
+Buy stop at high, sell stop at low, live 24 trading hours, no OCO, stop other side, 2R, exit only at stop/target (cap 10 days). One switch-on per weekday, all S reported.
+Samples: 2012-2026 and, as validation, 2000-2011. Also the subset that matters: days when yesterday's range is ALREADY broken at S (the current bot skips these).
+PASS (add to the bot): pooled over S 10,14,18 the already-broken subset has net > 0 with t >= 2 in 2012-26, both halves positive, and net > 0 in 2000-11. t uses daily means (S overlap).
