@@ -10,7 +10,8 @@
 //| Attach to ONE EURJPYm# chart. It opens the M5 charts it needs.   |
 //+------------------------------------------------------------------+
 #property strict
-#property version "3.01"
+#property version "3.10"
+#define MAXPARTS 60   // XM allows 100 lots per order on these pairs: bigger bets are split into parts
 #define NP 6
 
 input bool     LiveTrading     = false;  // SAFETY: false = only log. YOU switch this to true.
@@ -192,17 +193,17 @@ double OpenRisk()   // what all open trades on the account would lose from here 
 // state of one pair: is an order still waiting, and when was the last fill? Deletes the leftover side once one side filled.
 void PairState(string s, bool &waiting, datetime &lastFill)
 {
-   waiting = false; lastFill = 0;
+   waiting = false; lastFill = 0; bool longFill = false;
    for(int pass = 0; pass < 2; pass++)
    {
       int total = pass ? OrdersTotal() : OrdersHistoryTotal();
       for(int i = total - 1; i >= 0; i--)
-         if(OrderSelect(i, SELECT_BY_POS, pass ? MODE_TRADES : MODE_HISTORY) && OrderSymbol() == s && OrderMagicNumber() == MagicBase && OrderType() <= OP_SELL && OrderOpenTime() > lastFill) lastFill = OrderOpenTime();
+         if(OrderSelect(i, SELECT_BY_POS, pass ? MODE_TRADES : MODE_HISTORY) && OrderSymbol() == s && OrderMagicNumber() == MagicBase && OrderType() <= OP_SELL && OrderOpenTime() > lastFill) { lastFill = OrderOpenTime(); longFill = OrderType() == OP_BUY; }
    }
    for(int k = OrdersTotal() - 1; k >= 0; k--)
    {
       if(!OrderSelect(k, SELECT_BY_POS, MODE_TRADES) || OrderSymbol() != s || OrderMagicNumber() != MagicBase || OrderType() <= OP_SELL) continue;
-      if(lastFill >= OrderOpenTime() && LiveTrading && IsTradeAllowed())
+      if(lastFill >= OrderOpenTime() && longFill != (OrderType() == OP_BUYSTOP) && LiveTrading && IsTradeAllowed())
       {
          int t = OrderTicket();
          if(OrderDelete(t)) { PrintFormat("%s: other side filled, removed #%d", s, t); continue; }
@@ -220,10 +221,10 @@ double WaitingRisk()
    double r = 0;
    for(int p = 0; p < NP; p++)
    {
-      double m = 0;
+      double up = 0, dn = 0;
       for(int i = OrdersTotal() - 1; i >= 0; i--)
-         if(OrderSelect(i, SELECT_BY_POS, MODE_TRADES) && Mine() && OrderType() > OP_SELL && OrderSymbol() == PAIRS[p]) m = MathMax(m, OrderRisk());
-      r += m;
+         if(OrderSelect(i, SELECT_BY_POS, MODE_TRADES) && Mine() && OrderType() > OP_SELL && OrderSymbol() == PAIRS[p]) { if(OrderType() == OP_BUYSTOP) up += OrderRisk(); else dn += OrderRisk(); }
+      r += MathMax(up, dn);
    }
    return(r);
 }
@@ -294,7 +295,9 @@ double Lots(int p, double dist, bool countWaiting)
    double eq = AccountEquity(), per1 = dist * PerPrice(s), minL = MarketInfo(s, MODE_MINLOT), step = MarketInfo(s, MODE_LOTSTEP);
    if(eq <= 0 || per1 <= 0 || minL <= 0 || step <= 0) return(0);
    double lots = MathFloor(eq * RiskPct / 100.0 / per1 / step + 1e-6) * step;
-   lots = NormalizeDouble(MathMin(MathMax(lots, minL), MarketInfo(s, MODE_MAXLOT)), 2);
+   double mr = MarketInfo(s, MODE_MARGINREQUIRED);
+   if(mr > 0) lots = MathMin(lots, MathFloor(0.8 * AccountFreeMargin() / mr / step) * step);
+   lots = NormalizeDouble(MathMin(MathMax(lots, minL), MarketInfo(s, MODE_MAXLOT) * MAXPARTS), 2);
    double risk = lots * per1;
    if(risk > eq * MaxTradeRiskPct / 100.0) { Why(p, "smallest trade is too big for the balance, waiting for a smaller range"); return(0); }
    if(OpenRisk() + (countWaiting ? WaitingRisk() : 0) + risk > eq * MaxTotalRiskPct / 100.0) { Why(p, "too much already at risk, waiting"); return(0); }
@@ -327,8 +330,14 @@ void GetIn()   // nothing is open: enter the first affordable pair in the direct
       double e = up ? ask : bid, sl = NormalizeDouble(up ? e - d : e + d, dg), tp = NormalizeDouble(up ? e + RewardR * d : e - RewardR * d, dg);
       PrintFormat("%s always in: %s %.2f lots @ %s SL %s TP %s, risk $%.2f%s", s, up ? "BUY" : "SELL", lots, DoubleToString(e, dg), DoubleToString(sl, dg), DoubleToString(tp, dg), lots * d * PerPrice(s), LiveTrading ? "" : " (LiveTrading is off)");
       if(!LiveTrading) { gLastIn = TimeLocal() + 3540; return; }
-      ResetLastError();
-      if(OrderSend(s, up ? OP_BUY : OP_SELL, lots, e, 30, sl, tp, "Fireworks in", MagicBase + 1, 0, up ? clrDodgerBlue : clrCrimson) < 0) PrintFormat("%s always-in entry failed: error %d", s, GetLastError());
+      double left = lots, mx = MarketInfo(s, MODE_MAXLOT), mn = MarketInfo(s, MODE_MINLOT);
+      while(left >= mn - 1e-9)
+      {
+         double part = NormalizeDouble(MathMin(left, mx), 2);
+         RefreshRates(); ResetLastError();
+         if(OrderSend(s, up ? OP_BUY : OP_SELL, part, MarketInfo(s, up ? MODE_ASK : MODE_BID), 30, sl, tp, "Fireworks in", MagicBase + 1, 0, up ? clrDodgerBlue : clrCrimson) < 0) { PrintFormat("%s always-in entry failed: error %d", s, GetLastError()); break; }
+         left -= part;
+      }
       return;
    }
 }
@@ -361,6 +370,8 @@ void Place(string s, int cmd, double lots, double price, double sl, double tp, i
 {
    string side = cmd == OP_BUYSTOP ? "BuyStop" : "SellStop";
    if(!LiveTrading) { PrintFormat("WOULD place %s %s %.2f lots @ %.5f SL %.5f TP %.5f (LiveTrading is off)", s, side, lots, price, sl, tp); return; }
+   double mx = MarketInfo(s, MODE_MAXLOT);
+   if(lots > mx) { double left = lots - mx; lots = mx; if(left >= MarketInfo(s, MODE_MINLOT)) Place(s, cmd, NormalizeDouble(left, 2), price, sl, tp, magic, expiry); }
    ResetLastError();
    int t = OrderSend(s, cmd, lots, price, 30, sl, tp, "Fireworks", magic, expiry, cmd == OP_BUYSTOP ? clrDodgerBlue : clrCrimson);
    if(t < 0) PrintFormat("%s %s failed: error %d", s, side, GetLastError());
