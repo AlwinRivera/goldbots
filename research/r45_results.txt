@@ -1,0 +1,11 @@
+S-ASIA 11891 net +0.000R t +0.0 halves +0.019/-0.016 win 36% median hold 19.2h; 0.10 lot risks $ [0.18 0.34 0.69]
+S-LON 9913 net +0.010R t +0.7 halves -0.009/+0.025 win 37% median hold 23.8h; 0.10 lot risks $ [0.18 0.35 0.71]
+trades/day 5.619587628865979
+history risk 5%: after 1 week median $4.43 (10-90%: 1.56-10.83) | 6 mo reach $20 21.7% $95 4.9% under $1.20 91% median end $1.10
+history risk 10%: after 1 week median $3.08 (10-90%: 1.12-12.28) | 6 mo reach $20 19.7% $95 4.6% under $1.20 95% median end $1.08
+history risk 15%: after 1 week median $1.52 (10-90%: 0.20-14.98) | 6 mo reach $20 19.9% $95 5.0% under $1.20 95% median end $0.91
+history risk 20%: after 1 week median $0.72 (10-90%: 0.00-18.00) | 6 mo reach $20 20.2% $95 5.5% under $1.20 94% median end $0.00
+costs only risk 5%: after 1 week median $3.92 (10-90%: 1.37-9.85) | 6 mo reach $20 13.6% $95 1.4% under $1.20 97% median end $1.08
+costs only risk 10%: after 1 week median $2.75 (10-90%: 1.07-11.54) | 6 mo reach $20 14.8% $95 2.8% under $1.20 97% median end $1.07
+costs only risk 15%: after 1 week median $1.28 (10-90%: 0.02-12.35) | 6 mo reach $20 14.8% $95 3.2% under $1.20 97% median end $0.88
+costs only risk 20%: after 1 week median $0.49 (10-90%: 0.00-13.29) | 6 mo reach $20 17.4% $95 4.2% under $1.20 96% median end $0.00

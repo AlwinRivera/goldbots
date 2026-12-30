@@ -729,3 +729,5 @@ Round 44 RESULT: FAIL 0/8. H1 cells -0.058 to -0.098R (t -2.7 to -5.4), gross ~0
 ## Round 45 — "fireworks" scalper choice (Dec 31 2026). NOT an edge test: the user knowingly wants to burn or multiply the $5.35.
 Vehicle = the least bad intraday rule found: Round 26 session breakouts (S-ASIA + S-LON, yen crosses, 2R, OCO off), re-costed at the spreads seen live tonight (2.5/2.7/2.4 pips).
 Report odds of $20 and $95 and of falling under $1.20, at 5/10/15/20% per trade, real lot sizes, versus no edge. Pick the smallest risk within 2 points of the best $95 odds, capped at 15%.
+Round 45 OUTPUT: at tonight's spreads S-ASIA +0.000R, S-LON +0.010R (t 0.7): a coin flip, no edge claimed. ~5.6 trades/day, median hold ~20h. Odds from $5.35 in 6 months: $20 14-22%, $95 1-5%, under $1.20 91-97%.
+ By the written rule: 5% per trade (min lot ~ $0.35 = 6.5%), hard cap 15%. EA mt4/xm/SessionFireworks.mq4, magic 660051/52, LiveTrading=false; the user switches it.
