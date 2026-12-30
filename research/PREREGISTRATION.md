@@ -671,3 +671,6 @@ User asked for more pairs. Candidates with M5 history in XM: CADJPY, CHFJPY, AUD
 Costs: AUDUSD 1.2 pips, CADJPY 2.8 pips, CHFJPY 3.0 pips (guesses, deliberately high; check live spreads before use). Pooled S 10,14,18, ALL days.
 ADD a pair if 2012-26 net > 0 with day-t >= 2, both halves (2012-18, 2019-26) > 0, and 2000-11 net > 0. Three candidates: one lone t~2 is weak.
 Then odds from $5.35 (max 3 pairs at once, real lot sizes) current 3 pairs vs enlarged set. Max 3 busy pairs stays either way.
+Round 38 RESULT: 0/3 ADDED. CADJPY +0.010R (2019-26 -0.004, 2000-11 -0.001), CHFJPY -0.014R, AUDUSD -0.055R. Every enlarged set LOWERS the odds of $20 and $95 versus the current three pairs.
+ Use the odds only as a comparison: absolute levels are inflated (overlapping trades settled same day, losses clipped at zero). Round 36 (~9% history / ~3% no edge) stays the quoted figure.
+ Side note: EURJPY and AUDJPY are ~0 or negative on 2000-11 for the all-days sample; GBPJPY is the only pair positive in every period.
