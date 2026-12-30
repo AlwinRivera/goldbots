@@ -1,0 +1,27 @@
+10:00 PHT 2012-26 all              n  11054 net +0.051R day-t +5.4
+      already broken               n   4551 net +0.028R day-t +3.7
+      still inside yesterday       n   6503 net +0.067R day-t +5.8
+14:00 PHT 2012-26 all              n  11108 net +0.049R day-t +4.7
+      already broken               n   5972 net +0.022R day-t +3.4
+      still inside yesterday       n   5136 net +0.080R day-t +5.8
+16:00 PHT 2012-26 all              n  11155 net +0.041R day-t +3.9
+      already broken               n   6747 net +0.025R day-t +3.8
+      still inside yesterday       n   4408 net +0.065R day-t +4.9
+20:00 PHT 2012-26 all              n  11177 net +0.041R day-t +4.0
+      already broken               n   7984 net +0.032R day-t +3.9
+      still inside yesterday       n   3193 net +0.066R day-t +5.0
+00:00 PHT 2012-26 all              n  11190 net +0.047R day-t +4.4
+      already broken               n   9015 net +0.053R day-t +4.6
+      still inside yesterday       n   2175 net +0.024R day-t +2.8
+02:00 PHT 2012-26 all              n  11130 net +0.040R day-t +4.0
+      already broken               n   9156 net +0.042R day-t +4.0
+      still inside yesterday       n   1974 net +0.033R day-t +3.1
+POOLED broken 2012-26              n  23746 net +0.038R day-t +3.9
+  2012-18                          n  10956 net +0.066R day-t +4.0
+  2019-26                          n  12790 net +0.013R day-t +1.6
+  2000-11 validation               n  18658 net +0.007R day-t +1.2
+POOLED all 2012-26                 n  33522 net +0.043R day-t +3.6
+  2000-11 validation               n  26062 net +0.010R day-t +1.3
+  broken 2012-26 EURJPY            n   7934 net +0.032R day-t +2.5
+  broken 2012-26 GBPJPY            n   7639 net +0.052R day-t +4.1
+  broken 2012-26 AUDJPY            n   8173 net +0.029R day-t +3.1
