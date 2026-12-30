@@ -6,10 +6,10 @@
 //| the 8-hour low, stop at the other side, 2R target. No daily      |
 //| trade limit; only the money at risk is capped.                   |
 //| New orders 02:00-22:00 server (8 AM-4 AM PHT), Mon-Fri.          |
-//| Attach to ONE EURJPYm# chart (any timeframe).                    |
+//| Attach to ONE EURJPYm# chart; keep M5 charts of the others open.|
 //+------------------------------------------------------------------+
 #property strict
-#property version "2.01"
+#property version "2.02"
 
 input bool     LiveTrading     = false;  // SAFETY: false = only log. YOU switch this to true.
 input double   RiskPct         = 5.0;    // Risk per trade, % of equity (compounds). The smallest lot may force a bit more
@@ -206,7 +206,7 @@ void Setup(int p)
    if(AccountEquity() >= GoalBalance) { Why(p, "goal reached, no new trades"); return; }
    datetime b0 = iTime(s, PERIOD_M5, 0), bN = iTime(s, PERIOD_M5, RangeBars);
    bool afterWeekend = TimeDayOfWeek(TimeCurrent()) == 1 && TimeHour(TimeCurrent()) < 12;
-   int span = afterWeekend ? 4 * 86400 : RangeBars * 300 + 3 * 3600;   // missing bars make the window too long -> history has a hole
+   int span = afterWeekend ? 4 * 86400 : RangeBars * 300 + 2700;   // missing bars make the window too long -> history has a hole
    if(b0 < TimeCurrent() - 900 || iTime(s, PERIOD_M5, 1) < b0 - 1200 || bN <= 0 || bN < TimeCurrent() - span) { readyAt[p] = 0; Why(p, "loading 5-minute history"); return; }
    if(readyAt[p] == 0) { readyAt[p] = TimeLocal() + 60; return; }       // give a fresh download a minute to finish
    if(TimeLocal() < readyAt[p]) return;
