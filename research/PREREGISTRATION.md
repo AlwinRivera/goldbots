@@ -707,3 +707,10 @@ Round 42 RESULT: FAIL 0/10 at XM cost. Every pair's chosen cell loses in 2019-26
  The effect itself looks real but small: gross about +0.1..+1.9 pips/trade on average, win rate 49-64%. At an assumed 0.8-pip all-in cost: CHFJPY +1.28p t2.7 (holdout, below the 2.8 bar and 0.8p is probably too cheap for CHFJPY), GBPJPY +1.09p t1.5.
  LEAD (needs real cost data, not more tuning): measure FTMO's true evening spread + commission on CHFJPY/GBPJPY, 19:00-22:29 server (01:00-04:30 PHT), then re-judge the SAME cells.
  XM live spreads seen Dec 31 01:19-02:22 PHT (server 19:19-20:23, inside window A): EURJPYm# 2.2-2.8, GBPJPYm# 2.4-2.9, AUDJPYm# 2.4-2.5 pips, i.e. at or ABOVE the Round 42 guesses. Break-even all-in cost is ~2.1 (CHFJPY) and ~1.9 (GBPJPY).
+
+## Round 43 — pasted "M15 liquidity sweep + M5 FVG limit entry" (Dec 31 2026, written BEFORE running)
+Exact mechanisation. Window 14:00-17:29 server (20:00-23:30 PHT). Levels: (L) London high/low 10:00-13:59, or (F) latest confirmed M15 swing high/low (3 bars each side, within 48 bars).
+ Sweep: an M5 bar trades beyond the level and a close is back inside within 3 bars. Then within 12 M5 bars a 3-candle FVG in the reversal direction; limit at its 50% midpoint, cancelled after 4 bars.
+ Stop = sweep extreme + 1.5 x spread. Target 2.5R, 3R, or the opposing level (skip if < 1R). Max 2 trades a night. Leftovers closed 23:00 server. News skip not modelled.
+ Bid/ask modelled: buy limits fill on ask, shorts exit on ask, stop first if both in a bar. EURUSD spread 1.0 pip (their figure). Gold spread $0.20 on 2023-26 data if usable.
+ 6 cells. PASS (EURUSD): 2012-26 net > 0 with t >= 2.5, both halves > 0, and 2000-11 > 0. Also shown at zero spread, to see whether the entry has any edge at all.
