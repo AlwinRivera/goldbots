@@ -1,0 +1,54 @@
+EURUSD London range 2.5R median stop 12.1
+   2012-2026: with spread n 1872 win 31% -0.078R t -2.3 | zero spread n 2041 win 33% +0.039R t +1.1
+   2012-2018: with spread n  897 win 32% -0.069R t -1.5 | zero spread n  974 win 35% +0.077R t +1.6
+   2019-2026: with spread n  975 win 30% -0.085R t -1.8 | zero spread n 1067 win 31% +0.004R t +0.1
+   2000-2011: with spread n 1153 win 32% -0.045R t -1.1 | zero spread n 1199 win 35% +0.061R t +1.4
+EURUSD London range 3R median stop 12.1
+   2012-2026: with spread n 1863 win 29% -0.070R t -2.0 | zero spread n 2024 win 31% +0.048R t +1.3
+   2012-2018: with spread n  891 win 30% -0.057R t -1.1 | zero spread n  966 win 33% +0.085R t +1.6
+   2019-2026: with spread n  972 win 28% -0.082R t -1.7 | zero spread n 1058 win 29% +0.014R t +0.3
+   2000-2011: with spread n 1144 win 30% -0.065R t -1.5 | zero spread n 1195 win 32% +0.026R t +0.6
+EURUSD London range opposing level median stop 11.5
+   2012-2026: with spread n 1763 win 28% -0.078R t -1.9 | zero spread n 1932 win 27% +0.033R t +0.7
+   2012-2018: with spread n  844 win 29% -0.051R t -0.9 | zero spread n  920 win 29% +0.068R t +1.0
+   2019-2026: with spread n  919 win 26% -0.102R t -1.8 | zero spread n 1012 win 26% +0.002R t +0.0
+   2000-2011: with spread n 1040 win 30% -0.052R t -1.0 | zero spread n 1088 win 31% +0.041R t +0.7
+EURUSD M15 swing 2.5R median stop 11.6
+   2012-2026: with spread n 2002 win 29% -0.127R t -4.0 | zero spread n 2171 win 31% -0.010R t -0.3
+   2012-2018: with spread n  934 win 29% -0.127R t -2.8 | zero spread n 1012 win 33% +0.001R t +0.0
+   2019-2026: with spread n 1068 win 28% -0.128R t -2.9 | zero spread n 1159 win 30% -0.020R t -0.4
+   2000-2011: with spread n 1213 win 36% +0.043R t +1.0 | zero spread n 1263 win 38% +0.112R t +2.7
+EURUSD M15 swing 3R median stop 11.6
+   2012-2026: with spread n 1996 win 27% -0.115R t -3.4 | zero spread n 2163 win 29% -0.005R t -0.2
+   2012-2018: with spread n  930 win 29% -0.102R t -2.1 | zero spread n 1007 win 31% +0.020R t +0.4
+   2019-2026: with spread n 1066 win 26% -0.128R t -2.7 | zero spread n 1156 win 28% -0.028R t -0.6
+   2000-2011: with spread n 1207 win 34% +0.019R t +0.4 | zero spread n 1255 win 35% +0.106R t +2.3
+EURUSD M15 swing opposing level median stop 10.5
+   2012-2026: with spread n 1705 win 28% -0.166R t -4.7 | zero spread n 1929 win 27% -0.063R t -1.6
+   2012-2018: with spread n  809 win 29% -0.111R t -2.1 | zero spread n  906 win 29% -0.015R t -0.3
+   2019-2026: with spread n  896 win 26% -0.215R t -4.5 | zero spread n 1023 win 26% -0.105R t -2.0
+   2000-2011: with spread n  957 win 34% -0.021R t -0.4 | zero spread n 1017 win 34% +0.046R t +0.9
+GOLD London range 2.5R median stop 5.0
+   2023-2026: with spread n  492 win 27% -0.138R t -2.1 | zero spread n  517 win 28% -0.099R t -1.5
+   2023-2024: with spread n  231 win 29% -0.082R t -0.9 | zero spread n  247 win 30% -0.025R t -0.3
+   2025-2026: with spread n  261 win 26% -0.187R t -2.1 | zero spread n  270 win 27% -0.166R t -1.9
+GOLD London range 3R median stop 5.0
+   2023-2026: with spread n  492 win 25% -0.158R t -2.3 | zero spread n  515 win 26% -0.096R t -1.4
+   2023-2024: with spread n  231 win 27% -0.076R t -0.7 | zero spread n  245 win 27% -0.046R t -0.4
+   2025-2026: with spread n  261 win 23% -0.230R t -2.5 | zero spread n  270 win 26% -0.142R t -1.5
+GOLD London range opposing level median stop 4.5
+   2023-2026: with spread n  455 win 24% -0.198R t -2.8 | zero spread n  480 win 24% -0.186R t -2.5
+   2023-2024: with spread n  210 win 24% -0.203R t -1.9 | zero spread n  223 win 22% -0.218R t -2.0
+   2025-2026: with spread n  245 win 25% -0.194R t -2.0 | zero spread n  257 win 25% -0.158R t -1.6
+GOLD M15 swing 2.5R median stop 4.8
+   2023-2026: with spread n  520 win 28% -0.146R t -2.4 | zero spread n  541 win 28% -0.145R t -2.4
+   2023-2024: with spread n  235 win 31% -0.017R t -0.2 | zero spread n  245 win 30% -0.079R t -0.8
+   2025-2026: with spread n  285 win 24% -0.253R t -3.1 | zero spread n  296 win 26% -0.201R t -2.5
+GOLD M15 swing 3R median stop 4.8
+   2023-2026: with spread n  516 win 25% -0.155R t -2.3 | zero spread n  540 win 26% -0.127R t -1.9
+   2023-2024: with spread n  232 win 30% -0.011R t -0.1 | zero spread n  245 win 28% -0.062R t -0.6
+   2025-2026: with spread n  284 win 22% -0.272R t -3.2 | zero spread n  295 win 24% -0.181R t -2.1
+GOLD M15 swing opposing level median stop 4.1
+   2023-2026: with spread n  431 win 29% -0.152R t -2.2 | zero spread n  455 win 28% -0.152R t -2.1
+   2023-2024: with spread n  184 win 30% -0.047R t -0.4 | zero spread n  198 win 27% -0.115R t -1.0
+   2025-2026: with spread n  247 win 28% -0.229R t -2.7 | zero spread n  257 win 29% -0.181R t -2.1

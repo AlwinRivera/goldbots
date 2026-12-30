@@ -714,3 +714,5 @@ Exact mechanisation. Window 14:00-17:29 server (20:00-23:30 PHT). Levels: (L) Lo
  Stop = sweep extreme + 1.5 x spread. Target 2.5R, 3R, or the opposing level (skip if < 1R). Max 2 trades a night. Leftovers closed 23:00 server. News skip not modelled.
  Bid/ask modelled: buy limits fill on ask, shorts exit on ask, stop first if both in a bar. EURUSD spread 1.0 pip (their figure). Gold spread $0.20 on 2023-26 data if usable.
  6 cells. PASS (EURUSD): 2012-26 net > 0 with t >= 2.5, both halves > 0, and 2000-11 > 0. Also shown at zero spread, to see whether the entry has any edge at all.
+Round 43 RESULT: FAIL 0/6 EURUSD, 0/6 gold. EURUSD 2012-26 with spread -0.07 to -0.17R per trade (t -1.9 to -4.7); even at ZERO spread -0.06 to +0.05R (t <= 1.3). Gold 2023-26 -0.14 to -0.20R, negative at zero spread too.
+ So the entry has no reliable edge; limit orders do not avoid the spread (buy limits fill on the ask, shorts exit on the ask).
