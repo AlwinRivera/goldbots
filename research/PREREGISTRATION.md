@@ -725,3 +725,7 @@ EURUSD, EURJPY, GBPJPY, AUDJPY, M5 data resampled to H1/H4 (server time). Trend 
  8 cells (TF x trigger x target), pooled over the 4 pairs. PASS: 2012-26 net > 0 with weekly-clustered t >= 3, both halves > 0, 2000-11 > 0, at least 3 of 4 pairs > 0. A pass goes to DEMO first.
 Round 44 RESULT: FAIL 0/8. H1 cells -0.058 to -0.098R (t -2.7 to -5.4), gross ~0. H4 EMA20 touch about break-even (-0.008/-0.006R; gross +0.03R t 1.0/0.8), H4 RSI dip -0.084/-0.097R.
  Slower TF halves cost (0.075R on H1 -> 0.036R on H4) but the pullback entry has no detectable edge. EURUSD H4 +0.02..+0.04R is one of 32 pair-cells: not a finding. The Saturday item for this test is DONE.
+
+## Round 45 — "fireworks" scalper choice (Dec 31 2026). NOT an edge test: the user knowingly wants to burn or multiply the $5.35.
+Vehicle = the least bad intraday rule found: Round 26 session breakouts (S-ASIA + S-LON, yen crosses, 2R, OCO off), re-costed at the spreads seen live tonight (2.5/2.7/2.4 pips).
+Report odds of $20 and $95 and of falling under $1.20, at 5/10/15/20% per trade, real lot sizes, versus no edge. Pick the smallest risk within 2 points of the best $95 odds, capped at 15%.
