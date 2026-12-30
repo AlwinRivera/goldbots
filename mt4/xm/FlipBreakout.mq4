@@ -107,6 +107,7 @@ void FtmoCloseOwn(int magic)
 
 datetime nr7Day     = 0;      // day for which the NR7 check was done
 bool     nr7Active  = false;  // today is a trade day (setup valid, no early breakout)
+bool     rolling    = false;  // true = today uses the last-24h range (late laptop start)
 bool     nr7Today   = false;  // yesterday was an NR7 day (bigger risk)
 double   nr7High    = 0, nr7Low = 0;
 datetime decidedDay = 0;      // day on which this EA already traded (or gave up)
@@ -421,7 +422,7 @@ datetime DayStart(datetime t) { return(t - (t % 86400)); }
 // Decide once per day (first tick at/after StartHour): was yesterday an NR7 day, and has price stayed inside?
 void CheckNR7(datetime day)
 {
-   nr7Day = day; nr7Active = false; nr7Today = false;
+   nr7Day = day; nr7Active = false; nr7Today = false; rolling = false;
    if(iTime(NULL, PERIOD_D1, 0) < day) { Print("NR7: today's D1 bar not available yet"); nr7Day = 0; return; }
    double r[8];
    for(int k = 1; k <= 7; k++)
@@ -436,6 +437,18 @@ void CheckNR7(datetime day)
    if(!nr7 && !TradeEveryDay) { PrintFormat("NR7: no setup today (yesterday range %.2f)", r[1]); return; }
    nr7Today = nr7;
    double hiToday = iHigh(NULL, PERIOD_D1, 0), loToday = iLow(NULL, PERIOD_D1, 0);
+   if((hiToday >= nr7High || loToday <= nr7Low) && LaptopLight)
+   {
+      // Laptop came on late (Round 37): use the last 24 trading hours' range instead of skipping the day
+      int ih = iHighest(NULL, PERIOD_M5, MODE_HIGH, 288, 0), il = iLowest(NULL, PERIOD_M5, MODE_LOW, 288, 0);
+      double h24 = ih >= 0 ? iHigh(NULL, PERIOD_M5, ih) : 0, l24 = il >= 0 ? iLow(NULL, PERIOD_M5, il) : 0;
+      datetime t0 = iTime(NULL, PERIOD_M5, 0), t287 = iTime(NULL, PERIOD_M5, 287);
+      if(h24 <= 0 || l24 <= 0 || t0 < TimeCurrent() - 900 || t287 <= 0 || t287 < TimeCurrent() - 5 * 86400 || h24 < hiToday - Point || l24 > loToday + Point)
+      { Why("loading 5-minute history"); nr7Day = 0; return; }
+      nr7High = h24; nr7Low = l24; nr7Today = false; rolling = true; nr7Active = true;
+      PrintFormat("Late start: yesterday's range already broken, using the last 24h range (high %.3f / low %.3f)", h24, l24);
+      return;
+   }
    if(hiToday >= nr7High || loToday <= nr7Low)
    {
       PrintFormat("Breakout: price already broke yesterday's range (%.2f) before %02d:00 -> skip day", r[1], StartHour);
@@ -672,12 +685,21 @@ double SideRiskPct(int dir)
 string gLastWhy = "";
 void Why(string w) { if(w != gLastWhy) { gLastWhy = w; Print("Waiting: ", w); } }   // logs each new reason once
 
+// true if this pair already had an order placed or a trade opened today (survives MT4 restarts)
+bool UsedToday(datetime day)
+{
+   for(int pass = 0; pass < 2; pass++)
+      for(int i = (pass ? OrdersTotal() : OrdersHistoryTotal()) - 1; i >= 0; i--)
+         if(OrderSelect(i, SELECT_BY_POS, pass ? MODE_TRADES : MODE_HISTORY) && OrderSymbol() == Symbol() && OrderMagicNumber() == MagicNumber && OrderOpenTime() >= day) return(true);
+   return(false);
+}
 void ManagePendings()
 {
    datetime now = TimeCurrent();
    datetime day = DayStart(now);
    int dow = TimeDayOfWeek(now);
    int pend = CountPendings();
+   if(LaptopLight && pend > 0) return;                              // the broker expires our orders; nothing to manage
    if(dow < 1 || dow > 5 || TimeHour(now) < StartHour || TimeHour(now) >= EndHour)
    {
       if(pend > 0) DeletePendings("outside trading hours");
@@ -694,12 +716,14 @@ void ManagePendings()
       return;
    }
    if(decidedDay == day) { Why("decided for today"); return; }
+   if(LaptopLight && UsedToday(day)) { decidedDay = day; Why("already had a setup today"); return; }
    if(nr7Day != day) CheckNR7(day);
+   if(nr7Day != day) return;                                        // data still loading: retry on the next tick
    if(!nr7Active) { decidedDay = day; return; }
    if(FtmoInNews()) { Why("news window"); return; }
    if(MarketInfo(Symbol(), MODE_SPREAD) > MaxSpreadPoints) { Why("spread too wide"); return; }
    RefreshRates();
-   if(Bid >= nr7High || Bid <= nr7Low) { Why("price outside yesterday range"); return; }          // already broken this tick: the market-order path is not used in pending mode
+   if(Bid >= nr7High || Bid <= nr7Low) { Why("price outside the range"); return; }          // already broken this tick: the market-order path is not used in pending mode
 
    // one chart at a time: take a 30-second lock, then re-check that no other pair is busy
    string lk = "FLIP_LOCK"; if(!GlobalVariableCheck(lk)) GlobalVariableSet(lk, 0);
@@ -712,7 +736,7 @@ void ManagePendings()
    double risk = MathMin(BoldRiskPct(), PendingMaxRisk);
    if(risk <= 0) { Why("risk 0 (target reached?)"); return; }
    double stopLvl = MarketInfo(Symbol(), MODE_STOPLEVEL) * Point;
-   datetime expiry = day + EndHour * 3600;
+   datetime expiry = rolling ? TimeCurrent() + 86400 : day + EndHour * 3600;
 
    // BUY STOP: fills when Ask reaches the high + spread (i.e. Bid touches the high, as in the backtest)
    double bEntry = NormalizeDouble(nr7High + spread, Digits);
@@ -730,7 +754,7 @@ void ManagePendings()
    double rB = MathMin(SideRiskPct(1), PendingMaxRisk), rS = MathMin(SideRiskPct(-1), PendingMaxRisk);
    double lotsB = CalculateLots(stopPts, rB), lotsS = CalculateLots(stopPts, rS);
    if(lotsB <= 0 && lotsS <= 0) { Why(StringFormat("lots 0 (stop %d pts, risk %.1f%%/%.1f%%)", stopPts, rB, rS)); return; }
-   string tag = nr7Today ? "NR7" : "Breakout";
+   string tag = rolling ? "24h" : nr7Today ? "NR7" : "Breakout";
    if(lotsB > 0) PlacePending(OP_BUYSTOP, lotsB, bEntry, bSL, bTP, expiry, tag + " BuyStop", clrDodgerBlue);
    if(lotsS > 0) PlacePending(OP_SELLSTOP, lotsS, sEntry, sSL, sTP, expiry, tag + " SellStop", clrCrimson);
    PrintFormat("Pending orders placed: buy stop %.3f (%.2f lots, %.0f%% risk) / sell stop %.3f (%.2f lots, %.0f%% risk)%s, trend %s", bEntry, lotsB, rB, sEntry, lotsS, rS, nr7Today ? " NR7" : "", TrendAgrees(1) ? "UP" : "DOWN");
