@@ -1,16 +1,15 @@
 //+------------------------------------------------------------------+
-//| SessionFireworks.mq4 - intraday session breakouts, 3 yen pairs   |
-//| from ONE chart. A GAMBLE the user chose knowingly (Round 45):    |
-//| no proven edge after spread; most likely the balance runs out.   |
-//|  Round 0: range 02:00-10:00 server (8 AM-4 PM PHT), orders live  |
-//|           10:00-16:30 (4-10:30 PM PHT)                           |
-//|  Round 1: range 10:00-16:30 server, orders live 16:30-23:00      |
-//|           (10:30 PM-5 AM PHT)                                    |
-//| Buy stop at the high, sell stop at the low, stop other side, 2R. |
+//| SessionFireworks.mq4 - non-stop breakouts on 3 yen pairs from    |
+//| ONE chart. A GAMBLE the user chose knowingly (Round 46): no      |
+//| proven edge after spread; most likely the balance runs out.      |
+//| Every hour, per pair: buy stop at the 8-hour high, sell stop at  |
+//| the 8-hour low, stop at the other side, 2R target. No daily      |
+//| trade limit; only the money at risk is capped.                   |
+//| New orders 02:00-22:00 server (8 AM-4 AM PHT), Mon-Fri.          |
 //| Attach to ONE EURJPYm# chart (any timeframe).                    |
 //+------------------------------------------------------------------+
 #property strict
-#property version "1.00"
+#property version "2.00"
 
 input bool     LiveTrading     = false;  // SAFETY: false = only log. YOU switch this to true.
 input double   RiskPct         = 5.0;    // Risk per trade, % of equity (compounds). The smallest lot may force a bit more
@@ -20,12 +19,13 @@ input double   GoalBalance     = 95.0;   // At/above this equity: no new trades
 input double   RewardR         = 2.0;    // Take profit = this x stop distance
 input int      MaxSpreadPoints = 45;     // Wait while spread is wider than this
 input int      MaxHoldDays     = 5;      // Close trades older than this
-input int      MagicBase       = 660051; // +0 = Asia round, +1 = London round
+input int      RangeBars       = 96;     // Range = last 96 five-minute bars (8 hours)
+input int      ReloadMinutes   = 60;     // New setup per pair this often
+input int      MagicBase       = 660051;
 input bool     UseNotify       = true;   // Telegram trade alerts
 
 string   PAIRS[3] = {"EURJPYm#", "GBPJPYm#", "AUDJPYm#"};
-int      R0[2] = {120, 600}, R1[2] = {600, 990}, O1[2] = {990, 1380};   // range start, range end = orders start, orders end (server minutes)
-datetime decided[3][2];
+datetime lastDraw[3];                    // log-only mode: when this pair last had a setup
 string   lastWhy[3];
 string   gTgToken = "", gTgChat = "", gAcct = "";
 int      gKnown[];
@@ -121,7 +121,7 @@ int OnInit()
 {
    if(StringFind(Symbol(), "EURJPYm") != 0) { Alert("SessionFireworks: attach it to one EURJPYm# chart only"); return(INIT_FAILED); }
    if(!IsDemo() && StringFind(AccountCompany(), "XM") < 0) { Alert("SessionFireworks is for the XM account only"); return(INIT_FAILED); }
-   ArrayInitialize(decided, 0);
+   ArrayInitialize(lastDraw, 0);
    for(int i = 0; i < 3; i++) { lastWhy[i] = ""; SymbolSelect(PAIRS[i], true); iTime(PAIRS[i], PERIOD_M5, 0); }
    NotifyInit();
    for(int k = OrdersTotal() - 1; k >= 0; k--)
@@ -133,7 +133,7 @@ void OnDeinit(const int reason) { EventKillTimer(); }
 void OnTick()  { Work(); }
 void OnTimer() { Work(); }
 
-bool Mine() { return(OrderMagicNumber() == MagicBase || OrderMagicNumber() == MagicBase + 1); }
+bool Mine() { return(OrderMagicNumber() == MagicBase); }
 
 void Why(int p, string w) { if(w != lastWhy[p]) { lastWhy[p] = w; Print(PAIRS[p], ": ", w); } }
 
@@ -156,12 +156,27 @@ double OpenRisk()   // what all open trades on the account would lose from here 
    return(r);
 }
 
-bool Used(string s, int magic, datetime day)   // this pair and round already had orders today (survives restarts)
+// state of one pair: is an order still waiting, and when was the last fill? Deletes the leftover side once one side filled.
+void PairState(string s, bool &waiting, datetime &lastFill)
 {
+   waiting = false; lastFill = 0;
    for(int pass = 0; pass < 2; pass++)
-      for(int i = (pass ? OrdersTotal() : OrdersHistoryTotal()) - 1; i >= 0; i--)
-         if(OrderSelect(i, SELECT_BY_POS, pass ? MODE_TRADES : MODE_HISTORY) && OrderSymbol() == s && OrderMagicNumber() == magic && OrderOpenTime() >= day) return(true);
-   return(false);
+   {
+      int total = pass ? OrdersTotal() : OrdersHistoryTotal();
+      for(int i = total - 1; i >= 0; i--)
+         if(OrderSelect(i, SELECT_BY_POS, pass ? MODE_TRADES : MODE_HISTORY) && OrderSymbol() == s && Mine() && OrderType() <= OP_SELL && OrderOpenTime() > lastFill) lastFill = OrderOpenTime();
+   }
+   for(int k = OrdersTotal() - 1; k >= 0; k--)
+   {
+      if(!OrderSelect(k, SELECT_BY_POS, MODE_TRADES) || OrderSymbol() != s || !Mine() || OrderType() <= OP_SELL) continue;
+      if(lastFill >= OrderOpenTime() && LiveTrading && IsTradeAllowed())
+      {
+         int t = OrderTicket();
+         if(OrderDelete(t)) { PrintFormat("%s: other side filled, removed #%d", s, t); continue; }
+         PrintFormat("%s: could not remove #%d, error %d", s, t, GetLastError());
+      }
+      waiting = true;
+   }
 }
 
 void Work()
@@ -170,71 +185,59 @@ void Work()
    if(inWork) return;
    inWork = true;
    Trades();
-   datetime now = TimeCurrent(), day = now - (now % 86400);
-   int m = (int)((now % 86400) / 60), dow = TimeDayOfWeek(now);
-   if(IsConnected() && dow >= 1 && dow <= 5)
-      for(int k = 0; k < 2; k++)
-         if(m >= R1[k] && m < O1[k] - 15)
-            for(int p = 0; p < 3; p++) if(decided[p][k] != day) Setup(p, k, day);
+   datetime now = TimeCurrent();
+   int dow = TimeDayOfWeek(now), hr = TimeHour(now);
+   for(int p = 0; p < 3 && IsConnected(); p++)
+   {
+      bool waiting; datetime fill;
+      PairState(PAIRS[p], waiting, fill);
+      if(waiting || dow < 1 || dow > 5 || hr < 2 || hr >= 22) continue;
+      if(now - MathMax(fill, lastDraw[p]) < ReloadMinutes * 60) continue;
+      Setup(p);
+   }
    inWork = false;
 }
 
-void Setup(int p, int k, datetime day)
+void Setup(int p)
 {
    string s = PAIRS[p];
-   int magic = MagicBase + k;
    if(LiveTrading && (!IsTradeAllowed() || !IsExpertEnabled())) { Why(p, "AutoTrading is off or busy"); return; }
-   if(Used(s, magic, day)) { decided[p][k] = day; return; }
    if(AccountEquity() >= GoalBalance) { Why(p, "goal reached, no new trades"); return; }
-
-   // range of this round, and what price did since it ended
-   datetime t0 = day + R0[k] * 60, t1 = day + R1[k] * 60;
-   datetime bar0 = iTime(s, PERIOD_M5, 0);
-   if(bar0 < TimeCurrent() - 900) { Why(p, "loading 5-minute history"); return; }
-   double hi = 0, lo = 1e9, hi2 = 0, lo2 = 1e9; int n = 0;
-   for(int i = 0; i < 400; i++)
-   {
-      datetime t = iTime(s, PERIOD_M5, i);
-      if(t <= 0 || t < t0) break;
-      double h = iHigh(s, PERIOD_M5, i), l = iLow(s, PERIOD_M5, i);
-      if(t >= t1) { hi2 = MathMax(hi2, h); lo2 = MathMin(lo2, l); }
-      else { hi = MathMax(hi, h); lo = MathMin(lo, l); n++; }
-   }
-   if(n < (R1[k] - R0[k]) / 5 * 8 / 10) { Why(p, StringFormat("waiting for history (%d bars)", n)); return; }
+   datetime b0 = iTime(s, PERIOD_M5, 0), bN = iTime(s, PERIOD_M5, RangeBars);
+   if(b0 < TimeCurrent() - 900 || bN <= 0 || bN < TimeCurrent() - 4 * 86400) { Why(p, "loading 5-minute history"); return; }
+   double hi = iHigh(s, PERIOD_M5, iHighest(s, PERIOD_M5, MODE_HIGH, RangeBars, 1)), lo = iLow(s, PERIOD_M5, iLowest(s, PERIOD_M5, MODE_LOW, RangeBars, 1));
    RefreshRates();
    double bid = MarketInfo(s, MODE_BID), ask = MarketInfo(s, MODE_ASK), pt = MarketInfo(s, MODE_POINT), sp = ask - bid;
    int dg = (int)MarketInfo(s, MODE_DIGITS);
-   if(bid <= 0 || pt <= 0) return;
-   string rn = k == 0 ? "Asia round" : "London round";
-   if(hi2 >= hi || lo2 <= lo || bid >= hi || bid <= lo) { decided[p][k] = day; Why(p, rn + ": range already broken, skipped"); return; }
+   if(bid <= 0 || pt <= 0 || hi <= lo || lo <= 0) return;
+   if(iHigh(s, PERIOD_M5, 0) >= hi || iLow(s, PERIOD_M5, 0) <= lo) { Why(p, "price is breaking the range right now, waiting"); return; }
    if(sp > MaxSpreadPoints * pt) { Why(p, "spread too wide, waiting"); return; }
-
-   double be = NormalizeDouble(hi + sp, dg), bs = NormalizeDouble(lo, dg), ss = NormalizeDouble(hi + sp, dg), se = NormalizeDouble(lo, dg), R = hi - lo;
+   double R = hi - lo, be = NormalizeDouble(hi + sp, dg), se = NormalizeDouble(lo, dg);
    double bt = NormalizeDouble(hi + RewardR * R, dg), st = NormalizeDouble(lo - RewardR * R, dg);
    double lvl = MarketInfo(s, MODE_STOPLEVEL) * pt;
    if(be - ask <= lvl || bid - se <= lvl) { Why(p, "price at the edge of the range, waiting"); return; }
 
-   double eq = AccountEquity(), per1 = (be - bs) * PerPrice(s), minL = MarketInfo(s, MODE_MINLOT), step = MarketInfo(s, MODE_LOTSTEP);
+   double eq = AccountEquity(), per1 = (be - se) * PerPrice(s), minL = MarketInfo(s, MODE_MINLOT), step = MarketInfo(s, MODE_LOTSTEP);
    if(eq <= 0 || per1 <= 0 || minL <= 0 || step <= 0) return;
    double lots = MathFloor(eq * RiskPct / 100.0 / per1 / step + 1e-6) * step;
    lots = NormalizeDouble(MathMin(MathMax(lots, minL), MarketInfo(s, MODE_MAXLOT)), 2);
    double risk = lots * per1;
-   if(risk > eq * MaxTradeRiskPct / 100.0) { decided[p][k] = day; Why(p, StringFormat("%s: smallest trade risks $%.2f (%.0f%%), skipped", rn, risk, 100 * risk / eq)); return; }
+   if(risk > eq * MaxTradeRiskPct / 100.0) { Why(p, "smallest trade is too big for the balance, waiting for a smaller range"); return; }
    if(OpenRisk() + risk > eq * MaxTotalRiskPct / 100.0) { Why(p, "too much already at risk, waiting"); return; }
 
-   decided[p][k] = day;
-   datetime expiry = day + O1[k] * 60;
-   PrintFormat("%s %s: range %.3f-%.3f, %.2f lots, risk $%.2f (%.1f%%), spread %.1f pips", s, rn, lo, hi, lots, risk, 100 * risk / eq, sp / pt / 10);
-   Place(s, OP_BUYSTOP, lots, be, bs, bt, magic, expiry, dg, rn);
-   Place(s, OP_SELLSTOP, lots, se, ss, st, magic, expiry, dg, rn);
+   lastDraw[p] = TimeCurrent(); lastWhy[p] = "";
+   datetime expiry = TimeCurrent() + ReloadMinutes * 60;
+   PrintFormat("%s: 8h range %.3f-%.3f, %.2f lots, risk $%.2f (%.1f%%), spread %.1f pips", s, lo, hi, lots, risk, 100 * risk / eq, sp / pt / 10);
+   Place(s, OP_BUYSTOP, lots, be, se, bt, MagicBase, expiry);
+   Place(s, OP_SELLSTOP, lots, se, be, st, MagicBase, expiry);
 }
 
-void Place(string s, int cmd, double lots, double price, double sl, double tp, int magic, datetime expiry, int dg, string rn)
+void Place(string s, int cmd, double lots, double price, double sl, double tp, int magic, datetime expiry)
 {
    string side = cmd == OP_BUYSTOP ? "BuyStop" : "SellStop";
    if(!LiveTrading) { PrintFormat("WOULD place %s %s %.2f lots @ %.3f SL %.3f TP %.3f (LiveTrading is off)", s, side, lots, price, sl, tp); return; }
    ResetLastError();
-   int t = OrderSend(s, cmd, lots, price, 30, sl, tp, "Fireworks " + rn, magic, expiry, cmd == OP_BUYSTOP ? clrDodgerBlue : clrCrimson);
+   int t = OrderSend(s, cmd, lots, price, 30, sl, tp, "Fireworks", magic, expiry, cmd == OP_BUYSTOP ? clrDodgerBlue : clrCrimson);
    if(t < 0) PrintFormat("%s %s failed: error %d", s, side, GetLastError());
    else PrintFormat("PLACED %s %s #%d %.2f lots @ %.3f SL %.3f TP %.3f", s, side, t, lots, price, sl, tp);
 }

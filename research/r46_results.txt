@@ -1,0 +1,8 @@
+range 1h 2R: 5.6 trades/day, net -0.079R t -7.8 19-26 -0.094, win 34%, median hold 5.2h, min risk $0.18 | 1 week median $4.40 (90%: 7.99) | $20 7.7% $95 0.4% | median life 23 days
+range 1h 3R: 3.7 trades/day, net -0.091R t -5.6 19-26 -0.118, win 25%, median hold 7.0h, min risk $0.19 | 1 week median $4.46 (90%: 8.25) | $20 9.8% $95 0.4% | median life 27 days
+range 2h 2R: 3.4 trades/day, net -0.037R t -2.7 19-26 -0.048, win 35%, median hold 10.0h, min risk $0.26 | 1 week median $4.81 (90%: 7.93) | $20 13.3% $95 0.8% | median life 45 days
+range 2h 3R: 2.5 trades/day, net -0.026R t -1.1 19-26 -0.066, win 26%, median hold 14.1h, min risk $0.26 | 1 week median $4.83 (90%: 8.46) | $20 16.2% $95 1.5% | median life 49 days
+range 4h 2R: 2.3 trades/day, net +0.000R t +0.0 19-26 +0.006, win 35%, median hold 18.8h, min risk $0.37 | 1 week median $5.10 (90%: 8.38) | $20 19.4% $95 1.2% | median life 90 days
+range 4h 3R: 1.9 trades/day, net +0.014R t +0.5 19-26 -0.030, win 27%, median hold 25.2h, min risk $0.34 | 1 week median $4.90 (90%: 8.54) | $20 24.0% $95 3.1% | median life 76 days
+range 8h 2R: 1.7 trades/day, net +0.018R t +0.7 19-26 -0.010, win 35%, median hold 34.2h, min risk $0.49 | 1 week median $5.08 (90%: 8.04) | $20 21.6% $95 0.9% | median life 126 days
+range 8h 3R: 1.5 trades/day, net +0.063R t +1.6 19-26 +0.029, win 28%, median hold 43.5h, min risk $0.52 | 1 week median $4.95 (90%: 8.72) | $20 29.7% $95 4.0% | median life 127 days

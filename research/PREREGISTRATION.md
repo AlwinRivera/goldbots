@@ -731,3 +731,9 @@ Vehicle = the least bad intraday rule found: Round 26 session breakouts (S-ASIA 
 Report odds of $20 and $95 and of falling under $1.20, at 5/10/15/20% per trade, real lot sizes, versus no edge. Pick the smallest risk within 2 points of the best $95 odds, capped at 15%.
 Round 45 OUTPUT: at tonight's spreads S-ASIA +0.000R, S-LON +0.010R (t 0.7): a coin flip, no edge claimed. ~5.6 trades/day, median hold ~20h. Odds from $5.35 in 6 months: $20 14-22%, $95 1-5%, under $1.20 91-97%.
  By the written rule: 5% per trade (min lot ~ $0.35 = 6.5%), hard cap 15%. EA mt4/xm/SessionFireworks.mq4, magic 660051/52, LiveTrading=false; the user switches it.
+
+## Round 46 — "unlimited" fireworks (Dec 31 2026, written BEFORE running). NOT an edge test, user gamble.
+Per pair: when flat with no orders, buy stop at the high / sell stop at the low of the last N M5 bars, stop other side, target rr. Other side cancelled once one fills (OCO). When the trade closes, re-arm at once. Orders re-drawn every hour if unfilled.
+Server 02:00-22:00 only for new orders, weekdays. N 12/24/48/96, rr 2/3. Spread 2.5/2.7/2.4 pips. Choose the best net R per trade among cells with >= 6 trades a day over 3 pairs (2012-26).
+Round 46 OUTPUT: one-at-a-time re-arming gives only 1.5-5.6 trades/day (no cell met >=6/day), net -0.09R (1h) to +0.06R (8h/3R, t 1.6). DEVIATION (post-hoc): stacked version, new setup per pair every hour while others run:
+ 8h range 2R ~19 trades/day, net +0.007R (2019-26 +0.003); 4h -0.027R; 2h -0.086R. Chosen: 8h stacked. From $5.35: 1 week median $2.53 (10-90% 0.87-12.79), $20 17%, $95 4%, median life 8 trading days. Coin flip, no edge claimed.
