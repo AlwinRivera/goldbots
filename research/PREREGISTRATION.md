@@ -685,3 +685,5 @@ Test ETHUSD, XRPUSD, SOLUSD, BTCUSD (BTC reported only), FMP daily bars, all his
  stop other side, 2R, no OCO, exit at stop/target, cap 10 days. A day touching both stop and target counts as a STOP; if both sides are touched the same day each filled side counts as stopped.
 Costs per trade: spread ETH 1.5, BTC 10, XRP 0.6%, SOL 0.3% of price (last two guesses); swap per night from XM spec (points): ETH long .65/short .43, BTC 19.6/13.1, XRP .00066, SOL .0503, scaled by price to its current ratio, 7 nights a week.
 ADD a coin if net > 0 with t >= 2 (daily-clustered) and both halves > 0 after costs. 3 candidates.
+Round 40 RESULT: 0/3 (and BTC) ADDED. After spread and swap, all history / 2nd half: ETH -0.013/-0.089R, XRP -0.159/-0.233R, SOL -0.073/-0.108R, BTC -0.060/-0.120R. Trade-level means; day-t values are flattered by day averaging, ignore them.
+ Caveat: daily bars count ambiguous days as stops (pessimistic). No instrument added. Still untested: remaining forex micros (no history downloaded).

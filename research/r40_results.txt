@@ -1,0 +1,48 @@
+ETHUSD 2017-01-01 median range 4.8% median range last yr 3.8%
+  all       gross              n  3188 +0.031R t +5.6
+  all       after spread       n  3188 +0.007R t +4.6
+  all       after spread+swap  n  3188 -0.013R t +3.8
+  1st half  gross              n  1594 +0.099R t +5.6
+  1st half  after spread       n  1594 +0.079R t +5.1
+  1st half  after spread+swap  n  1594 +0.063R t +4.6
+  2nd half  gross              n  1594 -0.037R t +2.2
+  2nd half  after spread       n  1594 -0.066R t +1.4
+  2nd half  after spread+swap  n  1594 -0.089R t +0.7
+    buys +0.043
+    sells -0.074
+XRPUSD 2017-01-02 median range 4.4% median range last yr 3.7%
+  all       gross              n  3104 +0.053R t +6.6
+  all       after spread       n  3104 -0.106R t +0.7
+  all       after spread+swap  n  3104 -0.159R t -1.6
+  1st half  gross              n  1552 +0.104R t +6.1
+  1st half  after spread       n  1552 -0.040R t +2.4
+  1st half  after spread+swap  n  1552 -0.085R t +1.0
+  2nd half  gross              n  1552 +0.003R t +3.2
+  2nd half  after spread       n  1552 -0.173R t -1.5
+  2nd half  after spread+swap  n  1552 -0.233R t -3.4
+    buys -0.166
+    sells -0.152
+SOLUSD 2020-04-10 median range 6.4% median range last yr 4.0%
+  all       gross              n  2223 +0.020R t +4.4
+  all       after spread       n  2223 -0.034R t +2.7
+  all       after spread+swap  n  2223 -0.073R t +1.2
+  1st half  gross              n  1111 +0.036R t +3.6
+  1st half  after spread       n  1111 -0.007R t +2.6
+  1st half  after spread+swap  n  1111 -0.038R t +1.8
+  2nd half  gross              n  1112 +0.004R t +2.6
+  2nd half  after spread       n  1112 -0.061R t +1.1
+  2nd half  after spread+swap  n  1112 -0.108R t -0.1
+    buys -0.038
+    sells -0.110
+BTCUSD 2017-01-01 median range 3.6% median range last yr 2.8%
+  all       gross              n  3261 -0.028R t +4.2
+  all       after spread       n  3261 -0.035R t +3.9
+  all       after spread+swap  n  3261 -0.060R t +2.8
+  1st half  gross              n  1630 +0.027R t +4.5
+  1st half  after spread       n  1630 +0.021R t +4.3
+  1st half  after spread+swap  n  1630 -0.000R t +3.7
+  2nd half  gross              n  1631 -0.082R t +1.4
+  2nd half  after spread       n  1631 -0.091R t +1.2
+  2nd half  after spread+swap  n  1631 -0.120R t +0.3
+    buys +0.017
+    sells -0.147
