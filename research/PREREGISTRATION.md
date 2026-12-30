@@ -750,3 +750,5 @@ Replay every past weekday 2012-26: start $5.35, 6 pairs, 8h-range hourly stacked
 Risk per trade 5/10/20/30/50%, total open-risk cap 60/90%. Report median, chance of >= $10/$20/$95/$1000 and the best day ever. Choose the size with the best chance of >= $95, ties to the smaller.
 Round 48 OUTPUT: 3,889 past days. $95 in one day: never, at any size (best day ever $22 at 5%, $79 at 50%). By the written rule (tie -> smaller) keep 5%. >= $10: 9% at 5%/60% cap, 23% at 50%, but median end falls $4.47 -> $2.62.
  User's Scribd "$5 to $100k in 100 days" sheet: needs ~11%/day for 100 days with no losing day; not followed as written.
+ SessionFireworks 3.01: total risk cap now counts waiting orders and trims them after a fill (needed before the user's 50% per trade setting: six pairs x 50% could otherwise all fill).
+ User chose 50% per trade / 60% cap (Round 48: >= $10 in a day 23%, median $2.62).

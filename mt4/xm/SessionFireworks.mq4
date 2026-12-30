@@ -10,7 +10,7 @@
 //| Attach to ONE EURJPYm# chart. It opens the M5 charts it needs.   |
 //+------------------------------------------------------------------+
 #property strict
-#property version "3.00"
+#property version "3.01"
 #define NP 6
 
 input bool     LiveTrading     = false;  // SAFETY: false = only log. YOU switch this to true.
@@ -212,6 +212,34 @@ void PairState(string s, bool &waiting, datetime &lastFill)
    }
 }
 
+double OrderRisk() { return(OrderLots() * MathAbs(OrderOpenPrice() - OrderStopLoss()) * PerPrice(OrderSymbol())); }   // selected order
+
+// waiting orders count too: one side per pair can fill
+double WaitingRisk()
+{
+   double r = 0;
+   for(int p = 0; p < NP; p++)
+   {
+      double m = 0;
+      for(int i = OrdersTotal() - 1; i >= 0; i--)
+         if(OrderSelect(i, SELECT_BY_POS, MODE_TRADES) && Mine() && OrderType() > OP_SELL && OrderSymbol() == PAIRS[p]) m = MathMax(m, OrderRisk());
+      r += m;
+   }
+   return(r);
+}
+
+// after a fill: drop waiting pairs (last in the list first) until everything together fits under the total risk cap
+void Trim()
+{
+   for(int p = NP - 1; p >= 0 && OpenRisk() + WaitingRisk() > AccountEquity() * MaxTotalRiskPct / 100.0; p--)
+      for(int i = OrdersTotal() - 1; i >= 0; i--)
+         if(OrderSelect(i, SELECT_BY_POS, MODE_TRADES) && Mine() && OrderType() > OP_SELL && OrderSymbol() == PAIRS[p])
+         {
+            int t = OrderTicket();
+            if(OrderDelete(t)) PrintFormat("%s: over the total risk cap, removed waiting order #%d", PAIRS[p], t); else PrintFormat("could not remove #%d, error %d", t, GetLastError());
+         }
+}
+
 void CancelOldFlips()   // the user dropped the daily bot: remove its unfilled orders (its open trades keep their stop and target)
 {
    for(int i = OrdersTotal() - 1; i >= 0; i--)
@@ -229,10 +257,12 @@ void Work()
    inWork = true;
    NHeartbeat();
    Trades();
-   if(LiveTrading && IsTradeAllowed()) CancelOldFlips();
+   if(LiveTrading && IsTradeAllowed()) { CancelOldFlips(); Trim(); }
    datetime now = TimeCurrent();
    int dow = TimeDayOfWeek(now), hr = TimeHour(now);
    bool open = dow >= 1 && dow <= 5 && hr >= 2 && hr < 22 && (StringLen(NoNewAfter) == 0 || now < StringToTime(NoNewAfter));
+   if(open && AlwaysIn && IsConnected() && NOpenCount() == 0 && TimeLocal() - gLastIn >= 60) GetIn();
+   if(LiveTrading && IsTradeAllowed()) Trim();
    for(int p = 0; p < NP && IsConnected(); p++)
    {
       bool waiting; datetime fill;
@@ -240,7 +270,6 @@ void Work()
       if(!open || waiting || now - MathMax(fill, lastDraw[p]) < ReloadMinutes * 60) continue;
       Setup(p);
    }
-   if(open && AlwaysIn && IsConnected() && NOpenCount() == 0 && TimeLocal() - gLastIn >= 60) GetIn();
    inWork = false;
 }
 
@@ -259,7 +288,7 @@ bool Range(int p, double &hi, double &lo)
 }
 
 // lots for this stop distance; 0 = not affordable now
-double Lots(int p, double dist)
+double Lots(int p, double dist, bool countWaiting)
 {
    string s = PAIRS[p];
    double eq = AccountEquity(), per1 = dist * PerPrice(s), minL = MarketInfo(s, MODE_MINLOT), step = MarketInfo(s, MODE_LOTSTEP);
@@ -268,7 +297,7 @@ double Lots(int p, double dist)
    lots = NormalizeDouble(MathMin(MathMax(lots, minL), MarketInfo(s, MODE_MAXLOT)), 2);
    double risk = lots * per1;
    if(risk > eq * MaxTradeRiskPct / 100.0) { Why(p, "smallest trade is too big for the balance, waiting for a smaller range"); return(0); }
-   if(OpenRisk() + risk > eq * MaxTotalRiskPct / 100.0) { Why(p, "too much already at risk, waiting"); return(0); }
+   if(OpenRisk() + (countWaiting ? WaitingRisk() : 0) + risk > eq * MaxTotalRiskPct / 100.0) { Why(p, "too much already at risk, waiting"); return(0); }
    return(lots);
 }
 
@@ -292,7 +321,7 @@ void GetIn()   // nothing is open: enter the first affordable pair in the direct
       if(bid <= 0 || pt <= 0 || ask - bid > MaxSpreadPoints * pt) continue;
       bool up = bid - lo > hi - bid;
       double d = MathMax(up ? bid - lo : hi - bid, 0.4 * W) + (ask - bid);
-      double lots = Lots(p, d);
+      double lots = Lots(p, d, false);
       if(lots <= 0) continue;
       gLastIn = TimeLocal();
       double e = up ? ask : bid, sl = NormalizeDouble(up ? e - d : e + d, dg), tp = NormalizeDouble(up ? e + RewardR * d : e - RewardR * d, dg);
@@ -318,7 +347,7 @@ void Setup(int p)
    double bt = NormalizeDouble(hi + RewardR * R, dg), st = NormalizeDouble(lo - RewardR * R, dg);
    double lvl = MarketInfo(s, MODE_STOPLEVEL) * pt;
    if(be - ask <= lvl || bid - se <= lvl) { Why(p, "price at the edge of the range, waiting"); return; }
-   double lots = Lots(p, be - se);
+   double lots = Lots(p, be - se, true);
    if(lots <= 0) return;
 
    lastDraw[p] = TimeCurrent(); lastWhy[p] = "";
