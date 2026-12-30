@@ -653,3 +653,7 @@ Also: A with 40% of days missed at random (this week's reality). 1-Step pass at 
 USE C if pass rate >= A's minus 3 points and avg R > 0 with t >= 2.
 Round 35 RESULT: C (morning-only) REJECTED: avg -0.014R/day, pass 26% vs 70% at 0.75% (gold -0.005R; USDJPY figure inflated by swap on tiny holiday ranges, but verdict does not depend on it).
  Uptime matters: A missing 40% of days takes 8.9 months instead of 5.4 (pass odds similar). Keep mode A, laptop on 08:00-05:00 PHT weekdays, or a VPS.
+
+## Round 36 — odds of the $5.35 multi-pair daily breakout at real lot sizes (not an edge test)
+EURJPY+GBPJPY: $95 in 6 months 8.6% (2.8% without edge); median after 1 month $2.87, 6 months ~$1; first month >=+5% only 32%. A third pair (AUDJPY) barely changes $95 odds (9.3/3.2%) and drains faster.
+Smallest trade risks ~$0.62-0.69 = 12-13% of $5.35. Set up at the user's request with two pairs; LiveTrading=false by default, user switches it.

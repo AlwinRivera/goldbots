@@ -1,25 +1,23 @@
 //+------------------------------------------------------------------+
-//| FlipBreakout.mq4 - daily breakout played as a $20 FLIP.          |
-//| A gamble the user chose knowingly: about 1 in 4 to reach $20,    |
-//| otherwise most of the balance is lost (research Round 32).       |
-//| Charts: EURJPYm# (Magic 660041) and GBPJPYm# (Magic 660042),     |
-//| Daily. One pair at a time, up to half the balance per trade,     |
-//| 3x target; trades run to stop/target on XM's server.             |
-//| Built from GoldBoldBreakout.mq4.                                 |
+//| FlipBreakout.mq4 - daily breakout on several yen pairs with a    |
+//| $5 account. A GAMBLE the user chose knowingly: about 3-9% to     |
+//| reach $95, otherwise the balance most likely runs out (Round 36).|
+//| Charts: EURJPYm# and GBPJPYm#, Daily. 15% per trade (up to 25%   |
+//| when the smallest lot forces it), 2x target, runs on XM's server.|
 //+------------------------------------------------------------------+
 #property strict
 #property version "1.00"
 
 input bool     LiveTrading         = false;  // SAFETY: false = only log. YOU switch this to true.
-input double   BoldTarget          = 20.0;   // Account goal ($100 = FTMO fee). At/above it: no new trades, skim alert
-input double   BoldMaxRiskPct      = 50.0;   // Bold phase: max % of equity risked per trade
+input double   BoldTarget          = 95.0;   // Account goal ($100 = FTMO fee). At/above it: no new trades, skim alert
+input double   BoldMaxRiskPct      = 15.0;   // Bold phase: max % of equity risked per trade
 input string   BoldUntil           = "2030.01.01"; // Bold sizing until this date, then steady
 input double   SteadyRiskPct       = 0.0;    // Risk % per trade after BoldUntil
 input double   RiskPercent         = 10.0;   // TIER A risk %: NR7 day OR with the 12-month trend (after BoldUntil)
 input double   RiskPercentNR7      = 25.0;   // TIER A+ risk %: NR7 day AND with the 12-month trend (after BoldUntil)
 input bool     TradeEveryDay       = true;   // false = trade NR7 days only
-input double   MaxRiskPercent      = 60.0;   // Skip if the minimum lot would risk more than this % of equity
-input double   RewardR             = 3.0;    // Take profit = this x stop distance
+input double   MaxRiskPercent      = 25.0;   // Skip if the minimum lot would risk more than this % of equity
+input double   RewardR             = 2.0;    // Take profit = this x stop distance
 input int      StartHour           = 2;      // No entries before this server hour (2 = 8 AM PHT)
 input int      EndHour             = 23;     // No entries from here, and close open trade (23 = 5 AM PHT)
 input int      MinStopPoints       = 100;    // Skip if stop < $1.00
@@ -29,7 +27,7 @@ input int      SlippagePoints      = 30;
 input int      MagicNumber         = 660041;
 input bool     UsePendingOrders    = true;   // Place buy-stop/sell-stop at yesterday's high/low on FTMO's server (entries work while the laptop is off)
 input bool     LaptopLight         = true;   // Dec 29 2026 (Round 21/21b): trades run to stop/target on XM's server, no OCO, no time exit; place whenever MT4 is on
-input int      MaxPairs            = 1;      // LaptopLight: at most this many pairs with our trades/orders at once (caps correlated risk)
+input int      MaxPairs            = 2;      // LaptopLight: at most this many pairs with our trades/orders at once (caps correlated risk)
 input double   PendingMaxRisk      = 100.0;  // (no cap on XM: the other pending is deleted as soon as one fills)
 
 //+------------------------------------------------------------------+
@@ -128,7 +126,7 @@ input string   _notify_           = "---- Telegram alerts ----";
 input bool     UseNotify          = true;   // Telegram trade alerts
 input bool     SendHeartbeat      = true;   // MT4-alive signal for the offline alarm
 input bool     SendDailySummary   = true;   // nightly + weekly summary (one EA per account)
-input double   GoalBalance        = 20;     // shown in the summary as progress
+input double   GoalBalance        = 95;     // shown in the summary as progress
 
 string   gTgToken = "", gTgChat = "", gAcct = "";
 int      gKnown[];
