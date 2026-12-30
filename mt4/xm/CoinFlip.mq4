@@ -3,7 +3,7 @@
 //| A PURE GAMBLE the user chose knowingly. Random direction. Each   |
 //| flip doubles the balance or loses about 80% of it. Then again.   |
 //| Wins about 40% of flips. Stop and target sit on XM's server.     |
-//| New flips 02:00-22:00 server (8 AM - 4 AM PHT), Mon-Fri.         |
+//| New flips 01:00-23:40 server (7 AM - 5:40 AM PHT), Mon-Fri.      |
 //+------------------------------------------------------------------+
 #property strict
 #property version "1.00"
@@ -173,8 +173,8 @@ void Flip()
    if(!IsConnected() || TimeLocal() < gNext) return;
    if(LiveTrading && (!IsTradeAllowed() || !IsExpertEnabled())) { Why("AutoTrading is off or busy"); return; }
    if(OrdersTotal() > 0) { Why("other trades or orders are still open"); return; }
-   int dow = TimeDayOfWeek(TimeCurrent()), hr = TimeHour(TimeCurrent());
-   if(dow < 1 || dow > 5 || hr < 2 || hr >= 22) { Why("outside trading hours"); return; }
+   int dow = TimeDayOfWeek(TimeCurrent()), m = TimeHour(TimeCurrent()) * 60 + TimeMinute(TimeCurrent());
+   if(dow < 1 || dow > 5 || m < 60 || m >= 1420) { Why("daily reset, spreads jump: next flip after 7 AM PHT"); return; }
    double eq = AccountEquity();
    if(eq >= GoalBalance) { Why("goal reached!"); return; }
    RefreshRates();

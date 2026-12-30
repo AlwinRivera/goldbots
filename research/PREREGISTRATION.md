@@ -790,3 +790,4 @@ GBPUSD. Random direction, position = 95% of equity as margin at 1:1000 (max 6000
 Leverage 1:1000 to $40k, 1:500 to $80k, 1:200 above. Report balance distribution at 17:45 PHT the same day and the chance of ever reaching $95/$1,000/$100k from $5.23. 200 random runs per start day.
 Round 54 OUTPUT (1.55M runs, 2012-26): win rate 39.8%, ~1.5h per flip, ~5 flips by 17:45 PHT. Ever (letting it run): >=$10 42%, >=$95 1 in 56, >=$1,000 1 in 777, $100k ~1 in 300,000 (5 hits). At 17:45 the same day: average $2.69, 84% under $1, >=$95 1 in 326, $100k never.
  EA mt4/xm/CoinFlip.mq4 (magic 660071), log-only by default, stop and target on XM's server.
+ 04:56 PHT: user wants flips to start now; new flips allowed 01:00-23:40 server.
