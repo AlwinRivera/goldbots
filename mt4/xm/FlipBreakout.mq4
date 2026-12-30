@@ -2,10 +2,11 @@
 //| FlipBreakout.mq4 - daily breakout on several yen pairs with a    |
 //| $5 account. A GAMBLE the user chose knowingly: about 3-9% to     |
 //| reach $95, otherwise the balance most likely runs out (Round 36).|
-//| Charts: EURJPYm# and GBPJPYm#, Daily. 15% per trade (up to 25%   |
+//| Charts: EURJPYm#, GBPJPYm#, AUDJPYm#. 15% per trade (up to 25%   |
 //| when the smallest lot forces it), 2x target, runs on XM's server.|
 //+------------------------------------------------------------------+
 #property strict
+#define PAIRCAP MathMax(MaxPairs, 3)   // Dec 30: three pairs at the user's request; charts that saved MaxPairs=2 also use 3
 #property version "1.00"
 
 input bool     LiveTrading         = false;  // SAFETY: false = only log. YOU switch this to true.
@@ -383,7 +384,7 @@ int OnInit()
                Symbol(), MarketInfo(Symbol(), MODE_LOTSIZE), MarketInfo(Symbol(), MODE_MINLOT),
                MarketInfo(Symbol(), MODE_LOTSTEP), MarketInfo(Symbol(), MODE_TICKVALUE), MarketInfo(Symbol(), MODE_TICKSIZE));
    PrintFormat("Flip inputs: Live=%s Target=%.2f BoldMaxRisk=%.1f%% BoldUntil=%s Steady=%.1f%% MaxRisk=%.1f%% RewardR=%.1f Pending=%s Start=%d End=%d Magic=%d", LiveTrading ? "YES" : "no (log only)", BoldTarget, BoldMaxRiskPct, BoldUntil, SteadyRiskPct, MaxRiskPercent, RewardR, UsePendingOrders ? "yes" : "no", StartHour, EndHour, MagicNumber);
-   if(StringFind(Symbol(), "EURJPYm") != 0 && StringFind(Symbol(), "GBPJPYm") != 0) { Alert("FlipBreakout is for EURJPYm# and GBPJPYm# only"); return(INIT_FAILED); }
+   if(StringFind(Symbol(), "EURJPYm") != 0 && StringFind(Symbol(), "GBPJPYm") != 0 && StringFind(Symbol(), "AUDJPYm") != 0) { Alert("FlipBreakout is for EURJPYm#, GBPJPYm# and AUDJPYm# only"); return(INIT_FAILED); }
    decidedDay = 0; nr7Day = 0;   // re-check today after settings change (a day already broken is still skipped)
    NotifyInit();
    NHeartbeat();
@@ -456,7 +457,7 @@ void OnTick()
    if(LaptopLight)
    {
       if(CountOpenTrades() > 0) { Why("trade running to its stop/target"); return; }   // no OCO, no time exit
-      if(CountPendings() == 0 && PairsBusy() >= MaxPairs) { Why(StringFormat("%d pairs already busy", MaxPairs)); return; }
+      if(CountPendings() == 0 && PairsBusy() >= PAIRCAP) { Why(StringFormat("%d pairs already busy", PAIRCAP)); return; }
    }
    else
    {
@@ -704,7 +705,7 @@ void ManagePendings()
    string lk = "FLIP_LOCK"; if(!GlobalVariableCheck(lk)) GlobalVariableSet(lk, 0);
    double lv = GlobalVariableGet(lk), tn = (double)TimeLocal();
    if(MathAbs(tn - lv) < 30 || !GlobalVariableSetOnCondition(lk, tn, lv)) return;
-   if(PairsBusy() >= MaxPairs) { Why("other pair is busy"); return; }
+   if(PairsBusy() >= PAIRCAP) { Why("other pair is busy"); return; }
 
    decidedDay = day;
    double spread = Ask - Bid;
