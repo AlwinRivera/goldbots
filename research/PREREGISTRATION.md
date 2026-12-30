@@ -799,3 +799,4 @@ Round 55 RESULT: 0/20 reach break-even. Best: fade a 2.5 SD stretch (41.0% / 31.
  CoinFlip 1.10 uses "fade last 5-minute candle" instead of random: same action, slightly slower burn.
 
 ## Direction change (Dec 31 2026 05:19 PHT): user wants long-term passive income from his own account (no FTMO for now), with a % of income deposited. CoinFlip set to log-only. New rule: no full-margin bots on an account that receives deposits.
+ YenBreakout.mq4 1.00 (magic 660081): long-term XM bot. Real orders only on GBPJPY > EURJPY > AUDJPY, one pair at a time below $50, two below $80, then three; 1% risk with the minimum-lot floor (max 25%); starts Mon Jan 4 2027 02:00 server; log-only until the user switches it. USDJPY CADJPY NZDJPY GBPUSD CHFJPY EURUSD USDCAD AUDUSD: SETUP,WATCH lines only.
