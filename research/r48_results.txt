@@ -1,0 +1,11 @@
+3889 days, triggers/day 33.685780406274105
+cap 60% risk 5%: median $4.47, under $1 1%, >=$10 8.7%, >=$20 0.1%, >=$95 0.00%, >=$1000 0.00%, best day ever $22
+cap 60% risk 10%: median $4.31, under $1 2%, >=$10 9.6%, >=$20 0.2%, >=$95 0.00%, >=$1000 0.00%, best day ever $31
+cap 60% risk 20%: median $4.24, under $1 6%, >=$10 12.3%, >=$20 0.9%, >=$95 0.00%, >=$1000 0.00%, best day ever $30
+cap 60% risk 30%: median $3.10, under $1 12%, >=$10 14.9%, >=$20 1.8%, >=$95 0.00%, >=$1000 0.00%, best day ever $40
+cap 60% risk 50%: median $2.62, under $1 8%, >=$10 23.0%, >=$20 4.7%, >=$95 0.00%, >=$1000 0.00%, best day ever $79
+cap 90% risk 5%: median $4.15, under $1 14%, >=$10 13.1%, >=$20 1.2%, >=$95 0.00%, >=$1000 0.00%, best day ever $33
+cap 90% risk 10%: median $3.73, under $1 21%, >=$10 14.6%, >=$20 1.7%, >=$95 0.00%, >=$1000 0.00%, best day ever $49
+cap 90% risk 20%: median $3.44, under $1 28%, >=$10 17.2%, >=$20 2.6%, >=$95 0.00%, >=$1000 0.00%, best day ever $59
+cap 90% risk 30%: median $2.67, under $1 46%, >=$10 15.2%, >=$20 3.0%, >=$95 0.00%, >=$1000 0.00%, best day ever $64
+cap 90% risk 50%: median $2.62, under $1 8%, >=$10 23.0%, >=$20 4.7%, >=$95 0.00%, >=$1000 0.00%, best day ever $79
