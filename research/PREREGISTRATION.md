@@ -737,3 +737,8 @@ Per pair: when flat with no orders, buy stop at the high / sell stop at the low 
 Server 02:00-22:00 only for new orders, weekdays. N 12/24/48/96, rr 2/3. Spread 2.5/2.7/2.4 pips. Choose the best net R per trade among cells with >= 6 trades a day over 3 pairs (2012-26).
 Round 46 OUTPUT: one-at-a-time re-arming gives only 1.5-5.6 trades/day (no cell met >=6/day), net -0.09R (1h) to +0.06R (8h/3R, t 1.6). DEVIATION (post-hoc): stacked version, new setup per pair every hour while others run:
  8h range 2R ~19 trades/day, net +0.007R (2019-26 +0.003); 4h -0.027R; 2h -0.086R. Chosen: 8h stacked. From $5.35: 1 week median $2.53 (10-90% 0.87-12.79), $20 17%, $95 4%, median life 8 trading days. Coin flip, no edge claimed.
+
+## Round 47 — more pairs + "always in a trade" for the New Year gamble (Dec 31 2026, written BEFORE running). NOT an edge test.
+(a) Fireworks rule (8h range, hourly, stacked, 2R) on the 7 other pairs on hand. Add pairs whose 2012-26 net is >= -0.03R (i.e. they burn no faster than ~the spread noise), at most 3.
+(b) "Always in": when flat, enter at market. Direction M = toward the nearer 8h extreme (momentum) or X = away from it; stop at the 8h extreme behind the trade (min 40% of the range), target 2R. Pick the less bad.
+Costs: EURUSD 1.1 GBPUSD 1.6 USDCAD 1.8 AUDUSD 1.2 EURJPY 2.7 GBPJPY 3.0 AUDJPY 2.5 CADJPY 2.8 CHFJPY 3.0 NZDJPY 2.6 pips.
