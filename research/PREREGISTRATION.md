@@ -752,3 +752,8 @@ Round 48 OUTPUT: 3,889 past days. $95 in one day: never, at any size (best day e
  User's Scribd "$5 to $100k in 100 days" sheet: needs ~11%/day for 100 days with no losing day; not followed as written.
  SessionFireworks 3.01: total risk cap now counts waiting orders and trims them after a fill (needed before the user's 50% per trade setting: six pairs x 50% could otherwise all fill).
  User chose 50% per trade / 60% cap (Round 48: >= $10 in a day 23%, median $2.62).
+
+## Round 49 — one-day trend pyramid: could ANY past day turn $5.35 into $100k? (Dec 31 2026, written BEFORE running). NOT an edge test.
+10 pairs, 2000/2007-2026. From 02:00 server, enter on the first break of the previous 8h range (N=96) or 1h range (N=12); trail a stop d pips behind the best price; every time price gains half of d, resize so that a stop-out would lose f of equity.
+ d 5/10/20/40 pips, f 50/80%, position at most 800x equity, at most 6000 micro lots, spread paid on every added unit. Adverse extreme first within an M5 bar. After a stop, re-enter on the next break. Flat at 18:00 server.
+Report per cell: median, best ever, counts >= $95, $1,000, $100,000. Also what share of pair-days ends under $1.
