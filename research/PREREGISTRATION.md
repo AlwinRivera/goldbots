@@ -674,3 +674,14 @@ Then odds from $5.35 (max 3 pairs at once, real lot sizes) current 3 pairs vs en
 Round 38 RESULT: 0/3 ADDED. CADJPY +0.010R (2019-26 -0.004, 2000-11 -0.001), CHFJPY -0.014R, AUDUSD -0.055R. Every enlarged set LOWERS the odds of $20 and $95 versus the current three pairs.
  Use the odds only as a comparison: absolute levels are inflated (overlapping trades settled same day, losses clipped at zero). Round 36 (~9% history / ~3% no edge) stays the quoted figure.
  Side note: EURJPY and AUDJPY are ~0 or negative on 2000-11 for the all-days sample; GBPJPY is the only pair positive in every period.
+
+## Round 39 — swap check on the live yen pairs (Dec 31 2026)
+symbols.raw lists non-zero swaps (e.g. GBPJPYm# short -40.5 pts/night), which would turn +0.043R into -0.011R. But MT4's contract specification for this account shows swap 0/0 on AUDJPYm#, GAUUSDm#, SILVERm#
+ (earlier check: 0 on the other yen micros). symbols.raw holds the default group's values. STILL TO DO: confirm on the first trade held overnight (swap column).
+
+## Round 40 — full XM catalogue screen + crypto breakout (Dec 31 2026, written BEFORE running)
+185 symbols. Smallest trade on a one-day range: GOLDm# ~$5, GAUUSDm# ~$17, SILVERm# ~$7, US500Cash# ~$6 -> do not fit $5.35. Crypto min 0.01 lot fits (ETH, XRP, SOL).
+Test ETHUSD, XRPUSD, SOLUSD, BTCUSD (BTC reported only), FMP daily bars, all history from 2017 or listing. Rule = the live one on daily bars: buy stop at yesterday's high, sell stop at yesterday's low,
+ stop other side, 2R, no OCO, exit at stop/target, cap 10 days. A day touching both stop and target counts as a STOP; if both sides are touched the same day each filled side counts as stopped.
+Costs per trade: spread ETH 1.5, BTC 10, XRP 0.6%, SOL 0.3% of price (last two guesses); swap per night from XM spec (points): ETH long .65/short .43, BTC 19.6/13.1, XRP .00066, SOL .0503, scaled by price to its current ratio, 7 nights a week.
+ADD a coin if net > 0 with t >= 2 (daily-clustered) and both halves > 0 after costs. 3 candidates.

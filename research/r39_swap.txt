@@ -1,0 +1,8 @@
+EURJPY buy before swap +0.085R swap -0.021R after +0.064R
+EURJPY sell before swap -0.006R swap -0.119R after -0.125R
+GBPJPY buy before swap +0.131R swap +0.013R after +0.144R
+GBPJPY sell before swap -0.011R swap -0.152R after -0.163R
+AUDJPY buy before swap +0.050R swap +0.032R after +0.082R
+AUDJPY sell before swap -0.008R swap -0.101R after -0.110R
+ALL before +0.043R after -0.011R
+2019-26 before +0.026R after -0.028R
