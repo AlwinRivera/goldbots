@@ -1,0 +1,8 @@
+H1 EMA20 touch 2R | 2012-26 n  13557 win 33% gross +0.001 (t +0.1) net -0.075 t -5.4 | 12-18 -0.035 19-26 -0.109 | 00-11 -0.074 | cost 0.076R hold 0.3d | EURUSD -0.068 EURJPY -0.081 GBPJPY -0.064 AUDJPY -0.087
+H1 EMA20 touch 3R | 2012-26 n  11181 win 25% gross +0.017 (t +0.9) net -0.058 t -3.1 | 12-18 -0.016 19-26 -0.093 | 00-11 -0.065 | cost 0.075R hold 0.4d | EURUSD -0.055 EURJPY -0.073 GBPJPY -0.040 AUDJPY -0.063
+H1 RSI dip     2R | 2012-26 n   5670 win 33% gross -0.024 (t -1.1) net -0.098 t -4.5 | 12-18 -0.035 19-26 -0.155 | 00-11 -0.082 | cost 0.074R hold 0.3d | EURUSD -0.102 EURJPY -0.096 GBPJPY -0.086 AUDJPY -0.111
+H1 RSI dip     3R | 2012-26 n   5241 win 25% gross -0.001 (t -0.0) net -0.074 t -2.7 | 12-18 +0.009 19-26 -0.149 | 00-11 -0.066 | cost 0.074R hold 0.5d | EURUSD -0.093 EURJPY -0.053 GBPJPY -0.038 AUDJPY -0.113
+H4 EMA20 touch 2R | 2012-26 n   3373 win 34% gross +0.028 (t +1.0) net -0.008 t -0.3 | 12-18 -0.010 19-26 -0.007 | 00-11 +0.041 | cost 0.036R hold 1.7d | EURUSD +0.039 EURJPY -0.012 GBPJPY -0.028 AUDJPY -0.035
+H4 EMA20 touch 3R | 2012-26 n   2890 win 27% gross +0.031 (t +0.8) net -0.006 t -0.2 | 12-18 -0.034 19-26 +0.019 | 00-11 +0.029 | cost 0.036R hold 2.3d | EURUSD +0.020 EURJPY +0.003 GBPJPY -0.020 AUDJPY -0.025
+H4 RSI dip     2R | 2012-26 n   1482 win 32% gross -0.049 (t -1.2) net -0.084 t -2.1 | 12-18 -0.133 19-26 -0.043 | 00-11 -0.006 | cost 0.035R hold 1.9d | EURUSD -0.063 EURJPY -0.124 GBPJPY +0.022 AUDJPY -0.173
+H4 RSI dip     3R | 2012-26 n   1410 win 25% gross -0.062 (t -1.2) net -0.097 t -1.9 | 12-18 -0.153 19-26 -0.051 | 00-11 -0.042 | cost 0.035R hold 2.8d | EURUSD -0.066 EURJPY -0.141 GBPJPY -0.032 AUDJPY -0.150

@@ -723,3 +723,5 @@ EURUSD, EURJPY, GBPJPY, AUDJPY, M5 data resampled to H1/H4 (server time). Trend 
  Enter next bar open, stop 1.5 x ATR14, target 2R or 3R, cap 10 days, one position per pair, no entries 23:00-00:59 server. Exits walked on M5 bars, stop first.
  Costs: EURUSD 1.1, EURJPY 2.5, GBPJPY 2.7, AUDJPY 2.4 pips (yen = seen live tonight). Swap 0 per MT4 spec.
  8 cells (TF x trigger x target), pooled over the 4 pairs. PASS: 2012-26 net > 0 with weekly-clustered t >= 3, both halves > 0, 2000-11 > 0, at least 3 of 4 pairs > 0. A pass goes to DEMO first.
+Round 44 RESULT: FAIL 0/8. H1 cells -0.058 to -0.098R (t -2.7 to -5.4), gross ~0. H4 EMA20 touch about break-even (-0.008/-0.006R; gross +0.03R t 1.0/0.8), H4 RSI dip -0.084/-0.097R.
+ Slower TF halves cost (0.075R on H1 -> 0.036R on H4) but the pullback entry has no detectable edge. EURUSD H4 +0.02..+0.04R is one of 32 pair-cells: not a finding. The Saturday item for this test is DONE.
