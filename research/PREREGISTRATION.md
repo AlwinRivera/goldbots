@@ -703,3 +703,6 @@ Windows (server): A entries 19:00-22:29, out by 23:29; B entries 01:00-03:59, ou
 Grid: N 24/48, k 2/2.5/3, s 1/2, min target 0/6 pips, window A/B = 48 cells per pair. Choose the best cell per pair on 2012-18 (n>=200), judge ONLY that cell on 2019-26.
 Costs: XM Ultra Low guesses (EURUSD 1.1 GBPUSD 1.6 USDCAD 1.8 AUDUSD 1.2 EURJPY 1.8 GBPJPY 2.6 AUDJPY 1.6 CADJPY 2.8 CHFJPY 3.0 NZDJPY 2.4 pips); also a raw-spread account at 0.8 pips all-in.
 PASS per pair: holdout net > 0 with trade t >= 2.8 at XM cost (10 pairs). Report gross pips per trade. A pass goes to DEMO first, never straight to live.
+Round 42 RESULT: FAIL 0/10 at XM cost. Every pair's chosen cell loses in 2019-26 (net -0.3 to -2.7 pips/trade); 6 of 480 cells beat XM spread in holdout (chance level or below).
+ The effect itself looks real but small: gross about +0.1..+1.9 pips/trade on average, win rate 49-64%. At an assumed 0.8-pip all-in cost: CHFJPY +1.28p t2.7 (holdout, below the 2.8 bar and 0.8p is probably too cheap for CHFJPY), GBPJPY +1.09p t1.5.
+ LEAD (needs real cost data, not more tuning): measure FTMO's true evening spread + commission on CHFJPY/GBPJPY, 19:00-22:29 server (01:00-04:30 PHT), then re-judge the SAME cells.
