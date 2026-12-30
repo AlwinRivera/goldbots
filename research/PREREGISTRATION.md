@@ -665,3 +665,9 @@ Samples: 2012-2026 and, as validation, 2000-2011. Also the subset that matters: 
 PASS (add to the bot): pooled over S 10,14,18 the already-broken subset has net > 0 with t >= 2 in 2012-26, both halves positive, and net > 0 in 2000-11. t uses daily means (S overlap).
 Round 37 RESULT: PASSES its written bar, but thin. Already-broken days: 2012-26 +0.038R (day-t 3.9; halves +0.066/+0.013), 2000-11 +0.007R (day-t 1.2). Day-t is flattering (overlapping multi-day trades).
  Any switch-on hour is positive 2012-26 (+0.040..+0.051R). Decision: FlipBreakout uses the last-24h range when yesterday's range is already broken, instead of skipping the day.
+
+## Round 38 — more pairs for FlipBreakout (Dec 31 2026, written BEFORE running)
+User asked for more pairs. Candidates with M5 history in XM: CADJPY, CHFJPY, AUDUSD (nothing else is downloaded). Exact Round 37 rule (last-24h range, any switch-on hour, 2R).
+Costs: AUDUSD 1.2 pips, CADJPY 2.8 pips, CHFJPY 3.0 pips (guesses, deliberately high; check live spreads before use). Pooled S 10,14,18, ALL days.
+ADD a pair if 2012-26 net > 0 with day-t >= 2, both halves (2012-18, 2019-26) > 0, and 2000-11 net > 0. Three candidates: one lone t~2 is weak.
+Then odds from $5.35 (max 3 pairs at once, real lot sizes) current 3 pairs vs enlarged set. Max 3 busy pairs stays either way.
