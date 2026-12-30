@@ -757,3 +757,6 @@ Round 48 OUTPUT: 3,889 past days. $95 in one day: never, at any size (best day e
 10 pairs, 2000/2007-2026. From 02:00 server, enter on the first break of the previous 8h range (N=96) or 1h range (N=12); trail a stop d pips behind the best price; every time price gains half of d, resize so that a stop-out would lose f of equity.
  d 5/10/20/40 pips, f 50/80%, position at most 800x equity, at most 6000 micro lots, spread paid on every added unit. Adverse extreme first within an M5 bar. After a stop, re-enter on the next break. Flat at 18:00 server.
 Report per cell: median, best ever, counts >= $95, $1,000, $100,000. Also what share of pair-days ends under $1.
+Round 49 OUTPUT (strict version: one add per bar, on the close; 66,126 pair-days, 7,018 days): $100k reached in 7 cell-days, ALL on 2016-06-24 (Brexit) or 2008-10-24. Real spreads/gaps those days would likely have prevented it.
+ Chosen "different coin" if the user confirms: GBPJPY, trail 20 pips, 50% of equity at the stop, 1h-range entry: median $1.52, under $1 41%, >=$10 7.0%, >=$95 1 in ~1,200, >=$1000 1 in ~33,000, $100k once (1 in 66,126). Uses close to full margin (up to 800x): needs the user's explicit yes.
+ Dec 31 days only (all cells): best $467. NOT built yet.

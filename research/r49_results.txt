@@ -1,0 +1,17 @@
+66126 pair-days
+trail 5p bet 50% entry 8h: median $0.42 under $1 66% | >=$10 3.3% >=$95 245 >=$1000 83 >=$100k 6 | best $477,804 GBPUSD 2016-06-24
+trail 5p bet 50% entry 1h: median $0.27 under $1 94% | >=$10 0.8% >=$95 107 >=$1000 49 >=$100k 8 | best $794,430 GBPUSD 2016-06-24
+trail 5p bet 80% entry 8h: median $0.29 under $1 71% | >=$10 2.9% >=$95 233 >=$1000 82 >=$100k 7 | best $477,804 GBPUSD 2016-06-24
+trail 5p bet 80% entry 1h: median $0.26 under $1 95% | >=$10 0.7% >=$95 100 >=$1000 50 >=$100k 8 | best $794,430 GBPUSD 2016-06-24
+trail 10p bet 50% entry 8h: median $0.87 under $1 53% | >=$10 4.5% >=$95 156 >=$1000 37 >=$100k 5 | best $434,543 GBPUSD 2016-06-24
+trail 10p bet 50% entry 1h: median $0.28 under $1 82% | >=$10 2.3% >=$95 78 >=$1000 23 >=$100k 6 | best $687,077 GBPUSD 2016-06-24
+trail 10p bet 80% entry 8h: median $0.27 under $1 78% | >=$10 2.6% >=$95 145 >=$1000 42 >=$100k 5 | best $464,631 GBPUSD 2016-06-24
+trail 10p bet 80% entry 1h: median $0.21 under $1 94% | >=$10 1.0% >=$95 66 >=$1000 27 >=$100k 6 | best $714,796 GBPUSD 2016-06-24
+trail 20p bet 50% entry 8h: median $2.40 under $1 22% | >=$10 7.6% >=$95 91 >=$1000 15 >=$100k 1 | best $149,924 CHFJPY 2015-01-15
+trail 20p bet 50% entry 1h: median $1.38 under $1 43% | >=$10 6.6% >=$95 80 >=$1000 8 >=$100k 4 | best $567,779 GBPJPY 2016-06-24
+trail 20p bet 80% entry 8h: median $0.40 under $1 64% | >=$10 5.9% >=$95 198 >=$1000 19 >=$100k 4 | best $250,640 GBPJPY 2016-06-24
+trail 20p bet 80% entry 1h: median $0.22 under $1 76% | >=$10 4.7% >=$95 161 >=$1000 12 >=$100k 5 | best $624,109 GBPJPY 2016-06-24
+trail 40p bet 50% entry 8h: median $4.14 under $1 5% | >=$10 7.5% >=$95 27 >=$1000 4 >=$100k 0 | best $57,011 GBPJPY 2008-10-24
+trail 40p bet 50% entry 1h: median $3.91 under $1 10% | >=$10 7.8% >=$95 20 >=$1000 3 >=$100k 1 | best $222,384 GBPJPY 2008-10-24
+trail 40p bet 80% entry 8h: median $2.19 under $1 32% | >=$10 10.6% >=$95 100 >=$1000 4 >=$100k 0 | best $80,519 GBPJPY 2008-10-24
+trail 40p bet 80% entry 1h: median $1.81 under $1 37% | >=$10 10.4% >=$95 120 >=$1000 5 >=$100k 4 | best $559,813 GBPJPY 2016-06-24

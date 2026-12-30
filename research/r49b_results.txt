@@ -1,0 +1,32 @@
+66126 pair-days
+trail 5p bet 50% entry 8h: median $0.50 under $1 64% | >=$10 3.1% >=$95 116 >=$1000 13 >=$100k 1 | best $132,386 GBPUSD 2016-06-24
+trail 5p bet 50% entry 1h: median $0.27 under $1 94% | >=$10 0.8% >=$95 74 >=$1000 15 >=$100k 3 | best $587,523 GBPUSD 2016-06-24
+trail 5p bet 80% entry 8h: median $0.30 under $1 69% | >=$10 2.8% >=$95 115 >=$1000 11 >=$100k 1 | best $132,386 GBPUSD 2016-06-24
+trail 5p bet 80% entry 1h: median $0.26 under $1 95% | >=$10 0.7% >=$95 69 >=$1000 15 >=$100k 3 | best $587,523 GBPUSD 2016-06-24
+trail 10p bet 50% entry 8h: median $0.90 under $1 52% | >=$10 4.5% >=$95 82 >=$1000 7 >=$100k 0 | best $8,446 GBPUSD 2016-06-24
+trail 10p bet 50% entry 1h: median $0.28 under $1 80% | >=$10 2.3% >=$95 59 >=$1000 4 >=$100k 2 | best $403,504 GBPJPY 2016-06-24
+trail 10p bet 80% entry 8h: median $0.26 under $1 78% | >=$10 2.7% >=$95 80 >=$1000 7 >=$100k 0 | best $4,311 EURJPY 2013-04-04
+trail 10p bet 80% entry 1h: median $0.21 under $1 93% | >=$10 1.1% >=$95 51 >=$1000 4 >=$100k 2 | best $406,046 GBPJPY 2016-06-24
+trail 20p bet 50% entry 8h: median $2.42 under $1 22% | >=$10 7.7% >=$95 57 >=$1000 1 >=$100k 0 | best $1,171 GBPJPY 2011-08-01
+trail 20p bet 50% entry 1h: median $1.52 under $1 41% | >=$10 7.0% >=$95 56 >=$1000 2 >=$100k 1 | best $154,773 GBPJPY 2016-06-24
+trail 20p bet 80% entry 8h: median $0.44 under $1 63% | >=$10 6.1% >=$95 162 >=$1000 2 >=$100k 0 | best $10,578 GBPJPY 2011-08-01
+trail 20p bet 80% entry 1h: median $0.21 under $1 74% | >=$10 5.2% >=$95 144 >=$1000 1 >=$100k 0 | best $1,149 GBPJPY 2011-08-01
+trail 40p bet 50% entry 8h: median $4.17 under $1 5% | >=$10 7.5% >=$95 16 >=$1000 0 >=$100k 0 | best $607 GBPUSD 2008-10-24
+trail 40p bet 50% entry 1h: median $3.97 under $1 10% | >=$10 7.8% >=$95 13 >=$1000 0 >=$100k 0 | best $566 GBPJPY 2008-10-24
+trail 40p bet 80% entry 8h: median $2.29 under $1 31% | >=$10 10.7% >=$95 83 >=$1000 0 >=$100k 0 | best $856 GBPUSD 2008-10-24
+trail 40p bet 80% entry 1h: median $1.91 under $1 36% | >=$10 10.6% >=$95 95 >=$1000 0 >=$100k 0 | best $500 EURJPY 2016-06-16
+days that reached $10k in any cell: 10
+                 best          pairs
+dt                                  
+2016-06-24  587522.91  GBPJPY,GBPUSD
+2008-10-24  164716.39         GBPJPY
+2008-10-29   77260.82         USDCAD
+2025-04-04   44470.27         AUDJPY
+2008-10-27   18585.91         GBPJPY
+2008-03-19   16813.27         AUDJPY
+2008-10-28   15258.57         EURJPY
+2013-10-23   10666.26         AUDJPY
+2011-08-01   10577.51         GBPJPY
+2008-10-30   10396.29         USDCAD
+Dec 31 only: 172 pair-days, best $467, >=$10 6.4%, >=$95 8
+days in sample 7018
