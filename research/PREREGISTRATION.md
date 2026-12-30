@@ -766,3 +766,4 @@ Round 49 OUTPUT (strict version: one add per bar, on the close; 66,126 pair-days
 Dec 31 08:00-24:00 PHT, 10 pairs since 2000: biggest run without a 20-pip pullback = GBPUSD -260 (2008). Largest around New Year: AUDJPY -624, GBPJPY -612 pips on 2-3 Jan 2019 (outside the window).
  CORRECTION: the Round 49 odds given to the user (41% under $1, 7% >=$10) were pooled over 10 pairs. GBPJPY itself is worse: 70% under $1, 4.4% >=$10 (2012+: 55% / 6.7%), because of its 3-pip spread. GBPUSD 2012+: 32% under $1, 10.3% >=$10, >=$95 1 in 433. Only GBPJPY ever reached $100k (Brexit).
  User agreed (04:16 PHT) to move the pyramid from GBPJPY to GBPUSD: BrexitPyramid 1.10.
+ 04:22 PHT: user chose the most $100k-capable GBPUSD cell: trail 5 pips, 8h range, bet 50% (58% under $1, 5.4% >= $10, >= $95 1 in 280, $100k once in 7,015 days = Brexit). Live by the user's own switch.
