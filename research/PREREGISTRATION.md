@@ -777,3 +777,5 @@ GBPUSD Dec 31 08:00-18:00 PHT rose in 16 of 18 years (avg +22 bp), the most lops
 Pyramid 5p / 8h / bet 50%, 08:00-24:00 PHT, 10 pairs. Filter known before the day starts: average daily range of the previous 5 trading days, as % of price, in fixed buckets <0.6, 0.6-0.9, 0.9-1.2, 1.2-1.6, 1.6-2.0, >2.0.
 Report per bucket: days, average and trimmed average (best 3 days removed), P(>=$10/$95/$1000/$100k), under $1. Split 2000-2011 / 2012-2026. Also at 2x spread, because spreads widen in wild markets.
 USABLE if the top bucket(s) average > $5.35 after trimming at 2x spread in BOTH halves. Report today's reading per pair.
+Round 52 RESULT: NOT USABLE by the written bar. Trimmed averages at 2x spread stay under the $5.35 stake in every bucket (>2.0%: $2.58 in 2000-11, $1.09 in 2012-26). But volatility does raise the lottery odds: GBPUSD with 5-day range >1.6%: >=$95 1 in 29 (1 in 47 at 2x spread) vs 1 in ~280 overall.
+ Reading on Dec 30 2026: GBPUSD 0.56% = the calmest bucket. As a gamble only: $5 tickets on wild days beat $5 tickets on quiet days; no stake size makes it profitable.

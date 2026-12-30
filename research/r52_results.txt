@@ -1,0 +1,50 @@
+
+ALL PAIRS 2000-11, spread x1
+  range <0.6     pair-days   1670 avg $     1.14 trimmed $  1.00 median $0.28 <$1 83% >=10 1.4% >=95 1 (1 in 1670) >=1000 0 >=100k 0
+  range 0.6-0.9  pair-days   7836 avg $     1.12 trimmed $  0.99 median $0.28 <$1 85% >=10 1.4% >=95 6 (1 in 1306) >=1000 0 >=100k 0
+  range 0.9-1.2  pair-days   7833 avg $     1.33 trimmed $  1.20 median $0.28 <$1 82% >=10 1.7% >=95 9 (1 in 870) >=1000 0 >=100k 0
+  range 1.2-1.6  pair-days   5442 avg $     1.80 trimmed $  1.60 median $0.29 <$1 75% >=10 2.7% >=95 8 (1 in 680) >=1000 0 >=100k 0
+  range 1.6-2.0  pair-days   2126 avg $     2.96 trimmed $  2.30 median $0.30 <$1 70% >=10 3.8% >=95 6 (1 in 354) >=1000 0 >=100k 0
+  range >2.0     pair-days   2279 avg $    51.96 trimmed $  8.16 median $0.34 <$1 66% >=10 8.6% >=95 30 (1 in 76) >=1000 6 >=100k 0
+
+ALL PAIRS 2012-26, spread x1
+  range <0.6     pair-days   7691 avg $     2.81 trimmed $  2.73 median $1.30 <$1 41% >=10 4.1% >=95 8 (1 in 961) >=1000 0 >=100k 0
+  range 0.6-0.9  pair-days  15887 avg $     2.87 trimmed $  2.34 median $0.91 <$1 53% >=10 3.5% >=95 16 (1 in 993) >=1000 3 >=100k 0
+  range 0.9-1.2  pair-days   9363 avg $     2.09 trimmed $  2.02 median $0.66 <$1 60% >=10 3.1% >=95 8 (1 in 1170) >=1000 0 >=100k 0
+  range 1.2-1.6  pair-days   4188 avg $    44.69 trimmed $  2.49 median $0.51 <$1 65% >=10 3.6% >=95 15 (1 in 279) >=1000 4 >=100k 1
+  range 1.6-2.0  pair-days   1097 avg $     4.30 trimmed $  3.04 median $0.43 <$1 65% >=10 4.6% >=95 9 (1 in 122) >=1000 0 >=100k 0
+  range >2.0     pair-days    590 avg $     2.64 trimmed $  2.37 median $0.47 <$1 62% >=10 5.6% >=95 0 (1 in 590) >=1000 0 >=100k 0
+
+GBPUSD all, spread x1
+  range <0.6     pair-days   1302 avg $     3.31 trimmed $  2.94 median $1.17 <$1 45% >=10 5.6% >=95 3 (1 in 434) >=1000 0 >=100k 0
+  range 0.6-0.9  pair-days   3548 avg $     2.33 trimmed $  2.24 median $0.54 <$1 62% >=10 4.3% >=95 2 (1 in 1774) >=1000 0 >=100k 0
+  range 0.9-1.2  pair-days   1565 avg $     3.45 trimmed $  2.94 median $0.51 <$1 63% >=10 5.8% >=95 9 (1 in 174) >=1000 0 >=100k 0
+  range 1.2-1.6  pair-days    355 avg $   377.09 trimmed $  3.26 median $0.66 <$1 58% >=10 7.6% >=95 3 (1 in 118) >=1000 1 >=100k 1
+  range 1.6-2.0  pair-days     99 avg $    10.02 trimmed $  3.41 median $1.08 <$1 46% >=10 12.1% >=95 3 (1 in 33) >=1000 0 >=100k 0
+  range >2.0     pair-days    134 avg $    20.85 trimmed $  7.32 median $0.99 <$1 51% >=10 17.2% >=95 5 (1 in 27) >=1000 1 >=100k 0
+
+ALL PAIRS 2000-11, spread x2
+  range <0.6     pair-days   1670 avg $     0.64 trimmed $  0.57 median $0.27 <$1 90% >=10 0.6% >=95 0 (1 in 1670) >=1000 0 >=100k 0
+  range 0.6-0.9  pair-days   7836 avg $     0.60 trimmed $  0.54 median $0.26 <$1 92% >=10 0.6% >=95 2 (1 in 3918) >=1000 0 >=100k 0
+  range 0.9-1.2  pair-days   7833 avg $     0.66 trimmed $  0.61 median $0.26 <$1 90% >=10 0.5% >=95 4 (1 in 1958) >=1000 0 >=100k 0
+  range 1.2-1.6  pair-days   5442 avg $     0.80 trimmed $  0.76 median $0.27 <$1 87% >=10 1.0% >=95 0 (1 in 5442) >=1000 0 >=100k 0
+  range 1.6-2.0  pair-days   2126 avg $     1.20 trimmed $  0.96 median $0.27 <$1 83% >=10 1.4% >=95 2 (1 in 1063) >=1000 0 >=100k 0
+  range >2.0     pair-days   2279 avg $    19.44 trimmed $  2.58 median $0.28 <$1 79% >=10 3.2% >=95 15 (1 in 152) >=1000 2 >=100k 0
+
+ALL PAIRS 2012-26, spread x2
+  range <0.6     pair-days   7691 avg $     1.54 trimmed $  1.50 median $0.60 <$1 64% >=10 1.7% >=95 1 (1 in 7691) >=1000 0 >=100k 0
+  range 0.6-0.9  pair-days  15887 avg $     1.36 trimmed $  1.24 median $0.38 <$1 71% >=10 1.3% >=95 4 (1 in 3972) >=1000 1 >=100k 0
+  range 0.9-1.2  pair-days   9363 avg $     1.07 trimmed $  1.03 median $0.30 <$1 76% >=10 1.0% >=95 2 (1 in 4682) >=1000 0 >=100k 0
+  range 1.2-1.6  pair-days   4188 avg $    22.69 trimmed $  1.10 median $0.29 <$1 78% >=10 1.3% >=95 4 (1 in 1047) >=1000 2 >=100k 0
+  range 1.6-2.0  pair-days   1097 avg $     1.80 trimmed $  1.35 median $0.28 <$1 78% >=10 2.2% >=95 4 (1 in 274) >=1000 0 >=100k 0
+  range >2.0     pair-days    590 avg $     1.24 trimmed $  1.09 median $0.29 <$1 76% >=10 1.7% >=95 0 (1 in 590) >=1000 0 >=100k 0
+
+GBPUSD all, spread x2
+  range <0.6     pair-days   1302 avg $     1.87 trimmed $  1.66 median $0.54 <$1 65% >=10 2.3% >=95 1 (1 in 1302) >=1000 0 >=100k 0
+  range 0.6-0.9  pair-days   3548 avg $     1.22 trimmed $  1.17 median $0.28 <$1 77% >=10 1.8% >=95 0 (1 in 3548) >=1000 0 >=100k 0
+  range 0.9-1.2  pair-days   1565 avg $     1.72 trimmed $  1.46 median $0.28 <$1 79% >=10 2.4% >=95 3 (1 in 522) >=1000 0 >=100k 0
+  range 1.2-1.6  pair-days    355 avg $   240.89 trimmed $  1.54 median $0.29 <$1 77% >=10 3.7% >=95 1 (1 in 355) >=1000 1 >=100k 0
+  range 1.6-2.0  pair-days     99 avg $     4.62 trimmed $  1.10 median $0.29 <$1 73% >=10 3.0% >=95 2 (1 in 50) >=1000 0 >=100k 0
+  range >2.0     pair-days    134 avg $     8.33 trimmed $  2.62 median $0.29 <$1 66% >=10 9.0% >=95 3 (1 in 45) >=1000 0 >=100k 0
+
+now (last full days in file): {'EURUSD': (np.float64(0.56), '2026-12-30'), 'GBPUSD': (np.float64(0.56), '2026-12-30'), 'USDCAD': (np.float64(0.42), '2026-12-30'), 'AUDUSD': (np.float64(0.91), '2026-12-18'), 'EURJPY': (np.float64(0.56), '2026-12-21'), 'GBPJPY': (np.float64(0.59), '2026-12-21'), 'AUDJPY': (np.float64(0.76), '2026-12-18'), 'CADJPY': (np.float64(0.49), '2026-12-18'), 'CHFJPY': (np.float64(0.49), '2026-12-21'), 'NZDJPY': (np.float64(0.69), '2026-12-30')}
