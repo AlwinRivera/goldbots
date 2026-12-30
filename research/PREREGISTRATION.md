@@ -784,3 +784,9 @@ Round 52 RESULT: NOT USABLE by the written bar. Trimmed averages at 2x spread st
 US jobs report = first Friday (approximation), 08:30 New York = 15:30 server all year. Start 15:30, flat 23:00 server. Trail 5p and 20p, entry on the 8h or 1h range, bet 50%. GBPUSD EURUSD GBPJPY EURJPY. Compared with all other days, same hours. Spread x1 and x3 (news).
 USABLE if average > $5.35 with the best 3 days removed at x3 spread, in both 2000-11 and 2012-26.
 Round 53 RESULT: FAIL 0/4. US jobs days started at the release: averages $0.56-$4.74 from $5.35 in every cell; trimmed never above stake. >=$10 roughly doubles for 5p/8h (7.9% vs 4.4%; GBPUSD 11.2%), but >=$95 is no more likely (1 in 1,245). At x3 spread everything drops further. Scheduled news other than jobs day (Fed, BoE, CPI) NOT tested.
+
+## Round 54 — pure coin flip, full margin, double or nothing (Dec 31 2026, user request). NOT an edge test.
+GBPUSD. Random direction, position = 95% of equity as margin at 1:1000 (max 6000 lots), take profit = +100% of equity, stop = -80% of equity (just before XM's stop-out). Next flip right after. Entries 02:00-22:00 server, Mon-Fri. Spread 1.1 pips, stop first inside an M5 bar.
+Leverage 1:1000 to $40k, 1:500 to $80k, 1:200 above. Report balance distribution at 17:45 PHT the same day and the chance of ever reaching $95/$1,000/$100k from $5.23. 200 random runs per start day.
+Round 54 OUTPUT (1.55M runs, 2012-26): win rate 39.8%, ~1.5h per flip, ~5 flips by 17:45 PHT. Ever (letting it run): >=$10 42%, >=$95 1 in 56, >=$1,000 1 in 777, $100k ~1 in 300,000 (5 hits). At 17:45 the same day: average $2.69, 84% under $1, >=$95 1 in 326, $100k never.
+ EA mt4/xm/CoinFlip.mq4 (magic 660071), log-only by default, stop and target on XM's server.

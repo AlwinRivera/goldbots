@@ -1,0 +1,7 @@
+runs 1553200 win rate 39.8% avg flip 1.5h flips by 5:45PM 5.1 avg $2.69 under$1 84%
+ >=$10: today 1 in 24, ever 1 in 2 (659361)
+ >=$20: today 1 in 40, ever 1 in 6 (278398)
+ >=$95: today 1 in 326, ever 1 in 56 (27661)
+ >=$1000: today 1 in 6638, ever 1 in 777 (1998)
+ >=$10000: today 1 in 258867, ever 1 in 13625 (114)
+ >=$100000: today 1 in 0, ever 1 in 310640 (5)
