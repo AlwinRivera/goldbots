@@ -9,7 +9,7 @@
 //| Attach to ONE EURJPYm# chart (any timeframe).                    |
 //+------------------------------------------------------------------+
 #property strict
-#property version "2.00"
+#property version "2.01"
 
 input bool     LiveTrading     = false;  // SAFETY: false = only log. YOU switch this to true.
 input double   RiskPct         = 5.0;    // Risk per trade, % of equity (compounds). The smallest lot may force a bit more
@@ -27,6 +27,7 @@ input bool     UseNotify       = true;   // Telegram trade alerts
 string   PAIRS[3] = {"EURJPYm#", "GBPJPYm#", "AUDJPYm#"};
 datetime lastDraw[3];                    // log-only mode: when this pair last had a setup
 string   lastWhy[3];
+datetime readyAt[3];                     // history looked complete; use it from this time on
 string   gTgToken = "", gTgChat = "", gAcct = "";
 int      gKnown[];
 
@@ -121,7 +122,7 @@ int OnInit()
 {
    if(StringFind(Symbol(), "EURJPYm") != 0) { Alert("SessionFireworks: attach it to one EURJPYm# chart only"); return(INIT_FAILED); }
    if(!IsDemo() && StringFind(AccountCompany(), "XM") < 0) { Alert("SessionFireworks is for the XM account only"); return(INIT_FAILED); }
-   ArrayInitialize(lastDraw, 0);
+   ArrayInitialize(lastDraw, 0); ArrayInitialize(readyAt, 0);
    for(int i = 0; i < 3; i++) { lastWhy[i] = ""; SymbolSelect(PAIRS[i], true); iTime(PAIRS[i], PERIOD_M5, 0); }
    NotifyInit();
    for(int k = OrdersTotal() - 1; k >= 0; k--)
@@ -204,7 +205,11 @@ void Setup(int p)
    if(LiveTrading && (!IsTradeAllowed() || !IsExpertEnabled())) { Why(p, "AutoTrading is off or busy"); return; }
    if(AccountEquity() >= GoalBalance) { Why(p, "goal reached, no new trades"); return; }
    datetime b0 = iTime(s, PERIOD_M5, 0), bN = iTime(s, PERIOD_M5, RangeBars);
-   if(b0 < TimeCurrent() - 900 || bN <= 0 || bN < TimeCurrent() - 4 * 86400) { Why(p, "loading 5-minute history"); return; }
+   bool afterWeekend = TimeDayOfWeek(TimeCurrent()) == 1 && TimeHour(TimeCurrent()) < 12;
+   int span = afterWeekend ? 4 * 86400 : RangeBars * 300 + 3 * 3600;   // missing bars make the window too long -> history has a hole
+   if(b0 < TimeCurrent() - 900 || iTime(s, PERIOD_M5, 1) < b0 - 1200 || bN <= 0 || bN < TimeCurrent() - span) { readyAt[p] = 0; Why(p, "loading 5-minute history"); return; }
+   if(readyAt[p] == 0) { readyAt[p] = TimeLocal() + 60; return; }       // give a fresh download a minute to finish
+   if(TimeLocal() < readyAt[p]) return;
    double hi = iHigh(s, PERIOD_M5, iHighest(s, PERIOD_M5, MODE_HIGH, RangeBars, 1)), lo = iLow(s, PERIOD_M5, iLowest(s, PERIOD_M5, MODE_LOW, RangeBars, 1));
    RefreshRates();
    double bid = MarketInfo(s, MODE_BID), ask = MarketInfo(s, MODE_ASK), pt = MarketInfo(s, MODE_POINT), sp = ask - bid;
