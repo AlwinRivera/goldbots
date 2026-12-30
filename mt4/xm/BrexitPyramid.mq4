@@ -1,14 +1,14 @@
 //+------------------------------------------------------------------+
-//| BrexitPyramid.mq4 - one-day trend pyramid on GBPJPYm# (Round 49) |
+//| BrexitPyramid.mq4 - one-day trend pyramid on GBPUSDm# (Round 49) |
 //| A GAMBLE near full margin, chosen knowingly by the user: most    |
-//| days lose most of the money (41% end under $1).                  |
+//| days lose most of the money (32% end under $1 since 2012).       |
 //| Enter on the break of the last hour's range, stop 20 pips behind,|
 //| add with the profits as price moves, stop follows the best close.|
 //| Trades 02:00-18:00 server (8 AM - midnight PHT), flat at the end.|
 //| Waits until no other trade or order is open on the account.      |
 //+------------------------------------------------------------------+
 #property strict
-#property version "1.00"
+#property version "1.10"
 
 input bool     LiveTrading   = false;  // SAFETY: false = only log. YOU switch this to true.
 input double   BetPct        = 50.0;   // % of equity lost if the stop is hit
@@ -17,7 +17,7 @@ input int      RangeBars     = 12;     // Entry: break of the last 12 five-minut
 input double   MaxMarginPct  = 80.0;   // Never use more than this % of equity as margin
 input double   MaxLots       = 6000;   // Total size cap
 input int      MaxOrders     = 150;    // XM is reported to allow 200 in total
-input int      MaxSpreadPoints = 45;   // No entry or add while spread is wider than this
+input int      MaxSpreadPoints = 30;   // No entry or add while spread is wider than this
 input string   StopAt        = "2026.12.31 18:00"; // Close everything and stop here (server) = New Year in Cebu
 input int      MagicNumber   = 660061;
 input bool     UseNotify     = true;   // Telegram alerts
@@ -137,7 +137,7 @@ void NHeartbeat()
 
 int OnInit()
 {
-   if(StringFind(Symbol(), "GBPJPYm") != 0 || Period() != PERIOD_M5) { Alert("BrexitPyramid: attach it to a GBPJPYm# 5-minute chart only"); return(INIT_FAILED); }
+   if(StringFind(Symbol(), "GBPUSDm") != 0 || Period() != PERIOD_M5) { Alert("BrexitPyramid: attach it to a GBPUSDm# 5-minute chart only"); return(INIT_FAILED); }
    if(!IsDemo() && StringFind(AccountCompany(), "XM") < 0) { Alert("BrexitPyramid is for the XM account only"); return(INIT_FAILED); }
    NotifyInit();
    gBar = Time[0]; gHad = Own(); gBalBefore = AccountBalance(); gWhy = "";
@@ -256,11 +256,11 @@ void Step()
    if(t * (d + sp) * PerPrice() > AccountEquity() * 0.95 || t * MarketInfo(Symbol(), MODE_MARGINREQUIRED) > AccountFreeMargin()) { Why("balance too small for the smallest trade"); return; }
    gTryBar = Time[0]; gWhy = "";
    double sl = s > 0 ? Bid - d : Bid + d + sp;
-   PrintFormat("%s %s %.2f lots, stop %.3f, risk $%.2f, equity $%.2f%s", LiveTrading ? "ENTER" : "WOULD enter", s > 0 ? "BUY" : "SELL", t, sl, t * (d + sp) * PerPrice(), AccountEquity(), LiveTrading ? "" : " (LiveTrading is off)");
+   PrintFormat("%s %s %.2f lots, stop %.5f, risk $%.2f, equity $%.2f%s", LiveTrading ? "ENTER" : "WOULD enter", s > 0 ? "BUY" : "SELL", t, sl, t * (d + sp) * PerPrice(), AccountEquity(), LiveTrading ? "" : " (LiveTrading is off)");
    if(!LiveTrading) return;
    gBalBefore = AccountBalance();
    double got = Send(s, t, sl);
-   if(got > 0) TgSend("Pyramid started: " + (s > 0 ? "BUY " : "SELL ") + DoubleToString(got, 2) + " GBPJPY\nStop " + DoubleToString(sl, 3) + ", equity $" + DoubleToString(AccountEquity(), 2));
+   if(got > 0) TgSend("Pyramid started: " + (s > 0 ? "BUY " : "SELL ") + DoubleToString(got, 2) + " GBPUSD\nStop " + DoubleToString(sl, Digits) + ", equity $" + DoubleToString(AccountEquity(), 2));
 }
 
 // once per closed bar: follow with the stop, then add with the profits
@@ -280,9 +280,9 @@ void Grow(int dir, double lots, double stop, double d, double sp, double minL)
    if(sp > MaxSpreadPoints * Point) return;
    double dist = dir > 0 ? Ask - want : want - Bid;                      // what the added lots lose at the stop
    double add = NormalizeDouble(Target(dist) - lots, 2);
-   PrintFormat("stop to %.3f, %.2f lots, equity $%.2f", want, lots, AccountEquity());
+   PrintFormat("stop to %.5f, %.2f lots, equity $%.2f", want, lots, AccountEquity());
    if(add < minL || add * MarketInfo(Symbol(), MODE_MARGINREQUIRED) > AccountFreeMargin()) return;
    double got = Send(dir, add, want);
-   if(got > 0) { PrintFormat("added %.2f lots", got); TgSend("Pyramid added " + DoubleToString(got, 2) + " lots, stop " + DoubleToString(want, 3) + "\nEquity $" + DoubleToString(AccountEquity(), 2)); }
+   if(got > 0) { PrintFormat("added %.2f lots", got); TgSend("Pyramid added " + DoubleToString(got, 2) + " lots, stop " + DoubleToString(want, Digits) + "\nEquity $" + DoubleToString(AccountEquity(), 2)); }
 }
 //+------------------------------------------------------------------+
