@@ -694,3 +694,12 @@ Costs: NZDJPY 2.4 pips, EURUSD 1.1, GBPUSD 1.6, USDCAD 1.8 (guesses, on the high
 A pass is NOT deployed until the balance can carry a fourth slot (~$15).
 Round 41 RESULT: 0/4. 2012-26 / 2019-26 net: NZDJPY +0.008/-0.029R, EURUSD -0.025/+0.001R, GBPUSD -0.000/-0.016R, USDCAD -0.045/-0.041R. No pair added.
  Rounds 38, 40, 41: 0 of 10 new forex/crypto candidates passed (BTC reported only). The search for more XM instruments is CLOSED; do not retest with tweaked rules.
+
+## Round 42 — clone of the public "night scalper" idea (Dec 31 2026, written BEFORE running)
+Commercial scalpers with multi-year live records (Night Hunter Pro, Evening Scalper Pro, Robotron) describe: M5 mean reversion in quiet late-US/Asian hours, small targets, hard stop, no grid. Own implementation of the public idea, nothing decompiled.
+Data: M5 bid, 10 pairs on hand (EURUSD GBPUSD USDCAD AUDUSD EURJPY GBPJPY AUDJPY CADJPY CHFJPY NZDJPY). AUDNZD/EURCHF/EURGBP crosses not on hand.
+Rule: M5 close beyond SMA(N) -/+ k*SD(N) -> enter next bar open toward the mean; target = SMA at signal; stop = s x target distance; one position at a time; stop first if both in a bar; time exit.
+Windows (server): A entries 19:00-22:29, out by 23:29; B entries 01:00-03:59, out by 05:59. Rollover 23:30-00:59 excluded (bid-only data fakes reversals there).
+Grid: N 24/48, k 2/2.5/3, s 1/2, min target 0/6 pips, window A/B = 48 cells per pair. Choose the best cell per pair on 2012-18 (n>=200), judge ONLY that cell on 2019-26.
+Costs: XM Ultra Low guesses (EURUSD 1.1 GBPUSD 1.6 USDCAD 1.8 AUDUSD 1.2 EURJPY 1.8 GBPJPY 2.6 AUDJPY 1.6 CADJPY 2.8 CHFJPY 3.0 NZDJPY 2.4 pips); also a raw-spread account at 0.8 pips all-in.
+PASS per pair: holdout net > 0 with trade t >= 2.8 at XM cost (10 pairs). Report gross pips per trade. A pass goes to DEMO first, never straight to live.
