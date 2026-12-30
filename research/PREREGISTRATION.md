@@ -779,3 +779,8 @@ Report per bucket: days, average and trimmed average (best 3 days removed), P(>=
 USABLE if the top bucket(s) average > $5.35 after trimming at 2x spread in BOTH halves. Report today's reading per pair.
 Round 52 RESULT: NOT USABLE by the written bar. Trimmed averages at 2x spread stay under the $5.35 stake in every bucket (>2.0%: $2.58 in 2000-11, $1.09 in 2012-26). But volatility does raise the lottery odds: GBPUSD with 5-day range >1.6%: >=$95 1 in 29 (1 in 47 at 2x spread) vs 1 in ~280 overall.
  Reading on Dec 30 2026: GBPUSD 0.56% = the calmest bucket. As a gamble only: $5 tickets on wild days beat $5 tickets on quiet days; no stake size makes it profitable.
+
+## Round 53 — pyramid on scheduled news (Dec 31 2026, written BEFORE running)
+US jobs report = first Friday (approximation), 08:30 New York = 15:30 server all year. Start 15:30, flat 23:00 server. Trail 5p and 20p, entry on the 8h or 1h range, bet 50%. GBPUSD EURUSD GBPJPY EURJPY. Compared with all other days, same hours. Spread x1 and x3 (news).
+USABLE if average > $5.35 with the best 3 days removed at x3 spread, in both 2000-11 and 2012-26.
+Round 53 RESULT: FAIL 0/4. US jobs days started at the release: averages $0.56-$4.74 from $5.35 in every cell; trimmed never above stake. >=$10 roughly doubles for 5p/8h (7.9% vs 4.4%; GBPUSD 11.2%), but >=$95 is no more likely (1 in 1,245). At x3 spread everything drops further. Scheduled news other than jobs day (Fed, BoE, CPI) NOT tested.
