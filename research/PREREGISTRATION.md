@@ -800,3 +800,11 @@ Round 55 RESULT: 0/20 reach break-even. Best: fade a 2.5 SD stretch (41.0% / 31.
 
 ## Direction change (Dec 31 2026 05:19 PHT): user wants long-term passive income from his own account (no FTMO for now), with a % of income deposited. CoinFlip set to log-only. New rule: no full-margin bots on an account that receives deposits.
  YenBreakout.mq4 1.00 (magic 660081): long-term XM bot. Real orders only on GBPJPY > EURJPY > AUDJPY, one pair at a time below $50, two below $80, then three; 1% risk with the minimum-lot floor (max 25%); starts Mon Jan 4 2027 02:00 server; log-only until the user switches it. USDJPY CADJPY NZDJPY GBPUSD CHFJPY EURUSD USDCAD AUDUSD: SETUP,WATCH lines only.
+
+## Round 56 — yen breakout without waiting orders, for The5ers High Stakes (Jan 2 2027, written BEFORE running)
+GBPJPY, EURJPY, AUDJPY, M5, XM history. Levels fixed at 02:00 server: yesterday's high/low if unbroken today, else last 288 M5 bars. Valid to 23:00 server. Stop other side, target 2R, max hold 2880 bars. Cost = XM spread per Round 38.
+ A (today's bot): both stop orders wait, both may fill. B: first break only, one trade per pair per day, no slippage. C: B plus 0.5 pip worse entry, and no entry from 10 min before to 10 min after the usual big-news times (09:00, 15:30, 17:00, 21:00 server; a proxy, we have no news calendar); a level crossed inside a window ends that pair's day. D: C with 1.0 pip.
+ PASS for The5ers: C basket net >= +0.03R 2012-26 AND > 0 in 2019-26 AND D > 0 in 2019-26.
+ Then, reported not tested: odds to reach +10% then +5% before -10% total / -5% a day, risk 0.5% / 0.75% / 1% per trade, resampling real 20-day blocks, against the same rules with the edge removed.
+Round 56 RESULT: PASS. First-break-only (B) +0.053R vs today's two-order bot (A) +0.043R; with 0.5 pip slip and news windows (C) +0.045R (2019-26 +0.039R, t 1.6); 1 pip slip (D) +0.040R. But the edge is thin and the odds of passing both High Stakes steps are in r56_results.txt / r56b_results.txt (lower-risk rows were added after seeing the first run, exploratory).
+ D-type live version: watch price, market order on first break, one trade per pair per day, laptop must stay on.

@@ -1,0 +1,14 @@
+A 2012-26 +0.043R (n 10523, t +2.6, win 39%) | 2012-18 +0.063R (n 4927, t +2.6, win 39%) | 2019-26 +0.026R (n 5596, t +1.1, win 38%)
+    {'AUDJPY': (np.float64(0.031), np.float64(0.031)), 'EURJPY': (np.float64(0.04), np.float64(0.014)), 'GBPJPY': (np.float64(0.058), np.float64(0.032))} positive years 9 / 15
+B 2012-26 +0.053R (n 9518, t +3.0, win 39%) | 2012-18 +0.061R (n 4435, t +2.5, win 40%) | 2019-26 +0.045R (n 5083, t +1.9, win 39%)
+    {'AUDJPY': (np.float64(0.044), np.float64(0.053)), 'EURJPY': (np.float64(0.051), np.float64(0.038)), 'GBPJPY': (np.float64(0.064), np.float64(0.046))} positive years 10 / 15
+C 2012-26 +0.045R (n 9020, t +2.6, win 39%) | 2012-18 +0.053R (n 4198, t +2.1, win 39%) | 2019-26 +0.039R (n 4822, t +1.6, win 39%)
+    {'AUDJPY': (np.float64(0.037), np.float64(0.044)), 'EURJPY': (np.float64(0.043), np.float64(0.029)), 'GBPJPY': (np.float64(0.056), np.float64(0.045))} positive years 10 / 15
+D 2012-26 +0.040R (n 9020, t +2.2, win 39%) | 2012-18 +0.047R (n 4198, t +1.9, win 39%) | 2019-26 +0.034R (n 4822, t +1.4, win 39%)
+    {'AUDJPY': (np.float64(0.031), np.float64(0.037)), 'EURJPY': (np.float64(0.037), np.float64(0.023)), 'GBPJPY': (np.float64(0.052), np.float64(0.041))} positive years 8 / 15
+A risk 0.50%: pass both steps 2012-26 31% (3 mo) | 2019-26 27% (2 mo) | no edge 19%
+A risk 0.75%: pass both steps 2012-26 22% (2 mo) | 2019-26 20% (1 mo) | no edge 14%
+A risk 1.00%: pass both steps 2012-26 15% (1 mo) | 2019-26 15% (1 mo) | no edge 11%
+C risk 0.50%: pass both steps 2012-26 34% (3 mo) | 2019-26 30% (3 mo) | no edge 19%
+C risk 0.75%: pass both steps 2012-26 25% (2 mo) | 2019-26 24% (2 mo) | no edge 15%
+C risk 1.00%: pass both steps 2012-26 18% (1 mo) | 2019-26 19% (1 mo) | no edge 12%
